@@ -1,0 +1,960 @@
+{
+ "faithfulness": [
+  {
+   "uid": "ee0c61bc-3cd3-4374-970b-1668de8b839f",
+   "db": "baseball_1",
+   "source": "spider",
+   "question": "Which players with the last name 'Baker' have recorded all-star appearances, game appearances, manager awards, and player award votes?",
+   "sql": "SELECT player.player_id FROM player\nJOIN all_star ON player.player_id = all_star.player_id\nJOIN appearances ON player.player_id = appearances.player_id\nJOIN manager_award ON player.player_id = manager_award.player_id\nJOIN player_award_vote ON player.player_id = player_award_vote.player_id\nWHERE player.name_last = 'Baker'",
+   "strategy": "4iE",
+   "tier": "expert"
+  },
+  {
+   "uid": "bf376102-f39b-447b-9a56-24c3000d63d3",
+   "db": "wamex",
+   "source": "wamex",
+   "question": "What wamex reports with target commodities COPPER,NICKEL and confidentiality OPEN FILE, operated by PICKANDS MATHER & CO INT on the Ravensthorpe North project, are stored in Box number 69?",
+   "sql": "SELECT wamex_reports.anumber FROM wamex_reports\nJOIN abstracts ON wamex_reports.anumber = abstracts.anumber\nJOIN storages ON wamex_reports.anumber = storages.anumber\nWHERE storages.number = '69' AND wamex_reports.targetcommoditiesnames = 'COPPER,NICKEL' AND wamex_reports.confidentiality = 'OPEN FILE' AND wamex_reports.operators = 'PICKANDS MATHER & CO INT' AND wamex_reports.projectname = 'Ravensthorpe North' AND storages.storage = 'Box'",
+   "strategy": "2iH",
+   "tier": "hard"
+  },
+  {
+   "uid": "8070cd95-9523-49ac-bf77-a1cffe6b1f38",
+   "db": "soccer_2",
+   "source": "spider",
+   "question": "What colleges has the player named Eddie tried out for?",
+   "sql": "SELECT college.cname FROM college\nJOIN tryout ON college.cname = tryout.cname\nJOIN player ON tryout.pid = player.pid\nWHERE player.pname = 'Eddie'",
+   "strategy": "2pE",
+   "tier": "hard"
+  },
+  {
+   "uid": "be14ee2b-8922-4c35-ad35-4d571f415686",
+   "db": "address",
+   "source": "bird",
+   "question": "Which zip data entries have a longitude exactly equal to -81.870967?",
+   "sql": "SELECT zip_data.zip_code FROM zip_data\nWHERE zip_data.longitude = -81.870967",
+   "strategy": "0E",
+   "tier": "easy"
+  },
+  {
+   "uid": "19202962-2f66-45b2-97d6-8b02ae265390",
+   "db": "book_publishing_company",
+   "source": "bird",
+   "question": "Which publishers have employees hired on or before 1990-09-13 and also have related publishing info and titles?",
+   "sql": "SELECT publishers.pub_id FROM publishers\nJOIN employee ON publishers.pub_id = employee.pub_id\nJOIN pub_info ON publishers.pub_id = pub_info.pub_id\nJOIN titles ON publishers.pub_id = titles.pub_id\nWHERE employee.hire_date <= '1990-09-13 00:00:00.0'",
+   "strategy": "3iE",
+   "tier": "expert"
+  },
+  {
+   "uid": "e83296d9-f605-4c1e-ad8a-428ae993e693",
+   "db": "local_govt_in_alabama",
+   "source": "spider",
+   "question": "Which services of type Marriage are associated with events where the event_details is Fail?",
+   "sql": "SELECT services.service_id FROM services\nJOIN events ON services.service_id = events.service_id\nWHERE events.event_details = 'Fail' AND services.service_type_code = 'Marriage'",
+   "strategy": "1pE",
+   "tier": "medium"
+  },
+  {
+   "uid": "9db638d8-4a92-4baf-911d-b52b2977d00a",
+   "db": "wamex",
+   "source": "wamex",
+   "question": "Which reports for the project Manindi have related drilling summaries and documents?",
+   "sql": "SELECT wamex_reports.anumber FROM wamex_reports\nJOIN drilling_summaries ON wamex_reports.anumber = drilling_summaries.anumber\nJOIN documents ON wamex_reports.anumber = documents.anumber\nWHERE wamex_reports.projectname = 'Manindi'",
+   "strategy": "2iE",
+   "tier": "hard"
+  },
+  {
+   "uid": "8ef13392-ee98-47b4-a44a-d36754f7fbee",
+   "db": "race_track",
+   "source": "spider",
+   "question": "Which tracks have exactly 65000.0 seats?",
+   "sql": "SELECT track.track_id FROM track\nWHERE track.seating = 65000.0",
+   "strategy": "0E",
+   "tier": "easy"
+  },
+  {
+   "uid": "d8db10db-d4fa-4bf5-ae0b-068164701a08",
+   "db": "tracking_grants_for_research",
+   "source": "spider",
+   "question": "What organisations have organisation_details exactly equal to et, with staff whose staff_details is quo and projects where project_details is beatae?",
+   "sql": "SELECT organisations.organisation_id FROM organisations\nJOIN projects ON organisations.organisation_id = projects.organisation_id\nJOIN research_staff ON organisations.organisation_id = research_staff.employer_organisation_id\nWHERE research_staff.staff_details = 'quo' AND projects.project_details = 'beatae' AND organisations.organisation_details = 'et'",
+   "strategy": "2iM",
+   "tier": "hard"
+  },
+  {
+   "uid": "ba32c549-7354-4dc3-8ef2-4b2c099b5b5d",
+   "db": "image_and_language",
+   "source": "bird",
+   "question": "Which obj_classes have an obj_class that is exactly reflection?",
+   "sql": "SELECT obj_classes.obj_class_id FROM obj_classes\nWHERE obj_classes.obj_class = 'reflection'",
+   "strategy": "0E",
+   "tier": "easy"
+  },
+  {
+   "uid": "d453d284-d287-4860-9a48-6d8713de814a",
+   "db": "small_bank_1",
+   "source": "spider",
+   "question": "Which accounts have the name exactly Brown?",
+   "sql": "SELECT accounts.custid FROM accounts\nWHERE accounts.name = 'Brown'",
+   "strategy": "0E",
+   "tier": "easy"
+  },
+  {
+   "uid": "197fc53f-7778-41d2-b64b-3b6eb6e7bcf7",
+   "db": "law_episode",
+   "source": "bird",
+   "question": "Which episodes that have related keywords, awards, credits, and votes have at most 199 votes, at least 23 episodes, and have won an award?",
+   "sql": "SELECT episode.episode_id FROM episode\nJOIN keyword ON episode.episode_id = keyword.episode_id\nJOIN award ON episode.episode_id = award.episode_id\nJOIN credit ON episode.episode_id = credit.episode_id\nJOIN vote ON episode.episode_id = vote.episode_id\nWHERE episode.votes <= 199 AND episode.episode >= 23 AND award.result = 'Winner'",
+   "strategy": "4iM",
+   "tier": "expert"
+  },
+  {
+   "uid": "7bdbcc8a-0dab-3a31-1888-7fdea1774880",
+   "db": "university",
+   "source": "bird",
+   "question": "Which universities have the exact name Nagasaki University?",
+   "sql": "SELECT university.id FROM university\nJOIN country ON university.country_id = country.id\nJOIN university_ranking_year ON university.id = university_ranking_year.university_id\nJOIN university_year ON university.id = university_year.university_id\nWHERE university_year.num_students = 28251 AND university_ranking_year.year = 2014 AND university.university_name = 'Lund University' AND university_ranking_year.score <= 30.0",
+   "strategy": "0E",
+   "tier": "easy"
+  },
+  {
+   "uid": "35ec03d9-cdaa-4530-b066-857c37d45a7e",
+   "db": "wamex",
+   "source": "wamex",
+   "question": "Which reports from GE RESOURCES PTY LTD on the Lake Wells project targeting URANIUM, with confidentiality OPEN FILE and keywords containing Satellite imagery, were released on or before 2008-06-30?",
+   "sql": "SELECT wamex_reports.anumber FROM wamex_reports\nWHERE wamex_reports.operators = 'GE RESOURCES PTY LTD' AND wamex_reports.reportdate <= '2008-06-30' AND wamex_reports.confidentiality = 'OPEN FILE' AND wamex_reports.projectname = 'Lake Wells' AND wamex_reports.targetcommoditiesnames = 'URANIUM' AND wamex_reports.keywords LIKE '%Satellite imagery%'",
+   "strategy": "0H",
+   "tier": "easy"
+  },
+  {
+   "uid": "688cc976-1be7-4c6b-82fd-b3d4a262a0a2",
+   "db": "wamex",
+   "source": "wamex",
+   "question": "Which reports containing Geophysical interpretation, with target commodity exactly GOLD, confidentiality exactly OPEN FILE, project name exactly Leinster, author name exactly MASTER A R, and operator exactly TUART RESOURCES PTY LTD were published on or before 1995-06-22?",
+   "sql": "SELECT wamex_reports.anumber FROM wamex_reports\nJOIN abstracts ON wamex_reports.anumber = abstracts.anumber\nWHERE wamex_reports.keywords LIKE '%Geophysical interpretation%' AND wamex_reports.reportdate <= '1995-06-22' AND wamex_reports.targetcommoditiesnames = 'GOLD' AND wamex_reports.confidentiality = 'OPEN FILE' AND wamex_reports.projectname = 'Leinster' AND wamex_reports.authornames = 'MASTER A R' AND wamex_reports.operators = 'TUART RESOURCES PTY LTD'",
+   "strategy": "1pH",
+   "tier": "medium"
+  },
+  {
+   "uid": "de7d0410-4631-90d1-95a9-8373480ed486",
+   "db": "local_govt_and_lot",
+   "source": "spider",
+   "question": "Which Furniture items have service details exactly Satisfied and have had status updates on or after 2017-07-03 02:22:12?",
+   "sql": "SELECT things.thing_id FROM things\nWHERE things.service_details = 'Satisfied'",
+   "strategy": "2iM",
+   "tier": "hard"
+  },
+  {
+   "uid": "153d8790-a106-2eac-beb9-6e5ffddaa7d0",
+   "db": "computer_student",
+   "source": "bird",
+   "question": "Which people who have been in the program for exactly Year_6 are teaching courses where the courselevel is Level_400?",
+   "sql": "SELECT person.p_id FROM person\nJOIN taughtby ON person.p_id = taughtby.p_id\nWHERE person.yearsinprogram = '0' AND person.hasposition = 'Faculty_eme'",
+   "strategy": "2pE",
+   "tier": "hard"
+  },
+  {
+   "uid": "c1e6cfbd-7835-4ec2-b308-a54348288810",
+   "db": "train_station",
+   "source": "spider",
+   "question": "Which stations are located in London?",
+   "sql": "SELECT station.station_id FROM station\nWHERE station.location = 'London'",
+   "strategy": "0E",
+   "tier": "easy"
+  },
+  {
+   "uid": "60a84bdd-bcc7-6c66-40f7-c2fae9b2a48f",
+   "db": "wamex",
+   "source": "wamex",
+   "question": "Which wamex_reports are operated by SONS OF GWALIA LTD and have the project name Copperhead?",
+   "sql": "SELECT wamex_reports.anumber FROM wamex_reports\nWHERE wamex_reports.reportdate = '1989-02-28' AND wamex_reports.confidentiality = 'OPEN FILE' AND wamex_reports.targetcommoditiesnames = 'GOLD,PALLADIUM,PLATINUM' AND wamex_reports.operators = 'JONES MINING NL' AND wamex_reports.authornames = 'MROCZEK C R' AND wamex_reports.keywords LIKE '%RC drilling%'",
+   "strategy": "0E",
+   "tier": "easy"
+  },
+  {
+   "uid": "6873819c-82dc-4857-9dd5-0ea2e41e560e",
+   "db": "roller_coaster",
+   "source": "spider",
+   "question": "Which countries named Austria have a population of at least 8206524 and where the language is German?",
+   "sql": "SELECT country.country_id FROM country\nWHERE country.name = 'Austria' AND country.population >= 8206524 AND country.languages = 'German'",
+   "strategy": "0M",
+   "tier": "easy"
+  },
+  {
+   "uid": "c1ad43df-028e-4a7e-abeb-4a110f89e7d6",
+   "db": "twitter_1",
+   "source": "spider",
+   "question": "Who has at least 100 followers in their profiles?",
+   "sql": "SELECT user_profiles.uid FROM user_profiles\nWHERE user_profiles.followers >= 100",
+   "strategy": "0E",
+   "tier": "easy"
+  },
+  {
+   "uid": "653c6369-0eb7-43d4-a827-84da3449e6c0",
+   "db": "swimming",
+   "source": "spider",
+   "question": "Which stadium in Sochi has a capacity of exactly 47659 and hosted an event in 2017?",
+   "sql": "SELECT stadium.id FROM stadium\nJOIN event ON stadium.id = event.stadium_id\nWHERE stadium.capacity = 47659 AND event.year = '2017' AND stadium.city = 'Sochi'",
+   "strategy": "1pM",
+   "tier": "medium"
+  },
+  {
+   "uid": "77c2e3cb-3c9b-4f63-9849-c1bbb6c820cd",
+   "db": "wamex",
+   "source": "wamex",
+   "question": "What reports are available for the project named Wongan Hills (Southwest Yilgarn) that have related drilling summaries, abstracts, digital files, and geo-chemistry data?",
+   "sql": "SELECT wamex_reports.anumber FROM wamex_reports\nJOIN drilling_summaries ON wamex_reports.anumber = drilling_summaries.anumber\nJOIN abstracts ON wamex_reports.anumber = abstracts.anumber\nJOIN digital_files ON wamex_reports.anumber = digital_files.anumber\nJOIN geo_chemistry ON wamex_reports.anumber = geo_chemistry.anumber\nWHERE wamex_reports.projectname = 'Wongan Hills (Southwest Yilgarn)'",
+   "strategy": "4iE",
+   "tier": "expert"
+  },
+  {
+   "uid": "bf34ac35-46fd-435c-b567-75e3af46cc75",
+   "db": "wamex",
+   "source": "wamex",
+   "question": "Which wamex reports operated by BROKEN HILL PTY CO LTD target COPPER,ZINC, have reports dated on or after 1973-12-31, include at least 20 drilled holes totaling exactly 1312 meters, feature aeromagnetic/radiometric surveys, and contain soil samples with at least 7914 numberofsamples?",
+   "sql": "SELECT wamex_reports.anumber FROM wamex_reports\nJOIN drilling_summaries ON wamex_reports.anumber = drilling_summaries.anumber\nJOIN survey_reports ON wamex_reports.anumber = survey_reports.anumber\nJOIN geo_chemistry ON wamex_reports.anumber = geo_chemistry.anumber\nJOIN historic_titles ON wamex_reports.anumber = historic_titles.anumber\nWHERE geo_chemistry.numberofsamples >= 7914 AND wamex_reports.operators = 'BROKEN HILL PTY CO LTD' AND drilling_summaries.totaldrilled = 1312 AND wamex_reports.reportdate >= '1973-12-31' AND survey_reports.surveytype = 'aeromagnetic/radiometric' AND geo_chemistry.sampletype = 'soil samples' AND drilling_summaries.numberofholes >= 20 AND wamex_reports.targetcommoditiesnames = 'COPPER,ZINC'",
+   "strategy": "4iH",
+   "tier": "expert"
+  },
+  {
+   "uid": "f6081272-bd24-6f6d-ef56-34cff7b20142",
+   "db": "wamex",
+   "source": "wamex",
+   "question": "Which reports dated exactly on 2004-02-29 include the digital file named E31_404prlq_app1.txt?",
+   "sql": "SELECT wamex_reports.anumber FROM wamex_reports\nJOIN drilling_summaries ON wamex_reports.anumber = drilling_summaries.anumber\nJOIN survey_reports ON wamex_reports.anumber = survey_reports.anumber\nJOIN historic_titles ON wamex_reports.anumber = historic_titles.anumber\nWHERE survey_reports.surveytype = 'aerial magnetic' AND wamex_reports.targetcommoditiesnames = 'ASBESTOS,CHROMIUM,COBALT,COPPER,LEAD,MOLYBDENUM,NICKEL,OSMIUM,PALLADIUM,PLATINUM,ZINC' AND wamex_reports.reportdate >= '1970-11-05' AND wamex_reports.operators = 'INTERNATIONAL NICKEL AUST LTD' AND drilling_summaries.numberofholes >= 24",
+   "strategy": "2iE",
+   "tier": "hard"
+  },
+  {
+   "uid": "64259dc9-0034-4a75-a15e-5853903593cc",
+   "db": "mental_health_survey",
+   "source": "bird",
+   "question": "Which answers come from survey 2016 for question 107 submitted by users with IDs at most 1573?",
+   "sql": "SELECT answer.answertext FROM answer\nWHERE answer.questionid = 107 AND answer.surveyid = 2016 AND answer.userid <= 1573",
+   "strategy": "0M",
+   "tier": "easy"
+  },
+  {
+   "uid": "6e9413ba-eca9-3020-0031-e411f59aacb2",
+   "db": "e_learning",
+   "source": "spider",
+   "question": "Which subjects have courses taught by authors or tutors where author_tutor_atb is 505?",
+   "sql": "SELECT subjects.subject_id FROM subjects\nJOIN courses ON subjects.subject_id = courses.subject_id\nWHERE subjects.subject_name = 'Language' AND courses.course_description = 'Spanish' AND courses.course_name = 'Spanish'",
+   "strategy": "2pE",
+   "tier": "hard"
+  },
+  {
+   "uid": "9aa5652d-8f3a-427e-9ea3-34edba9de15f",
+   "db": "chinook_1",
+   "source": "spider",
+   "question": "Which tracks named exactly 'Highway Chile' have related invoiceline records with a unit price of at least 0.99 and also have related playlisttrack records?",
+   "sql": "SELECT track.trackid FROM track\nJOIN invoiceline ON track.trackid = invoiceline.trackid\nJOIN playlisttrack ON track.trackid = playlisttrack.trackid\nWHERE invoiceline.unitprice >= 0.99 AND track.name = 'Highway Chile'",
+   "strategy": "2iE",
+   "tier": "hard"
+  },
+  {
+   "uid": "63585916-8073-423e-a89b-9aa662ae5b90",
+   "db": "employee_hire_evaluation",
+   "source": "spider",
+   "question": "Which employees named Tim Payne are at least 29 years old and were hired in 2013 at the FF Jaro shop managed by Mika Laurikainen, located in Jakobstads Centralplan with exactly 5000 products?",
+   "sql": "SELECT employee.employee_id FROM employee\nJOIN hiring ON employee.employee_id = hiring.employee_id\nJOIN shop ON hiring.shop_id = shop.shop_id\nWHERE shop.manager_name = 'Mika Laurikainen' AND shop.name = 'FF Jaro' AND hiring.start_from = '2013' AND employee.name = 'Tim Payne' AND shop.number_products = 5000 AND employee.age >= 29 AND shop.district = 'Jakobstads Centralplan'",
+   "strategy": "2pH",
+   "tier": "hard"
+  },
+  {
+   "uid": "6e31d0ce-8ecc-4590-ba03-f60f456a8de3",
+   "db": "human_resources",
+   "source": "bird",
+   "question": "Which locations in MA have the address 3 Commons Blvd with zipcode 2190 and employ female staff hired on 10/1/04 who have an Average performance rating?",
+   "sql": "SELECT location.locationid FROM location\nJOIN employee ON location.locationid = employee.locationid\nWHERE location.address = '3 Commons Blvd' AND location.zipcode = 2190 AND employee.hiredate = '10/1/04' AND employee.performance = 'Average' AND employee.gender = 'F' AND location.state = 'MA'",
+   "strategy": "1pH",
+   "tier": "medium"
+  },
+  {
+   "uid": "00d7ec10-3e67-4f80-937b-fad63011c828",
+   "db": "card_games",
+   "source": "bird",
+   "question": "Which cards are reprints with mtgarenaid 73861 that are exactly of type Legendary Creature \u2014 Sphinx and have types exactly Creature?",
+   "sql": "SELECT cards.id FROM cards\nWHERE cards.type = 'Legendary Creature \u2014 Sphinx' AND cards.types = 'Creature' AND cards.isreprint = 1 AND cards.mtgarenaid = '73861'",
+   "strategy": "0M",
+   "tier": "easy"
+  },
+  {
+   "uid": "836da7f8-346a-49d9-8105-9e0578561c1a",
+   "db": "cre_Doc_Tracking_DB",
+   "source": "spider",
+   "question": "Which calendar entries correspond to documents planned and actually destroyed on the same day where those documents are exactly of the type Book?",
+   "sql": "SELECT ref_calendar.calendar_date FROM ref_calendar\nJOIN documents_to_be_destroyed ON ref_calendar.calendar_date = documents_to_be_destroyed.actual_destruction_date AND ref_calendar.calendar_date = documents_to_be_destroyed.planned_destruction_date\nJOIN all_documents ON documents_to_be_destroyed.document_id = all_documents.document_id\nJOIN ref_document_types ON all_documents.document_type_code = ref_document_types.document_type_code\nWHERE ref_document_types.document_type_name = 'Book'",
+   "strategy": "3pE",
+   "tier": "expert"
+  },
+  {
+   "uid": "9be20a4e-ce51-4899-a5cc-4c2e9ccd2caa",
+   "db": "wamex",
+   "source": "wamex",
+   "question": "Which wamex_reports entities operated by 'SONS OF GWALIA LTD' have related digital_files with the description 'ASCII' and also have related geo_chemistry records?",
+   "sql": "SELECT wamex_reports.anumber FROM wamex_reports\nJOIN digital_files ON wamex_reports.anumber = digital_files.anumber\nJOIN geo_chemistry ON wamex_reports.anumber = geo_chemistry.anumber\nWHERE wamex_reports.operators = 'SONS OF GWALIA LTD' AND digital_files.description = 'ASCII.'",
+   "strategy": "2iE",
+   "tier": "hard"
+  },
+  {
+   "uid": "a65115eb-fe9c-42c3-bb31-8d77e8dadc79",
+   "db": "cs_semester",
+   "source": "bird",
+   "question": "Which undergraduate student named Dougie Happel with phone number (192) 6371744 has a GPA of 2.8, scored at least 4 on the SAT, and earned a B grade in the course Machine Learning Theory?",
+   "sql": "SELECT student.student_id FROM student\nJOIN registration ON student.student_id = registration.student_id\nJOIN course ON registration.course_id = course.course_id\nWHERE course.name = 'Machine Learning Theory' AND registration.grade = 'B' AND student.phone_number = '(192) 6371744' AND registration.sat >= 4 AND student.gpa = 2.8 AND student.f_name = 'Dougie' AND student.type = 'UG' AND student.l_name = 'Happel'",
+   "strategy": "2pH",
+   "tier": "hard"
+  },
+  {
+   "uid": "c7e36808-df9c-4c5e-95f0-49dba8442238",
+   "db": "movie_3",
+   "source": "bird",
+   "question": "Which payments have an amount of 2.99, were last updated exactly on 2006-02-15 22:19:46.0, and were made on or before 2005-07-07 15:29:35.0?",
+   "sql": "SELECT payment.payment_id FROM payment\nWHERE payment.payment_date <= '2005-07-07 15:29:35.0' AND payment.last_update = '2006-02-15 22:19:46.0' AND payment.amount = 2.99",
+   "strategy": "0M",
+   "tier": "easy"
+  },
+  {
+   "uid": "40680703-4add-036d-a8ff-da8555429cb8",
+   "db": "company_office",
+   "source": "spider",
+   "question": "What companies have a market value of exactly 239.5 billion?",
+   "sql": "SELECT companies.id FROM companies\nJOIN office_locations ON companies.id = office_locations.company_id\nWHERE companies.market_value_billion = '186.5' AND companies.sales_billion = 103.3 AND office_locations.move_in_year >= 2022 AND companies.industry = 'Banking' AND companies.profits_billion <= 13.3 AND companies.headquarters = 'UK' AND companies.name = 'HSBC'",
+   "strategy": "1pE",
+   "tier": "medium"
+  },
+  {
+   "uid": "89d2b2d8-1cf3-4873-a265-ea7ef8540fd1",
+   "db": "wamex",
+   "source": "wamex",
+   "question": "Which reports containing Soil sampling are by TROY RESOURCES NL targeting GOLD, have drilling summaries with exactly 35 holes and at least 712 drilled, and include the file named Fsr drilling data.zip?",
+   "sql": "SELECT wamex_reports.anumber FROM wamex_reports\nJOIN drilling_summaries ON wamex_reports.anumber = drilling_summaries.anumber\nJOIN digital_files ON wamex_reports.anumber = digital_files.anumber\nWHERE wamex_reports.keywords LIKE '%Soil sampling%' AND drilling_summaries.numberofholes = 35 AND wamex_reports.operators = 'TROY RESOURCES NL' AND wamex_reports.targetcommoditiesnames = 'GOLD' AND digital_files.filename = 'Fsr drilling data.zip' AND drilling_summaries.totaldrilled >= 712",
+   "strategy": "2iH",
+   "tier": "hard"
+  },
+  {
+   "uid": "ce3548d0-9254-05fa-0002-37ba992eb584",
+   "db": "browser_web",
+   "source": "spider",
+   "question": "Which browsers are compatible with accelerators used by clients that are exactly End user, ISP?",
+   "sql": "SELECT browser.id FROM browser\nJOIN accelerator_compatible_browser ON browser.id = accelerator_compatible_browser.browser_id\nJOIN web_client_accelerator ON accelerator_compatible_browser.accelerator_id = web_client_accelerator.id\nWHERE web_client_accelerator.name = 'CProxy' AND web_client_accelerator.client = 'user' AND accelerator_compatible_browser.compatible_since_year >= 1996 AND browser.market_share <= 8.54 AND browser.name = 'Safari' AND web_client_accelerator.connection = 'up to 756kbit/s'",
+   "strategy": "2pE",
+   "tier": "hard"
+  },
+  {
+   "uid": "ddf3eff9-2f67-4de2-ba4d-63bb8985f938",
+   "db": "wamex",
+   "source": "wamex",
+   "question": "Which wamex_reports entities have a project name exactly equal to 'Rudall River', have related drilling_summaries records with totaldrilled at least 0, and also have related abstracts, survey_reports, and historic_titles records?",
+   "sql": "SELECT wamex_reports.anumber FROM wamex_reports\nJOIN drilling_summaries ON wamex_reports.anumber = drilling_summaries.anumber\nJOIN abstracts ON wamex_reports.anumber = abstracts.anumber\nJOIN survey_reports ON wamex_reports.anumber = survey_reports.anumber\nJOIN historic_titles ON wamex_reports.anumber = historic_titles.anumber\nWHERE drilling_summaries.totaldrilled >= 0 AND wamex_reports.projectname = 'Rudall River'",
+   "strategy": "4iE",
+   "tier": "expert"
+  },
+  {
+   "uid": "7aefbc92-f2b4-4c34-a026-b074f23e6523",
+   "db": "soccer_2016",
+   "source": "bird",
+   "question": "Which matches had the man of the match born on 1983-07-09 representing Australia?",
+   "sql": "SELECT match.match_id FROM match\nJOIN player ON match.man_of_the_match = player.player_id\nJOIN country ON player.country_name = country.country_id\nJOIN country AS country__1 ON country.country_id = country__1.country_id\nWHERE country.country_name = 'Australia' AND player.dob = '1983-07-09'",
+   "strategy": "3pE",
+   "tier": "expert"
+  },
+  {
+   "uid": "6c34682d-8245-4e4b-bbf0-ec5cde2ea277",
+   "db": "soccer_2016",
+   "source": "bird",
+   "question": "Which matches played on 2008-04-20 at Eden Gardens had a win margin of at most 5, with seasons from 2008 or later where the man of the series is exactly 32, the purple cap is at least 102, and the orange cap is at least 100?",
+   "sql": "SELECT match.match_id FROM match\nJOIN season ON match.season_id = season.season_id\nJOIN venue ON match.venue_id = venue.venue_id\nWHERE match.win_margin <= 5.0 AND match.match_date = '2008-04-20' AND season.purple_cap >= 102 AND season.season_year >= 2008 AND season.orange_cap >= 100 AND venue.venue_name = 'Eden Gardens' AND season.man_of_the_series = 32",
+   "strategy": "2iH",
+   "tier": "hard"
+  },
+  {
+   "uid": "8fa4a377-4c7e-4e7d-b3b1-08b927dd8c86",
+   "db": "soccer_2016",
+   "source": "bird",
+   "question": "Which matches played on 2010-03-26 had a win margin of at least 8.0?",
+   "sql": "SELECT match.match_id FROM match\nJOIN venue ON match.venue_id = venue.venue_id\nWHERE match.win_margin >= 8.0 AND match.match_date = '2010-03-26'",
+   "strategy": "1pE",
+   "tier": "medium"
+  },
+  {
+   "uid": "05b8c64f-5e95-49dd-bd76-7ac950431ed2",
+   "db": "music_1",
+   "source": "spider",
+   "question": "Which genres have songs with a resolution of at least 1080 and artists that prefer those genres?",
+   "sql": "SELECT genre.g_name FROM genre\nJOIN artist ON genre.g_name = artist.preferred_genre\nJOIN song ON genre.g_name = song.genre_is\nWHERE song.resolution >= 1080",
+   "strategy": "2iE",
+   "tier": "hard"
+  },
+  {
+   "uid": "5562f33d-fbfe-4295-a0f8-87456baef2d6",
+   "db": "wamex",
+   "source": "wamex",
+   "question": "Which wamex_reports are dated exactly on 2016-02-04?",
+   "sql": "SELECT wamex_reports.anumber FROM wamex_reports\nWHERE wamex_reports.reportdate = '2016-02-04'",
+   "strategy": "0E",
+   "tier": "easy"
+  },
+  {
+   "uid": "86abf67d-7c81-46a8-9067-543bc8e00aa4",
+   "db": "csu_1",
+   "source": "spider",
+   "question": "Which campuses have data linked to San Jose State University in fees, degrees, discipline enrollments, and general enrollments?",
+   "sql": "SELECT campuses.id FROM campuses\nJOIN csu_fees ON campuses.id = csu_fees.campus\nJOIN degrees ON campuses.id = degrees.campus\nJOIN discipline_enrollments ON campuses.id = discipline_enrollments.campus\nJOIN enrollments ON campuses.id = enrollments.campus\nWHERE campuses.campus = 'San Jose State University'",
+   "strategy": "4iE",
+   "tier": "expert"
+  },
+  {
+   "uid": "1512c0bc-11ce-6b58-de4f-52b8699edac5",
+   "db": "european_football_1",
+   "source": "bird",
+   "question": "Which competitions in Spain have featured Real Madrid hosting Getafe in seasons from 2015 or later?",
+   "sql": "SELECT divisions.division FROM divisions\nJOIN matchs ON divisions.division = matchs.div\nWHERE matchs.ftr = 'D' AND divisions.country = 'England' AND matchs.fthg >= 2 AND matchs.season = 2007 AND matchs.awayteam = 'Fulham' AND matchs.date >= '2006-12-30' AND matchs.ftag >= 2",
+   "strategy": "1pM",
+   "tier": "medium"
+  },
+  {
+   "uid": "321984b3-319d-4b69-b0a4-fd336525942c",
+   "db": "cre_Docs_and_Epenses",
+   "source": "spider",
+   "question": "Which documents named Review on French files, dated on or before 1980-10-22 14:17:11, are linked to the Population Research project and have a CV type described as excellent with government expense details?",
+   "sql": "SELECT documents.document_id FROM documents\nJOIN projects ON documents.project_id = projects.project_id\nJOIN ref_document_types ON documents.document_type_code = ref_document_types.document_type_code\nJOIN documents_with_expenses ON documents.document_id = documents_with_expenses.document_id\nWHERE ref_document_types.document_type_name = 'CV' AND ref_document_types.document_type_description = 'excellent' AND documents_with_expenses.document_details = 'government' AND projects.project_details = 'Population Research project' AND documents.document_date <= '1980-10-22 14:17:11' AND documents.document_name = 'Review on French files'",
+   "strategy": "3iH",
+   "tier": "expert"
+  },
+  {
+   "uid": "fc28fc65-3d4d-e8eb-7cd3-f2c4c7b77bf9",
+   "db": "climbing",
+   "source": "spider",
+   "question": "Which mountains in Kenya that are exactly 4985.0 meters high have been climbed by someone from West Germany?",
+   "sql": "SELECT mountain.mountain_id FROM mountain\nJOIN climber ON mountain.mountain_id = climber.mountain_id\nWHERE mountain.height >= 5895.0",
+   "strategy": "1pM",
+   "tier": "medium"
+  },
+  {
+   "uid": "a408fa61-a559-4c0a-8b1f-ebeb80ed75c7",
+   "db": "epinions_1",
+   "source": "spider",
+   "question": "Which users named Helen have reviews with a rank of at least 5 and a rating of at most 5?",
+   "sql": "SELECT useracct.u_id FROM useracct\nJOIN review ON useracct.u_id = review.u_id\nJOIN item ON review.i_id = item.i_id\nWHERE review.rank >= 5 AND review.rating <= 5 AND useracct.name = 'Helen'",
+   "strategy": "2pM",
+   "tier": "hard"
+  },
+  {
+   "uid": "897dcc1b-238f-b333-73ec-1fe8b78bec24",
+   "db": "tracking_share_transactions",
+   "source": "spider",
+   "question": "Which transactions involving transaction types and lots have an amount of transaction at most 48777.969?",
+   "sql": "SELECT transactions.transaction_id FROM transactions\nJOIN ref_transaction_types ON transactions.transaction_type_code = ref_transaction_types.transaction_type_code\nJOIN investors ON transactions.investor_id = investors.investor_id\nWHERE transactions.share_count = '930'",
+   "strategy": "2iE",
+   "tier": "hard"
+  },
+  {
+   "uid": "620120aa-d544-4dac-86c2-0844c73f8bc0",
+   "db": "wamex",
+   "source": "wamex",
+   "question": "Which wamex_reports entities have the projectname exactly equal to 'Murrin Murrin Hepi', have operators exactly equal to 'NIWEST LTD', and also have related documents and related digital_files records?",
+   "sql": "SELECT wamex_reports.anumber FROM wamex_reports\nJOIN documents ON wamex_reports.anumber = documents.anumber\nJOIN digital_files ON wamex_reports.anumber = digital_files.anumber\nWHERE wamex_reports.projectname = 'Murrin Murrin Hepi' AND wamex_reports.operators = 'NIWEST LTD'",
+   "strategy": "2iE",
+   "tier": "hard"
+  },
+  {
+   "uid": "196f5df4-16bd-4462-a6dc-94e33a48f685",
+   "db": "station_weather",
+   "source": "spider",
+   "question": "Which stations belong to the Carpenders Park network and are located within the Three Rivers local authority?",
+   "sql": "SELECT station.id FROM station\nWHERE station.network_name = 'Carpenders Park' AND station.local_authority = 'Three Rivers'",
+   "strategy": "0E",
+   "tier": "easy"
+  },
+  {
+   "uid": "1f5779d0-5be5-41aa-a71f-7db56c8bdde3",
+   "db": "local_govt_and_lot",
+   "source": "spider",
+   "question": "Which things of type Commen are associated with Denesik and Sons Party and have service details that are exactly Satisfied?",
+   "sql": "SELECT things.thing_id FROM things\nJOIN organizations ON things.organization_id = organizations.organization_id\nJOIN services ON organizations.organization_id = services.organization_id\nWHERE organizations.organization_details = 'Denesik and Sons Party' AND things.type_of_thing_code = 'Commen' AND things.service_details = 'Satisfied'",
+   "strategy": "2pM",
+   "tier": "hard"
+  },
+  {
+   "uid": "3c081a38-4a0a-4f34-9f7f-0f9ae3de9191",
+   "db": "phone_market",
+   "source": "spider",
+   "question": "Which phones have exactly 32GB of memory and where the carrier is Sprint?",
+   "sql": "SELECT phone.phone_id FROM phone\nWHERE phone.memory_in_g = 32 AND phone.carrier = 'Sprint'",
+   "strategy": "0E",
+   "tier": "easy"
+  },
+  {
+   "uid": "272d4bc2-b7df-4fc6-aa8f-d341102ba6a8",
+   "db": "retail_complains",
+   "source": "bird",
+   "question": "What districts are located in states where the region is Midwest?",
+   "sql": "SELECT district.district_id FROM district\nJOIN state ON district.state_abbrev = state.statecode\nWHERE state.region = 'Midwest'",
+   "strategy": "1pE",
+   "tier": "medium"
+  },
+  {
+   "uid": "60b3ad92-9e48-4537-b489-18bcec0703aa",
+   "db": "retail_complains",
+   "source": "bird",
+   "question": "Which districts have clients with state equal to 'CA', phone number exactly '219-918-0634', city exactly 'Los Angeles', first name exactly 'Tiago', email exactly 'tiago.costa229@gmail.com', age exactly 57, and also have associated reviews?",
+   "sql": "SELECT district.district_id FROM district\nJOIN client ON district.district_id = client.district_id\nJOIN reviews ON district.district_id = reviews.district_id\nWHERE client.state = 'CA' AND client.phone = '219-918-0634' AND client.city = 'Los Angeles' AND client.first = 'Tiago' AND client.email = 'tiago.costa229@gmail.com' AND client.age = 57",
+   "strategy": "2iH",
+   "tier": "hard"
+  },
+  {
+   "uid": "ea3ce8f7-a867-4e4d-8ced-fa5e6dc27761",
+   "db": "cre_Doc_Control_Systems",
+   "source": "spider",
+   "question": "Which documents with receipt number 61 and other details exactly w, received on or after 1982-09-27 14:52:15, are currently working on and handled by the shipping agent named Ship with description t, whose drafts have details exactly m?",
+   "sql": "SELECT documents.document_id FROM documents\nJOIN ref_shipping_agents ON documents.shipping_agent_code = ref_shipping_agents.shipping_agent_code\nJOIN ref_document_status ON documents.document_status_code = ref_document_status.document_status_code\nJOIN document_drafts ON documents.document_id = document_drafts.document_id\nWHERE ref_shipping_agents.shipping_agent_name = 'Ship' AND ref_shipping_agents.shipping_agent_description = 't' AND documents.receipt_number = '61' AND ref_document_status.document_status_description = 'currently working on' AND document_drafts.draft_details = 'm' AND documents.receipt_date >= '1982-09-27 14:52:15' AND documents.other_details = 'w'",
+   "strategy": "3iH",
+   "tier": "expert"
+  },
+  {
+   "uid": "e9c10bc8-a04b-4149-b1d5-982280324b75",
+   "db": "works_cycles",
+   "source": "bird",
+   "question": "Which products have related productcosthistory records with a modifieddate at least '2013-05-16 00:00:00.0', related productreview records with a rating at least 4, related productdocument records, related productinventory records, and have a standardcost exactly 35.9596?",
+   "sql": "SELECT product.productid FROM product\nJOIN productcosthistory ON product.productid = productcosthistory.productid\nJOIN productdocument ON product.productid = productdocument.productid\nJOIN productinventory ON product.productid = productinventory.productid\nJOIN productreview ON product.productid = productreview.productid\nWHERE productcosthistory.modifieddate >= '2013-05-16 00:00:00.0' AND productreview.rating >= 4 AND product.standardcost = 35.9596",
+   "strategy": "4iM",
+   "tier": "expert"
+  },
+  {
+   "uid": "723b438f-d5c2-411c-942e-781b97a658a5",
+   "db": "wamex",
+   "source": "wamex",
+   "question": "Which wamex reports involve the operator GOLDFIELDS PROSPECTING AREAS PTY LTD?",
+   "sql": "SELECT wamex_reports.anumber FROM wamex_reports\nJOIN abstracts ON wamex_reports.anumber = abstracts.anumber\nWHERE wamex_reports.operators = 'GOLDFIELDS PROSPECTING AREAS PTY LTD'",
+   "strategy": "1pE",
+   "tier": "medium"
+  },
+  {
+   "uid": "5bb7f647-0cc5-4561-92a3-5a1a9ff78c95",
+   "db": "document_management",
+   "source": "spider",
+   "question": "What documents have the exact name David CV?",
+   "sql": "SELECT documents.document_code FROM documents\nWHERE documents.document_name = 'David CV'",
+   "strategy": "0E",
+   "tier": "easy"
+  },
+  {
+   "uid": "0dcc5463-6b73-4a58-8492-af3d696a20ec",
+   "db": "authors",
+   "source": "bird",
+   "question": "Which conferences with the shortname ITW have papers published in journals?",
+   "sql": "SELECT conference.id FROM conference\nJOIN paper ON conference.id = paper.conferenceid\nJOIN journal ON paper.journalid = journal.id\nWHERE conference.shortname = 'ITW'",
+   "strategy": "2pE",
+   "tier": "hard"
+  },
+  {
+   "uid": "2ac60905-ba58-5858-4284-9227b1ac6b21",
+   "db": "app_store",
+   "source": "bird",
+   "question": "Which user reviews have a sentiment polarity exactly 0.09999999999999999, a sentiment subjectivity exactly 0.44999999999999996, and where sentiment is Positive?",
+   "sql": "SELECT user_reviews.app FROM user_reviews\nWHERE user_reviews.sentiment_subjectivity = '0.475' AND user_reviews.sentiment_polarity = '-0.32916666666666666' AND user_reviews.sentiment = 'Negative'",
+   "strategy": "0M",
+   "tier": "easy"
+  },
+  {
+   "uid": "0b1bc844-e1da-457c-beed-9f75ec29439b",
+   "db": "hockey",
+   "source": "bird",
+   "question": "Which master entities have related coaches with t = 4.0, related goalies with l = '14', and related awardsplayers records?",
+   "sql": "SELECT master.playerid FROM master\nJOIN coaches ON master.coachid = coaches.coachid\nJOIN awardsplayers ON master.playerid = awardsplayers.playerid\nJOIN goalies ON master.playerid = goalies.playerid\nWHERE coaches.t = 4.0 AND goalies.l = '14'",
+   "strategy": "3iE",
+   "tier": "expert"
+  },
+  {
+   "uid": "cd9bef89-25f1-d4d3-e46a-9c49566b8d85",
+   "db": "superhero",
+   "source": "bird",
+   "question": "Which superheroes named Box III from Marvel Comics are exactly 193.0 cm tall and weigh at least 110.0 kg?",
+   "sql": "SELECT superhero.id FROM superhero\nJOIN alignment ON superhero.alignment_id = alignment.id\nJOIN colour ON superhero.eye_colour_id = colour.id AND superhero.hair_colour_id = colour.id AND superhero.skin_colour_id = colour.id\nJOIN hero_attribute ON superhero.id = hero_attribute.hero_id\nWHERE superhero.weight_kg >= 383.0 AND colour.colour = 'No Colour'",
+   "strategy": "1pM",
+   "tier": "medium"
+  },
+  {
+   "uid": "f09dd0a5-148f-4d65-825d-3a3b6696d070",
+   "db": "student_assessment",
+   "source": "spider",
+   "question": "Which people with the last name Hartmann have addresses dated at most 2008-07-31 02:17:25 and are both students and candidates?",
+   "sql": "SELECT people.person_id FROM people\nJOIN students ON people.person_id = students.student_id\nJOIN people_addresses ON people.person_id = people_addresses.person_id\nJOIN candidates ON people.person_id = candidates.candidate_id\nWHERE people_addresses.date_from <= '2008-07-31 02:17:25' AND people.last_name = 'Hartmann'",
+   "strategy": "3iE",
+   "tier": "expert"
+  },
+  {
+   "uid": "5c6599b2-9e6d-c1dd-a91d-ecde091d4a76",
+   "db": "bike_1",
+   "source": "spider",
+   "question": "Which stations named San Antonio Caltrain Station in Mountain View have at least 23 docks, a longitude of -122.10675800000001, and status updates on or after 2015-06-02 13:50:03?",
+   "sql": "SELECT station.id FROM station\nWHERE station.dock_count >= 19 AND station.installation_date = '8/23/2013' AND station.name = 'San Francisco Caltrain (Townsend at 4th)'",
+   "strategy": "1pM",
+   "tier": "medium"
+  },
+  {
+   "uid": "27b726d3-fc1a-401f-b1bd-1b8bc775d6d8",
+   "db": "election_representative",
+   "source": "spider",
+   "question": "Who was the representative named James M. Quigley in the 1946 election where he received exactly 13049 votes and no more than 19.5 percent of the vote?",
+   "sql": "SELECT representative.representative_id FROM representative\nJOIN election ON representative.representative_id = election.representative_id\nWHERE election.date = '1946' AND election.votes = 13049.0 AND election.vote_percent <= 19.5 AND representative.name = 'James M. Quigley'",
+   "strategy": "1pM",
+   "tier": "medium"
+  },
+  {
+   "uid": "c68cacc2-29ba-4d00-1a14-c447753e0042",
+   "db": "flight_company",
+   "source": "spider",
+   "question": "What joint ventures named CLS Catering Services Limited are incorporated in Canada and specialize in Catering services?",
+   "sql": "SELECT operate_company.id FROM operate_company\nJOIN flight ON operate_company.id = flight.company_id\nWHERE flight.vehicle_flight_number = 'M2-F1 #61' AND flight.velocity >= 240.0 AND operate_company.name = 'Vogue Laundry Service Limited'",
+   "strategy": "0M",
+   "tier": "easy"
+  },
+  {
+   "uid": "2ecdb0a4-0fb9-4da6-a759-51b613a1cb60",
+   "db": "twitter_1",
+   "source": "spider",
+   "question": "Which user profiles named Iron Man have tweets associated with them?",
+   "sql": "SELECT user_profiles.uid FROM user_profiles\nJOIN tweets ON user_profiles.uid = tweets.uid\nWHERE user_profiles.name = 'Iron Man'",
+   "strategy": "1pE",
+   "tier": "medium"
+  },
+  {
+   "uid": "8c7671ca-2a15-4739-8bf8-63d9c1e855e4",
+   "db": "hospital_1",
+   "source": "spider",
+   "question": "What Surgical Attending Physicians who lead a department have an SSN of at most 777777777 and are affiliated with and trained in their specialties?",
+   "sql": "SELECT physician.employeeid FROM physician\nJOIN department ON physician.employeeid = department.head\nJOIN affiliated_with ON physician.employeeid = affiliated_with.physician\nJOIN trained_in ON physician.employeeid = trained_in.physician\nWHERE physician.position = 'Surgical Attending Physician' AND physician.ssn <= 777777777",
+   "strategy": "3iE",
+   "tier": "expert"
+  },
+  {
+   "uid": "fc4c2ae5-3296-44b9-8540-6137629a304d",
+   "db": "menu",
+   "source": "bird",
+   "question": "Which menus priced in Dollars have a menupage with a full width exactly equal to 3384.0?",
+   "sql": "SELECT menu.id FROM menu\nJOIN menupage ON menu.id = menupage.menu_id\nWHERE menu.currency = 'Dollars' AND menupage.full_width = 3384.0",
+   "strategy": "1pE",
+   "tier": "medium"
+  },
+  {
+   "uid": "55125f31-c132-4ead-8900-dcdf740eb91e",
+   "db": "wamex",
+   "source": "wamex",
+   "question": "Which wamex reports have COOKE J A listed as the author?",
+   "sql": "SELECT wamex_reports.anumber FROM wamex_reports\nJOIN abstracts ON wamex_reports.anumber = abstracts.anumber\nWHERE wamex_reports.authornames = 'COOKE J A'",
+   "strategy": "1pE",
+   "tier": "medium"
+  },
+  {
+   "uid": "f84ea906-f15f-4e21-8124-87631f2f3163",
+   "db": "toxicology",
+   "source": "bird",
+   "question": "Which molecules have a label of + and contain sodium atoms with single bonds?",
+   "sql": "SELECT molecule.molecule_id FROM molecule\nJOIN atom ON molecule.molecule_id = atom.molecule_id\nJOIN bond ON molecule.molecule_id = bond.molecule_id\nWHERE molecule.label = '+' AND atom.element = 'na' AND bond.bond_type = '-'",
+   "strategy": "2iM",
+   "tier": "hard"
+  },
+  {
+   "uid": "e2a1283b-d819-4e85-9a62-97b95ec4a4ac",
+   "db": "books",
+   "source": "bird",
+   "question": "Which countries named China have an address on Everett Parkway with street number 95700 in the city of Muli?",
+   "sql": "SELECT country.country_id FROM country\nJOIN address ON country.country_id = address.country_id\nWHERE address.city = 'Muli' AND country.country_name = 'China' AND address.street_name = 'Everett Parkway' AND address.street_number = '95700'",
+   "strategy": "1pM",
+   "tier": "medium"
+  },
+  {
+   "uid": "a343f5e4-79d8-9a7b-ec9d-eaec26715ce7",
+   "db": "singer",
+   "source": "spider",
+   "question": "Which singers named Christy Walton born in 1948 or later have a net worth of at least 28.8 million and have a song titled Yeah that sold at most 300000 copies and reached a highest position of at least 1?",
+   "sql": "SELECT singer.singer_id FROM singer\nWHERE singer.birth_year <= 1962.0 AND singer.citizenship = 'Germany' AND singer.net_worth_millions = 14.3 AND singer.name = 'Susanne Klatten'",
+   "strategy": "1pH",
+   "tier": "medium"
+  },
+  {
+   "uid": "9a187907-f4ce-a844-735f-c10dd22b4c8f",
+   "db": "airline",
+   "source": "bird",
+   "question": "What airports have descriptions containing Canada: Halifax Stanfield International?",
+   "sql": "SELECT airports.code FROM airports\nWHERE airports.description LIKE '%Pakistan: Gilgit Airport%'",
+   "strategy": "0E",
+   "tier": "easy"
+  },
+  {
+   "uid": "cf542209-5261-4b9a-a0bf-55d2c970e138",
+   "db": "behavior_monitoring",
+   "source": "spider",
+   "question": "Which students named Emma Frederic Rohan live in Unachester, Wisconsin, USA, and rented for the first time on or after 2017-12-05 15:20:04?",
+   "sql": "SELECT students.student_id FROM students\nJOIN addresses ON students.address_id = addresses.address_id\nWHERE students.last_name = 'Rohan' AND students.first_name = 'Emma' AND students.middle_name = 'Frederic' AND addresses.city = 'Unachester' AND addresses.country = 'USA' AND addresses.state_province_county = 'Wisconsin' AND students.date_first_rental >= '2017-12-05 15:20:04'",
+   "strategy": "1pH",
+   "tier": "medium"
+  },
+  {
+   "uid": "86ca189c-c71d-4740-a3b4-a6660fd8cf54",
+   "db": "movielens",
+   "source": "bird",
+   "question": "Who gave a rating of 4 to the movie with ID 2462153?",
+   "sql": "SELECT u2base.userid FROM u2base\nWHERE u2base.rating = '4' AND u2base.movieid = 2462153",
+   "strategy": "0E",
+   "tier": "easy"
+  },
+  {
+   "uid": "bc217af7-a164-49cc-9f86-442983df6731",
+   "db": "soccer_2016",
+   "source": "bird",
+   "question": "What matches with a win margin exactly 11.0 took place on or after 2013-04-17 at Subrata Roy Sahara Stadium?",
+   "sql": "SELECT match.match_id FROM match\nJOIN venue ON match.venue_id = venue.venue_id\nWHERE match.match_date >= '2013-04-17' AND match.win_margin = 11.0 AND venue.venue_name = 'Subrata Roy Sahara Stadium'",
+   "strategy": "1pM",
+   "tier": "medium"
+  },
+  {
+   "uid": "c6973ee8-2de9-44f7-85de-368aec4fa7a8",
+   "db": "allergy_1",
+   "source": "spider",
+   "question": "Which allergies are reported by students who are at least 18 years old?",
+   "sql": "SELECT allergy_type.allergy FROM allergy_type\nJOIN has_allergy ON allergy_type.allergy = has_allergy.allergy\nJOIN student ON has_allergy.stuid = student.stuid\nWHERE student.age >= 18",
+   "strategy": "2pE",
+   "tier": "hard"
+  },
+  {
+   "uid": "208d7c91-0f34-c82d-bfd1-dfcac962d210",
+   "db": "wamex",
+   "source": "wamex",
+   "question": "Which wamex reports authored by BECKWITH A F belong to the Tabletop project?",
+   "sql": "SELECT wamex_reports.anumber FROM wamex_reports\nJOIN abstracts ON wamex_reports.anumber = abstracts.anumber\nWHERE wamex_reports.operators = 'Kalnorth Gold Mines Ltd' AND wamex_reports.authornames = 'CARTER A D'",
+   "strategy": "1pE",
+   "tier": "medium"
+  },
+  {
+   "uid": "1cb09b86-2eeb-466d-a185-bc3e5f557f51",
+   "db": "journal_committee",
+   "source": "spider",
+   "question": "Which journals with sales exactly 5342 and theme Cincinnati Bengals have an article by editor Gra\u017cyna Wolszczak who is at most 54 years old?",
+   "sql": "SELECT journal.journal_id FROM journal\nJOIN journal_committee ON journal.journal_id = journal_committee.journal_id\nJOIN editor ON journal_committee.editor_id = editor.editor_id\nWHERE editor.age <= 54.0 AND journal.sales = 5342 AND journal.theme = 'Cincinnati Bengals' AND editor.name = 'Gra\u017cyna Wolszczak' AND journal_committee.work_type = 'Article'",
+   "strategy": "2pM",
+   "tier": "hard"
+  },
+  {
+   "uid": "798f4c1b-f54c-4460-8785-6efa52d1974b",
+   "db": "cre_Doc_Template_Mgt",
+   "source": "spider",
+   "question": "Which template types are described exactly as Book and have templates with a date effective to on or after 1994-12-07 13:26:23?",
+   "sql": "SELECT ref_template_types.template_type_code FROM ref_template_types\nJOIN templates ON ref_template_types.template_type_code = templates.template_type_code\nWHERE ref_template_types.template_type_description = 'Book' AND templates.date_effective_to >= '1994-12-07 13:26:23'",
+   "strategy": "1pE",
+   "tier": "medium"
+  },
+  {
+   "uid": "d3301181-aa99-42f2-91fa-82c72c8093d5",
+   "db": "simpson_episodes",
+   "source": "bird",
+   "question": "Which episodes have associated awards and keywords and received votes with exactly 1.7 percent?",
+   "sql": "SELECT episode.episode_id FROM episode\nJOIN award ON episode.episode_id = award.episode_id\nJOIN keyword ON episode.episode_id = keyword.episode_id\nJOIN vote ON episode.episode_id = vote.episode_id\nWHERE vote.percent = 1.7",
+   "strategy": "3iE",
+   "tier": "expert"
+  },
+  {
+   "uid": "6357eaf5-dc4d-44b9-be63-5f5ee06b9234",
+   "db": "e_learning",
+   "source": "spider",
+   "question": "What subjects have courses taught by an author whose middle name is Keira and password is e96c0bcbbbb14747747a56ff4c17354f343a5b4f?",
+   "sql": "SELECT subjects.subject_id FROM subjects\nJOIN courses ON subjects.subject_id = courses.subject_id\nJOIN course_authors_and_tutors ON courses.author_id = course_authors_and_tutors.author_id\nWHERE course_authors_and_tutors.middle_name = 'Keira' AND course_authors_and_tutors.password = 'e96c0bcbbbb14747747a56ff4c17354f343a5b4f'",
+   "strategy": "2pE",
+   "tier": "hard"
+  },
+  {
+   "uid": "dd1fcece-6ab1-4722-a88e-eb0522c859f8",
+   "db": "county_public_safety",
+   "source": "spider",
+   "question": "Which county public safety entries from Castlegar have a crime rate of at most 150.0?",
+   "sql": "SELECT county_public_safety.county_id FROM county_public_safety\nWHERE county_public_safety.crime_rate <= 150.0 AND county_public_safety.name = 'Castlegar'",
+   "strategy": "0E",
+   "tier": "easy"
+  },
+  {
+   "uid": "8b987d69-bdf9-492d-c935-d2d042b86fac",
+   "db": "wamex",
+   "source": "wamex",
+   "question": "Which reports with target commodities exactly COPPER,ZINC, authored by UREN B J and operated by SAMANTHA EXPLORATION NL, have confidentiality as OPEN FILE and a report date on or before 1985-01-31?",
+   "sql": "SELECT wamex_reports.anumber FROM wamex_reports\nJOIN drilling_summaries ON wamex_reports.anumber = drilling_summaries.anumber\nJOIN documents ON wamex_reports.anumber = documents.anumber\nJOIN digital_files ON wamex_reports.anumber = digital_files.anumber\nJOIN historic_titles ON wamex_reports.anumber = historic_titles.anumber\nWHERE wamex_reports.keywords LIKE '%Geochemistry%'",
+   "strategy": "0M",
+   "tier": "easy"
+  },
+  {
+   "uid": "97ae1a7d-2618-4fd2-80bf-963830be160d",
+   "db": "student_loan",
+   "source": "bird",
+   "question": "Which people were enrolled at the school occ during month 1?",
+   "sql": "SELECT person.name FROM person\nJOIN enrolled ON person.name = enrolled.name\nWHERE enrolled.month = 1 AND enrolled.school = 'occ'",
+   "strategy": "1pE",
+   "tier": "medium"
+  },
+  {
+   "uid": "e84fe711-51f0-4292-9b7f-b1096d729fa0",
+   "db": "address",
+   "source": "bird",
+   "question": "Which zip data entries have a water area that is exactly 4.506?",
+   "sql": "SELECT zip_data.zip_code FROM zip_data\nJOIN state ON zip_data.state = state.abbreviation\nJOIN country ON zip_data.zip_code = country.zip_code\nWHERE zip_data.water_area = 4.506",
+   "strategy": "2iE",
+   "tier": "hard"
+  },
+  {
+   "uid": "7cfec3fd-7ea9-466f-ace2-24572207d99b",
+   "db": "retail_complains",
+   "source": "bird",
+   "question": "Where are the districts in the New England division that have a client named Damien Schneider from Boston, living at Unit 80 with phone 617-197-2688, who gave Eagle National Bank a 1-star review?",
+   "sql": "SELECT district.district_id FROM district\nJOIN client ON district.district_id = client.district_id\nJOIN state ON district.state_abbrev = state.statecode\nJOIN reviews ON district.district_id = reviews.district_id\nWHERE reviews.product = 'Eagle National Bank' AND client.phone = '617-197-2688' AND reviews.stars = 1 AND client.last = 'Schneider' AND client.city = 'Boston' AND district.division = 'New England' AND client.first = 'Damien' AND client.address_2 = 'Unit 80'",
+   "strategy": "3iH",
+   "tier": "expert"
+  },
+  {
+   "uid": "5dc360ea-abea-47f9-a70d-acc217f27dbd",
+   "db": "donor",
+   "source": "bird",
+   "question": "Which projects in the Indianola School District focus on Literacy & Language, are not eligible for the Double Your Impact match, have fulfillment labor and materials exactly 30.0, and are neither Teach For America nor magnet school projects?",
+   "sql": "SELECT projects.projectid FROM projects\nWHERE projects.school_district = 'Indianola School District' AND projects.secondary_focus_area = 'Literacy & Language' AND projects.eligible_double_your_impact_match = 'f' AND projects.fulfillment_labor_materials = 30.0 AND projects.teacher_teach_for_america = 'f' AND projects.school_magnet = 'f'",
+   "strategy": "0H",
+   "tier": "easy"
+  },
+  {
+   "uid": "fc3a1983-0e61-48fb-bd9c-e8ed0dd62103",
+   "db": "hockey",
+   "source": "bird",
+   "question": "Who in the master list was born on the 25th in 1903 in Ottawa, last played in the NHL in 1936, and had a coach with a length of exactly 24.0?",
+   "sql": "SELECT master.playerid FROM master\nJOIN coaches ON master.coachid = coaches.coachid\nJOIN goaliessc ON master.playerid = goaliessc.playerid\nWHERE master.birthyear = '1903' AND master.birthday = '25' AND master.birthcity = 'Ottawa' AND master.lastnhl = '1936' AND coaches.l = 24.0",
+   "strategy": "2iM",
+   "tier": "hard"
+  },
+  {
+   "uid": "e5cae6eb-ac67-4f5f-9ef0-2eee007f9f30",
+   "db": "performance_attendance",
+   "source": "spider",
+   "question": "Which performances hosted by Boston Bruins at TD Garden on February 2 had at least 165 attendees and member attendance with at least one piece played?",
+   "sql": "SELECT performance.performance_id FROM performance\nJOIN member_attendance ON performance.performance_id = member_attendance.performance_id\nWHERE performance.location = 'TD Garden' AND performance.host = 'Boston Bruins' AND member_attendance.num_of_pieces >= 1 AND performance.date = 'February 2' AND performance.attendance >= 165",
+   "strategy": "1pM",
+   "tier": "medium"
+  },
+  {
+   "uid": "18e44231-22ac-408a-be28-1f4aabbd4c15",
+   "db": "voter_1",
+   "source": "spider",
+   "question": "Which contestants named Kelly Clauss received votes since 2018-03-09 19:03:39 from phone numbers at most 6209222712?",
+   "sql": "SELECT contestants.contestant_number FROM contestants\nJOIN votes ON contestants.contestant_number = votes.contestant_number\nWHERE contestants.contestant_name = 'Kelly Clauss' AND votes.created >= '2018-03-09 19:03:39' AND votes.phone_number <= 6209222712",
+   "strategy": "1pM",
+   "tier": "medium"
+  },
+  {
+   "uid": "58e4d970-934d-0338-8529-a60fc517adc6",
+   "db": "address",
+   "source": "bird",
+   "question": "Which areas had a population of exactly 2939.0 in 2010 and an annual payroll of exactly 763104000.0?",
+   "sql": "SELECT zip_data.zip_code FROM zip_data\nJOIN state ON zip_data.state = state.abbreviation\nJOIN cbsa ON zip_data.cbsa = cbsa.cbsa\nJOIN alias ON zip_data.zip_code = alias.zip_code\nWHERE zip_data.employees >= 806.0 AND zip_data.population_2010 = 4845.0",
+   "strategy": "2pE",
+   "tier": "hard"
+  },
+  {
+   "uid": "388ee993-285a-4f67-8120-ab84cc7dfdb9",
+   "db": "cre_Docs_and_Epenses",
+   "source": "spider",
+   "question": "What documents named Review on French files are typed as CV, related to government expenses, and linked to Open Project statements?",
+   "sql": "SELECT documents.document_id FROM documents\nJOIN projects ON documents.project_id = projects.project_id\nJOIN ref_document_types ON documents.document_type_code = ref_document_types.document_type_code\nJOIN statements ON documents.document_id = statements.statement_id\nJOIN documents_with_expenses ON documents.document_id = documents_with_expenses.document_id\nWHERE documents.document_name = 'Review on French files' AND documents_with_expenses.document_details = 'government' AND statements.statement_details = 'Open Project' AND ref_document_types.document_type_name = 'CV'",
+   "strategy": "4iM",
+   "tier": "expert"
+  },
+  {
+   "uid": "73c50e7e-715f-44e5-a121-dc2f83d5c1ba",
+   "db": "company_1",
+   "source": "spider",
+   "question": "Who is the employee with the social security number exactly 987654321?",
+   "sql": "SELECT employee.fname FROM employee\nWHERE employee.ssn = 987654321",
+   "strategy": "0E",
+   "tier": "easy"
+  },
+  {
+   "uid": "d185ab21-f2c9-4da7-b5f0-63cea572207b",
+   "db": "wamex",
+   "source": "wamex",
+   "question": "Which wamex_reports include the keyword \"Data review\" and have Golden Phoenix Australia Pty Ltd as the operator?",
+   "sql": "SELECT wamex_reports.anumber FROM wamex_reports\nWHERE wamex_reports.keywords LIKE '%Data review%' AND wamex_reports.operators = 'Golden Phoenix Australia Pty Ltd'",
+   "strategy": "0E",
+   "tier": "easy"
+  },
+  {
+   "uid": "04b5aa75-0a23-474b-85ba-e49f9b36f737",
+   "db": "customers_campaigns_ecommerce",
+   "source": "spider",
+   "question": "Which customers have a billing address?",
+   "sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nWHERE customer_addresses.address_type_code = 'Billing'",
+   "strategy": "1pE",
+   "tier": "medium"
+  },
+  {
+   "uid": "2ee374b1-ceb5-4c7b-8148-003963ca9202",
+   "db": "wamex",
+   "source": "wamex",
+   "question": "Which reports for the Lasseters Folly North project exactly target GOLD, have confidentiality as OPEN FILE, were reported on 2021-07-26, come from NEWMONT EXPLORATION PTY LTD, include Airborne electromagnetic (AEM) surveys, have documents in .pdf format, and have geo-chemistry samples of at most 153?",
+   "sql": "SELECT wamex_reports.anumber FROM wamex_reports\nJOIN abstracts ON wamex_reports.anumber = abstracts.anumber\nJOIN survey_reports ON wamex_reports.anumber = survey_reports.anumber\nJOIN documents ON wamex_reports.anumber = documents.anumber\nJOIN geo_chemistry ON wamex_reports.anumber = geo_chemistry.anumber\nWHERE wamex_reports.targetcommoditiesnames = 'GOLD' AND wamex_reports.projectname = 'Lasseters Folly North' AND wamex_reports.confidentiality = 'OPEN FILE' AND survey_reports.surveytype = 'Airborne electromagnetic (AEM)' AND wamex_reports.reportdate = '2021-07-26' AND geo_chemistry.numberofsamples <= 153 AND documents.filetype = '.pdf' AND wamex_reports.operators = 'NEWMONT EXPLORATION PTY LTD'",
+   "strategy": "4iH",
+   "tier": "expert"
+  },
+  {
+   "uid": "84fcec81-358d-4d78-a8e9-800ac12c9860",
+   "db": "assets_maintenance",
+   "source": "spider",
+   "question": "Which third party companies named Grimes, Mosciski and Renner are located at 9405 Leffler Hollow Apt. 753, have assets with make CN and model 27 du disposed on or before 2018-03-20 22:45:00, contracts ending exactly on 2018-03-09 10:40:10, and have maintenance engineers where first name is Samanta and last name is Hauck?",
+   "sql": "SELECT third_party_companies.company_id FROM third_party_companies\nJOIN maintenance_contracts ON third_party_companies.company_id = maintenance_contracts.maintenance_contract_company_id\nJOIN assets ON third_party_companies.company_id = assets.supplier_company_id\nJOIN maintenance_engineers ON third_party_companies.company_id = maintenance_engineers.company_id\nWHERE assets.asset_disposed_date <= '2018-03-20 22:45:00' AND maintenance_engineers.first_name = 'Samanta' AND maintenance_engineers.last_name = 'Hauck' AND assets.asset_make = 'CN' AND third_party_companies.company_address = '9405 Leffler Hollow Apt. 753' AND third_party_companies.company_name = 'Grimes, Mosciski and Renner' AND assets.asset_model = '27 du' AND maintenance_contracts.contract_end_date = '2018-03-09 10:40:10'",
+   "strategy": "3iH",
+   "tier": "expert"
+  },
+  {
+   "uid": "93b24309-5b50-461f-a36c-b12dae74c5d4",
+   "db": "e_government",
+   "source": "spider",
+   "question": "Which parties have started their forms on or before 2017-12-04 16:57:31 where the form_status_code is Partially Completed?",
+   "sql": "SELECT parties.party_id FROM parties\nJOIN party_addresses ON parties.party_id = party_addresses.party_id\nJOIN party_forms ON parties.party_id = party_forms.party_id\nJOIN party_services ON parties.party_id = party_services.customer_id\nWHERE party_forms.date_completion_started <= '2017-12-04 16:57:31' AND party_forms.form_status_code = 'Partially Completed'",
+   "strategy": "3iE",
+   "tier": "expert"
+  },
+  {
+   "uid": "28990af1-944d-4173-9352-5c5e82ebace6",
+   "db": "cookbook",
+   "source": "bird",
+   "question": "Which recipes titled French Apple Pie take at most 45.0 minutes to cook and use exactly 0.25 cup(s) of ingredients with nutrition containing exactly 223.78 calories, 286.54 vitamin_a, and 24.76 percent calories from fat?",
+   "sql": "SELECT recipe.recipe_id FROM recipe\nJOIN quantity ON recipe.recipe_id = quantity.recipe_id\nJOIN nutrition ON quantity.recipe_id = nutrition.recipe_id\nWHERE quantity.unit = 'cup(s)' AND nutrition.calories = 223.78 AND nutrition.vitamin_a = 286.54 AND recipe.cook_min <= 45.0 AND quantity.max_qty = 0.25 AND recipe.title = 'French Apple Pie' AND nutrition.pcnt_cal_fat = 24.76",
+   "strategy": "2pH",
+   "tier": "hard"
+  },
+  {
+   "uid": "6e87a19c-5c20-1fcf-e770-30400a350485",
+   "db": "apartment_rentals",
+   "source": "spider",
+   "question": "Which flats have at least 3 bedrooms but no more than 1 bathroom?",
+   "sql": "SELECT apartments.apt_id FROM apartments\nWHERE apartments.apt_number = 'Suite 693'",
+   "strategy": "0M",
+   "tier": "easy"
+  },
+  {
+   "uid": "b820af52-9b73-40dc-b51a-b1424c009ce4",
+   "db": "human_resources",
+   "source": "bird",
+   "question": "What locations have an address that is exactly 316 S. State St?",
+   "sql": "SELECT location.locationid FROM location\nWHERE location.address = '316 S. State St'",
+   "strategy": "0E",
+   "tier": "easy"
+  },
+  {
+   "uid": "db99147c-0ea9-47a8-a0aa-f018dd6ec0a2",
+   "db": "party_host",
+   "source": "spider",
+   "question": "What parties held at Heineken Music Hall Amsterdam have the QrimeTime theme, ran exactly from 2004 to 2007, have at most 4 hosts, and include a main person in charge?",
+   "sql": "SELECT party.party_id FROM party\nJOIN party_host ON party.party_id = party_host.party_id\nWHERE party.number_of_hosts <= 4 AND party.party_theme = 'QrimeTime' AND party.first_year = '2004' AND party.last_year = '2007' AND party_host.is_main_in_charge = 'T' AND party.location = 'Heineken Music Hall Amsterdam'",
+   "strategy": "1pH",
+   "tier": "medium"
+  }
+ ],
+ "naturalness": [],
+ "seed": 43
+}

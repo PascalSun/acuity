@@ -47,6 +47,12 @@ python -m talk2metadata.cli analysis wamex generate-qa --db wamex.sqlite --mode 
 | Operational-protocol Spider check (D9, Result 1) | `results/operational_spider.json`, `records/spider_operational/` | `scripts/operational_spider.py` |
 | Cost accounting | `results/cost_reconstruction.json` | `scripts/cost_reconstruction.py` |
 | Memorization probe | `results/contamination_probe_full.json` | see `generator/` probe module |
+| Human faithfulness audit (Threats, κ=0.975) | `annotation/annotation_sample_v2.json`, `annotation/annotation_key_v2.json`, `annotation/raw_faith_v2_human1.json` | `scripts/build_annotation_v2.py`, `scripts/score_annotation_v2.py` |
+
+> **ACYWA withheld from the faithfulness audit.** The paper's κ=0.975 is over the full 125-pair audit (Spider/BIRD/WAMEX/ACYWA). The 19 ACYWA pairs are omitted here because their questions embed real cell values that the ACYWA data-sharing agreement forbids redistributing (WAMEX ships in full; ACYWA row contents stay redacted throughout the artifact). The public releasable subset (Spider+BIRD+WAMEX, n=106) reproduces the result — `scripts/score_annotation_v2.py` gives κ=0.971, 21/21 planted negatives caught, 84/85 specificity.
+| Structure-matched naturalness (Threats, 4.25 vs 3.95, p=0.29) | `annotation/annotation_sample_nat2.json`, `annotation/nat2_key.json`, `annotation/raw_nat_matched_human1.json`, `annotation/nat2_results.json` | `scripts/score_naturalness_matched.py` |
+| Whole-distribution naturalness (Threats, 4.17/2.54 judge; 4.76/2.70 human) | `annotation/annotation_sample.json`, `annotation/raw_round1_nat_faith_human1.json`, `results/naturalness_fixed.json` | `scripts/eq_naturalness.py`, `scripts/score_human_annotation.py` |
+| Faithful register rewrite naturalness (Threats, +0.12, n=150) | `results/naturalness_rewrite.json`, `records/spider_rewrite_scaled/` | `scripts/naturalness_rewrite.py` |
 
 ## Reproducing
 
