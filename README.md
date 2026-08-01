@@ -4,66 +4,86 @@ Artifact for **"A Benchmark for Every Database: Annotation-Free, Coverage-Calibr
 
 Acuity turns any relational schema into an annotation-free, coverage-calibrated Text-to-SQL benchmark for the conjunctive filter–join (record-localization) workload: it derives schema-feasible structure classes from FK topology, apportions per-class quotas, synthesizes execution-verified SQL by anchor-row sampling, and releases every pair in dual form (a provably faithful canonical question + a gate-certified natural paraphrase).
 
-## Contents
+## Find what you need
 
-| Directory | What it is |
+| You want to … | Go to |
 |---|---|
-| `generator/` | Full generator + evaluation-harness source (`talk2metadata` Python package) |
-| `benchmarks/` | The released dual-form benchmarks: Spider (6,599 pairs, 158 DBs), BIRD (3,000 pairs, 72 DBs), WAMEX (500), ACYWA (500) — every pair carries `question` (natural), `canonical_question`, `sql`, `answer_row_ids`, strategy/tier labels, and provenance |
-| `records/` | All >156,597 per-question model evaluations: `spider_standard/` and `bird_standard/` (the human Spider/BIRD sets behind Table 3), `spider_natural/` (6 closed models), `spider_canonical/` (5 models), `spider_openweight/` (OmniSQL-7B + Qwen2.5-Coder-7B, natural + canonical), `bird_natural/`, `bird_canonical/`, `wamex_controlled/`, `acywa_controlled/`, `{wamex,acywa}_operational/` |
-| `results/` | Every aggregated analysis JSON behind every number printed in the paper |
-| `scripts/` | Analysis + figure scripts (offline; run against `records/` and `results/`) |
+| **Use the benchmark data** (10,599 dual-form pairs, 220 databases) | [`benchmarks/`](#the-benchmarks) — pair format below |
+| **Check a number printed in the paper** | [`results/README.md`](results/README.md) — every table/figure mapped to its canonical file and script |
+| **Re-run or extend an analysis** | [`scripts/README.md`](scripts/README.md) — every script indexed by purpose, offline/API/DB flagged |
+| **Audit the raw model answers** (156,597 per-question evaluations) | [`records/`](#the-records) |
+| **Run Acuity on your own database** | [Quickstart](#quickstart) |
+| **Reproduce the Section-7 real-schema study end-to-end** | [WAMEX database release](#data-availability) |
+| **Check the human-annotation studies** (κ=0.975, naturalness) | `annotation/` + `scripts/score_annotation_v2.py` |
+
+Superseded experiment runs are preserved in [`results/archive/`](results/archive/README.md) — nothing in the paper cites them.
+
+## Layout
+
+| Directory | Contents |
+|---|---|
+| `generator/` | Generator + evaluation-harness source (`talk2metadata` Python package) |
+| `benchmarks/` | Released dual-form pairs: Spider (6,599, 151 DBs), BIRD (3,000, 67 DBs), WAMEX (500), ACYWA (500) |
+| `records/` | Per-question model evaluations, one directory per experiment arm (`spider_natural/`, `spider_canonical/`, `spider_standard/` = human sets, `wamex_controlled/`, `wamex_operational/`, …) |
+| `results/` | Aggregated analysis JSONs — the direct backing of every printed number ([index](results/README.md)) |
+| `scripts/` | Analysis, evaluation, and figure code ([index](scripts/README.md)) |
+| `figures/` | Figure PDFs + their data files |
 | `prompts/` | The three prompts, verbatim: evaluation, paraphraser, faithfulness judge |
+| `annotation/` | Human-annotation samples, keys, raw annotator files |
 
-**Data availability.** **WAMEX ships in full**: the complete SQLite snapshot (115,174-row `wamex_reports` hub + 8 satellite tables, 407 MB / 69 MB compressed) is attached to the [`wamex-db-v1` release](https://github.com/PascalSun/acuity/releases/tag/wamex-db-v1) — decompress with `zstd -d`, SHA-256 in the release notes. With it, WAMEX benchmark generation, Gate 1 re-execution, and both evaluation regimes (Section 7) are reproducible end-to-end:
+## The benchmarks
 
-```bash
-gh release download wamex-db-v1 --repo PascalSun/acuity && zstd -d wamex.sqlite.zst
-python -m talk2metadata.cli analysis wamex generate-qa --db wamex.sqlite --mode flexbench --pairs 500
+Each database directory holds a `qa_pairs.json`. One pair:
+
+```json
+{
+  "uid": "d28e33a8-…",
+  "question":            "Which stadium has the name Forthbank Stadium?",
+  "canonical_question":  "Which stadium entities with name equal to 'Forthbank Stadium'?",
+  "sql":                 "SELECT stadium.stadium_id FROM stadium WHERE stadium.name = 'Forthbank Stadium'",
+  "answer_row_ids":      [5],
+  "answer_table":        "stadium",
+  "answer_id_column":    "stadium_id",
+  "strategy":            "0E",
+  "tier":                "easy",
+  "involved_tables":     "…", "involved_columns": "…", "involved_filters": "…", "involved_values": "…"
+}
 ```
 
-**ACYWA** is held under a government data-sharing agreement covering child-and-youth wellbeing statistics and cannot be redistributed: its released pairs and records contain question text, SQL, answer *row IDs*, provenance, and per-question verdicts, with raw row contents redacted.
+`strategy` is the structure class (join pattern `0/1p/2p/3p/2i/3i/4i` × tier `E/M/H`); `answer_row_ids` is the execution-verified gold key set (Gate 1); `question` is the LLM paraphrase certified by Gate 2, `canonical_question` the deterministic template rendering. Aggregate files: `benchmarks/{spider,bird}/all_qa_pairs.json`.
 
-## Table/Figure → script manifest
+## The records
 
-| Paper element | Data | Script |
-|---|---|---|
-| Table 2 (E1 saturation) | `results/e2_FINAL_*.json`, `benchmarks/*/generation_report.json` | `scripts/e2_analyze.py` |
-| Table 3 (E2 resolution) | `results/e2_FINAL_{spider,bird}.json`, `results/e2_final_matched4.json`, `results/e2_std_*.json` | `scripts/e2_analyze.py`, `scripts/e2_analyze_matched4.py` |
-| Composition ablation (Result 1) | `results/quota_matched_ablation_spider.json` | `scripts/quota_matched_ablation.py` |
-| BIRD power subsample (Result 1) | `results/bird_power_subsample.json` | inline in commit history; recompute via `scripts/e2_analyze.py` on n=425 draws |
-| Figure 2 (difficulty surface) | `results/surface_pattern_x_npred*.json` | `scripts/make_fig_surface.py` (3D), `scripts/make_fig_surface2d.py` (flat numeric view) |
-| Figure 7 (per-class sawtooth) | `results/e2_FINAL_spider.json` | `scripts/make_fig3_lockstep.py` |
-| Figure 8 (dual-form dumbbell) | `results/dualform_certified_permodel.json`, `results/dualform_paired_table.json`, `results/openweight_gap_analysis.json` | `scripts/make_fig_dumbbell.py`, `scripts/dualform_certified_permodel.py` |
-| Figure 9 (failure-mode taxonomy) | `results/error_taxonomy.json` | `scripts/error_taxonomy.py`, `scripts/make_fig_errors.py` |
-| Human-set evaluations (Table 3, human rows) | `records/spider_standard/`, `records/bird_standard/`, `results/e2_setsem_spider_std.json`, `results/e2_std_bird_rescored_full.json` | `scripts/e2_analyze.py` |
-| Prompting remedies (Result 3) | `results/prompting_remedies_spider.json`, `records/spider_fewshot/` | `scripts/prompting_remedies.py` |
-| Difficulty surface (Result 2) | `results/surface_cells.json`, `results/difficulty_surface_fit.json` | `scripts/build_surface_cells.py`, `scripts/fit_difficulty_surface.py` |
-| Benchmark coverage (Table 2, Figure 1) | `results/benchmark_coverage.json`, `fig1_data.json` | `scripts/build_fig1_data.py` |
-| SynSQL coverage (Related Work) | `results/synsql_coverage.json` | `scripts/build_synsql_coverage.py` |
-| Two regimes by predicate count (Table 5) | `results/regimes_by_predicate_count.json` | `scripts/regimes_by_predicate_count.py` |
-| Register control (Result 3) | `records/spider_openweight/../e2_rewrite*` inputs | `scripts/rewrite_htier_set.py` |
-| Open-weight pair (Result 3) | `results/openweight_gap_analysis.json` | `scripts/openweight_gap_analysis.py` |
-| Table 4/5 (real schemas) | `results/regimes_clean_final.json`, `results/tab_difficulty_operational.json`, `results/e2_realdb_*.json` | `scripts/tab_difficulty_operational.py` |
-| Cross-vendor judge check | `results/crossvendor_judge_spider.json` | `scripts/crossvendor_judge.py` |
-| Target-sensitivity (Result 1, π_S interpolation) | `results/pis_sensitivity_spider.json` | `scripts/pis_sensitivity.py` |
-| Rank-stability bootstrap (Section 7 regime inversion) | `results/rank_stability_realdb.json` | `scripts/rank_stability_bootstrap.py` |
-| Scaled register control (Result 3, n=709) | `results/register_control_scaled.json`, `records/spider_rewrite_scaled/` | `scripts/rewrite_register_scaled.py`, `scripts/register_control_scaled.py` |
-| QATCH head-to-head (Related Work) | `results/qatch_headtohead.json`, `records/spider_qatch/` | `scripts/qatch_headtohead.py`, `scripts/qatch_generate.py` |
-| Operational-protocol Spider check (D9, Result 1) | `results/operational_spider.json`, `records/spider_operational/` | `scripts/operational_spider.py` |
-| Cost accounting | `results/cost_reconstruction.json` | `scripts/cost_reconstruction.py` |
-| Memorization probe | `results/contamination_probe_full.json` | see `generator/` probe module |
-| Human faithfulness audit (Threats, κ=0.975) | `annotation/annotation_sample_v2.json`, `annotation/annotation_key_v2.json`, `annotation/raw_faith_v2_human1.json` | `scripts/build_annotation_v2.py`, `scripts/score_annotation_v2.py` |
+One directory per experiment arm; inside, one JSON per (model, database) with header stats and a `records` list (`uid`, `question`, `gold_sql`, `pred_sql`, `correct`, `row_f1`, `status`, `latency_s`). The arms:
 
-> **ACYWA withheld from the faithfulness audit.** The paper's κ=0.975 is over the full 125-pair audit (Spider/BIRD/WAMEX/ACYWA). The 19 ACYWA pairs are omitted here because their questions embed real cell values that the ACYWA data-sharing agreement forbids redistributing (WAMEX ships in full; ACYWA row contents stay redacted throughout the artifact). The public releasable subset (Spider+BIRD+WAMEX, n=106) reproduces the result — `scripts/score_annotation_v2.py` gives κ=0.971, 21/21 planted negatives caught, 84/85 specificity.
-| Structure-matched naturalness (Threats, 4.25 vs 3.95, p=0.29) | `annotation/annotation_sample_nat2.json`, `annotation/nat2_key.json`, `annotation/raw_nat_matched_human1.json`, `annotation/nat2_results.json` | `scripts/score_naturalness_matched.py` |
-| Whole-distribution naturalness (Threats, 4.17/2.54 judge; 4.76/2.70 human) | `annotation/annotation_sample.json`, `annotation/raw_round1_nat_faith_human1.json`, `results/naturalness_fixed.json` | `scripts/eq_naturalness.py`, `scripts/score_human_annotation.py` |
-| Faithful register rewrite naturalness (Threats, +0.12, n=150) | `results/naturalness_rewrite.json`, `records/spider_rewrite_scaled/` | `scripts/naturalness_rewrite.py` |
+`spider_standard/`, `bird_standard/` (human sets, 4 models) · `spider_natural/`, `bird_natural/` (6 models) · `spider_canonical/`, `bird_canonical/` (5 models) · `spider_openweight/` (OmniSQL-7B + Qwen2.5-Coder-7B) · `spider_fewshot/`, `spider_rewrite_scaled/`, `spider_qatch/`, `spider_operational/` · `wamex_controlled/`, `acywa_controlled/`, `wamex_operational/`, `acywa_operational/`.
 
-## Reproducing
+> **Metric note (2026-08-01).** In the `{wamex,acywa}_controlled` records, `row_f1` is scored over **result-row sets**, matching the operational harness's key-set F1 so Table 5's two regimes share one metric. Earlier snapshots of this repository scored it over row *multisets*, which penalized models that correctly wrote `DISTINCT`/`EXISTS` against fan-out joins (the same defect `e2_rescore_setex.py` had already fixed for the 0/1 `correct` field). Each rescored record keeps its old value as `row_f1_multiset`. ACYWA's values are unchanged by construction (its key has no fan-out); WAMEX's controlled means moved from 0.58–0.73 to 0.77–0.79.
+
+## Models
+
+| Alias in paper | Identifier called |
+|---|---|
+| GPT-4.1 | `gpt-4.1-2025-04-14` (dated snapshot) |
+| Claude Sonnet 4.5 | `claude-sonnet-4-5-20250929` (dated snapshot) |
+| Claude Haiku 4.5 | `claude-haiku-4-5-20251001` (dated snapshot) |
+| Gemini 2.5 Flash | `gemini-2.5-flash` (provider-current alias) |
+| GPT-4.1-mini | `gpt-4.1-mini` (alias) |
+| GPT-4o-mini | `gpt-4o-mini` (alias) |
+| OmniSQL-7B | `seeklhy/OmniSQL-7B` (open weights, TGI) |
+| Qwen2.5-Coder-7B | `Qwen/Qwen2.5-Coder-7B-Instruct` (open weights, TGI) |
+
+Evaluations ran June–July 2026; per-file `evaluated_at` timestamps ship in every record header. All calls at temperature 0 under the fixed templates in `prompts/`.
+
+## What is reproducible without any API key
+
+- **All aggregated numbers** — every table/figure recomputes offline from `records/` + `benchmarks/` via the scripts in the [results index](results/README.md).
+- **Gold answers** — Gate-1 re-execution and both Section-7 regimes replay against the released WAMEX database; Spider/BIRD replay against their public mirrors.
+- **Not frozen**: re-*generating* a benchmark or re-*querying* a model calls an LLM, so paraphrases and predictions vary with the provider; the SQL-synthesis side is seeded and deterministic given the database.
+
+## Quickstart
 
 ```bash
-# environment
 pip install -e generator/            # or: uv sync
 
 # regenerate a benchmark for a Spider database (seeded, deterministic SQL side)
@@ -79,7 +99,16 @@ python scripts/e2_resolution_eval.py \
 python scripts/e2_analyze.py --input out/ --benchmark spider
 ```
 
-Generation is seeded on the SQL side; LLM paraphrase calls are provider-dependent (model IDs and evaluation timestamps ship in the per-pair provenance blocks).
+## Data availability
+
+**WAMEX ships in full**: the complete SQLite snapshot (115,174-row `wamex_reports` hub + 8 satellite tables, 407 MB / 69 MB compressed) is attached to the [`wamex-db-v1` release](https://github.com/PascalSun/acuity/releases/tag/wamex-db-v1) — decompress with `zstd -d`, SHA-256 in the release notes. With it, WAMEX benchmark generation, Gate 1 re-execution, and both evaluation regimes (Section 7) are reproducible end-to-end:
+
+```bash
+gh release download wamex-db-v1 --repo PascalSun/acuity && zstd -d wamex.sqlite.zst
+python -m talk2metadata.cli analysis wamex generate-qa --db wamex.sqlite --mode flexbench --pairs 500
+```
+
+**ACYWA** is held under a government data-sharing agreement covering child-and-youth wellbeing statistics and cannot be redistributed: its released pairs and records contain question text, SQL, answer *row IDs*, provenance, and per-question verdicts, with raw row contents redacted. The 19 ACYWA pairs of the faithfulness audit are likewise withheld (their questions embed real cell values); the public subset (Spider+BIRD+WAMEX, n=106) reproduces the result — `scripts/score_annotation_v2.py` gives κ=0.971, 21/21 planted negatives caught, 84/85 specificity.
 
 ## License
 

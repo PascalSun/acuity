@@ -11,7 +11,7 @@ import matplotlib as _mpl
 _mpl.rcParams['pdf.fonttype'] = 42
 
 
-d = json.load(open("fig1_data.json"))
+d = json.load(open("figures/fig1_data.json"))
 classes = d["classes"]
 names = {"gpt-4.1-2025-04-14": "GPT-4.1", "claude-sonnet-4-5-20250929": "Claude Sonnet 4.5",
          "gemini-2.5-flash": "Gemini 2.5 Flash", "gpt-4.1-mini": "GPT-4.1-mini",
@@ -55,5 +55,5 @@ ax.grid(axis="y", color="#EDEFF2", lw=0.6); ax.set_axisbelow(True)
 for sp in ["top", "right"]: ax.spines[sp].set_visible(False)
 ax.legend(fontsize=6.2, frameon=False, ncol=1, loc="lower left", bbox_to_anchor=(0.005, 0.02), handlelength=1.4)
 
-plt.savefig("fig3_lockstep.pdf", bbox_inches="tight", pad_inches=0.03)
-print("saved fig3_lockstep.pdf")
+plt.savefig("figures/fig3_lockstep.pdf", bbox_inches="tight", pad_inches=0.03)
+print("saved figures/fig3_lockstep.pdf")

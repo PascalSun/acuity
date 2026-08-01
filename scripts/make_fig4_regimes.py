@@ -42,5 +42,5 @@ for ax, db, title, col in zip(axes, ['wamex', 'acywa'],
 axes[0].set_ylabel('row-F1', fontsize=6.8)
 axes[0].set_ylim(0.28, 0.93); axes[0].set_yticks([0.3, 0.5, 0.7, 0.9])
 plt.tight_layout(pad=0.15, w_pad=0.9)
-plt.savefig("fig4_regimes.pdf", bbox_inches="tight", pad_inches=0.02)
-print("saved fig4_regimes.pdf")
+plt.savefig("figures/fig4_regimes.pdf", bbox_inches="tight", pad_inches=0.02)
+print("saved figures/fig4_regimes.pdf")

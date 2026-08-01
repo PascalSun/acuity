@@ -38,5 +38,5 @@ ax2.set_title("Attributed shortfall reasons (Spider, 158 DBs; fulfillment 83.6%)
 ax2.grid(axis="x", color="#EDEFF2", lw=0.6); ax2.set_axisbelow(True)
 for sp in ["top", "right"]: ax2.spines[sp].set_visible(False)
 
-plt.savefig("fig5_quota_audit.pdf", bbox_inches="tight", pad_inches=0.03)
+plt.savefig("figures/fig5_quota_audit.pdf", bbox_inches="tight", pad_inches=0.03)
 print("saved")

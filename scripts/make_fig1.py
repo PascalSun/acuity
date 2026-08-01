@@ -15,8 +15,8 @@ _mpl.rcParams['pdf.fonttype'] = 42
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 
-d = json.load(open("fig1_data.json"))
-priv = json.load(open("fig1_private.json"))
+d = json.load(open("figures/fig1_data.json"))
+priv = json.load(open("figures/fig1_private.json"))
 classes = d["classes"]
 X = len(classes)
 
@@ -123,5 +123,5 @@ x0 = max(p1.x0, p2.x0); x1 = min(p1.x1, p2.x1)
 ax1.set_position([x0, p1.y0, x1-x0, p1.height])
 ax2.set_position([x0, p2.y0, x1-x0, p2.height])
 
-plt.savefig("fig1_blindspot.pdf", bbox_inches="tight", pad_inches=0.04)
-print("saved fig1_blindspot.pdf")
+plt.savefig("figures/fig1_blindspot.pdf", bbox_inches="tight", pad_inches=0.04)
+print("saved figures/fig1_blindspot.pdf")
