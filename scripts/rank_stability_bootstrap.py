@@ -234,23 +234,29 @@ def main():
         res, rC, rO, _ = analyze_schema(schema, rng)
         out[schema] = res
         if schema == "wamex":
-            i4o = MODELS.index("gpt-4o-mini")
-            iso = MODELS.index("claude-sonnet-4-5-20250929")
+            # Post-hoc claims, stated against the point-estimate ordering under
+            # SET-semantics row-F1. The controlled ordering on WAMEX spans only
+            # 0.026, so individual controlled ranks are near-arbitrary and these
+            # probabilities are correspondingly low -- which is itself the
+            # finding: there is no controlled ranking to invert. The robust
+            # statement is the pairwise separability contrast (3/15 vs 14/15).
+            ihk = MODELS.index("claude-haiku-4-5-20251001")
+            igf = MODELS.index("gemini-2.5-flash")
             out["wamex"]["inversion_claims"] = {
-                "P_gpt4omini_strictly_lower_rank_operational": float(
-                    np.mean(rO[i4o] > rC[i4o])
+                "P_haiku_strictly_lower_rank_operational": float(
+                    np.mean(rO[ihk] > rC[ihk])
                 ),
-                "P_gpt4omini_top2_controlled_AND_leq4th_operational": float(
-                    np.mean((rC[i4o] <= 2) & (rO[i4o] >= 4))
+                "P_flash_strictly_lower_rank_operational": float(
+                    np.mean(rO[igf] > rC[igf])
                 ),
-                "P_sonnet_5th_or_last_controlled_AND_geq3rd_operational": float(
-                    np.mean((rC[iso] >= 5) & (rO[iso] <= 3))
-                ),
-                "P_both_claims_jointly": float(
+                "P_haiku_or_flash_top2_controlled_AND_bottom2_operational": float(
                     np.mean(
-                        (rC[i4o] <= 2) & (rO[i4o] >= 4)
-                        & (rC[iso] >= 5) & (rO[iso] <= 3)
+                        ((rC[ihk] <= 2) & (rO[ihk] >= 5))
+                        | ((rC[igf] <= 2) & (rO[igf] >= 5))
                     )
+                ),
+                "P_both_bottom2_operational": float(
+                    np.mean((rO[ihk] >= 5) & (rO[igf] >= 5))
                 ),
             }
         rank_ops[schema] = rO
