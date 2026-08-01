@@ -1,6 +1,6 @@
 # scripts/ — analysis, evaluation, and figure code
 
-All scripts run from the **repository root** (paths inside are root-relative) and need only `records/`, `results/`, and `benchmarks/` unless marked **[API]** (calls a model endpoint), **[DB]** (needs a live SQLite snapshot — Spider/BIRD mirrors, or the released WAMEX database), or **[EXT]** (needs external corpora that do not ship here — the Spider/BIRD/SParC/WikiSQL question files, HF datasets, or the 9 GB SynSQL dump — located via the `T2M_ROOT` env var). Dependencies: `pip install -r ../requirements-analysis.txt`.
+All scripts run from the **repository root** (paths inside are root-relative) and need only `records/`, `results/`, and `benchmarks/` unless marked **[API]** (calls a model endpoint), **[DB]** (needs a live SQLite snapshot — Spider/BIRD mirrors, or the released WAMEX database), or **[EXT]** (needs external corpora that do not ship here — the Spider/BIRD/SParC/WikiSQL question files, HF datasets, or the 9 GB SynSQL dump — located via the `T2M_ROOT` env var). Dependencies: `pip install -r ../requirements-analysis.txt`. `../run_all.sh` runs every offline analysis + figure script and diffs the outputs against the tracked results.
 
 ## Run an evaluation
 

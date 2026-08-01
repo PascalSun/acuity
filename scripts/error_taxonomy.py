@@ -135,7 +135,7 @@ hard_share_all = sum(v for k, v in all_strat.items() if k and (k.endswith("H") o
 # consensus: all six make the same category of error / identical wrong table set
 consensus_cat = consensus_tables = 0
 res_profile = Counter()
-for u in residue:
+for u in sorted(residue):  # sorted: set iteration is hash-seed dependent and leaked into JSON key order
     cats = [classify(nat[m][u].get("gold_sql") or "", nat[m][u].get("pred_sql") or "") for m in models]
     res_profile[Counter(cats).most_common(1)[0][0]] += 1
     if len(set(cats)) == 1:
@@ -147,7 +147,7 @@ for u in residue:
 out["residue"] = {
     "n": len(residue), "share_hard_or_intersection": hard_share,
     "set_share_hard_or_intersection": hard_share_all,
-    "dominant_category_profile": dict(res_profile),
+    "dominant_category_profile": dict(sorted(res_profile.items(), key=lambda kv: (-kv[1], kv[0]))),
     "all_six_same_category": consensus_cat, "all_six_same_wrong_tableset": consensus_tables,
 }
 print(f"\n=== RESIDUE (union-unsolved) n={len(residue)} ===")

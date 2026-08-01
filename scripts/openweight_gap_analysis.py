@@ -69,10 +69,10 @@ def acc(t, us):
 
 out["finetune_gain_by_tier"] = {k: {"n": len(v), "base": acc(TAGS[1], v), "finetuned": acc(TAGS[0], v),
                                     "gain_pts": 100 * (acc(TAGS[0], v) - acc(TAGS[1], v))}
-                                for k, v in by_tier.items()}
+                                for k, v in sorted(by_tier.items())}  # sorted: dict order was hash-seed dependent
 out["finetune_gain_by_join"] = {k: {"n": len(v), "base": acc(TAGS[1], v), "finetuned": acc(TAGS[0], v),
                                     "gain_pts": 100 * (acc(TAGS[0], v) - acc(TAGS[1], v))}
-                                for k, v in by_join.items()}
+                                for k, v in sorted(by_join.items())}
 print("gain by tier:", {k: round(v["gain_pts"], 1) for k, v in sorted(out["finetune_gain_by_tier"].items())})
 print("gain by join:", {k: round(v["gain_pts"], 1) for k, v in sorted(out["finetune_gain_by_join"].items())})
 

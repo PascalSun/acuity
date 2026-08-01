@@ -77,7 +77,7 @@ Evaluations ran 2026-07-04 to 2026-07-17; per-file `evaluated_at` timestamps shi
 
 ## What is reproducible without any API key
 
-- **Aggregated numbers** — the tables and figures recompute offline from `records/` + `benchmarks/` via the scripts in the [results index](results/README.md). Three exceptions need external corpora rather than an API key: the Table 2 coverage/Figure 1 classification (Spider/BIRD/SParC/WikiSQL mirrors), the SynSQL coverage point (its 9 GB corpus), and BERTScore — flagged `[EXT]` in the scripts index.
+- **Aggregated numbers** — the tables and figures recompute offline from `records/` + `benchmarks/` via the scripts in the [results index](results/README.md). One command checks all of it: `./run_all.sh` recomputes every offline result and figure and diffs against the tracked files (verify mode; `--write` regenerates in place). Two long-running analyses are listed at the end of its output to run individually. Three exceptions need external corpora rather than an API key: the Table 2 coverage/Figure 1 classification (Spider/BIRD/SParC/WikiSQL mirrors), the SynSQL coverage point (its 9 GB corpus), and BERTScore — flagged `[EXT]` in the scripts index.
 - **Gold answers** — Gate-1 re-execution and both Section-7 regimes replay against the released WAMEX database; Spider/BIRD replay against their public mirrors.
 - **Not frozen**: re-*generating* a benchmark or re-*querying* a model calls an LLM, so paraphrases and predictions vary with the provider; the SQL-synthesis side is seeded and deterministic given the database.
 
