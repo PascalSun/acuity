@@ -1,0 +1,113 @@
+{
+  "db_id": "program_share",
+  "model": "gpt-4.1-mini",
+  "provider": "openai",
+  "tag": "gpt-4.1-mini",
+  "n": 9,
+  "n_correct": 6,
+  "accuracy": 0.6666666666666666,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-05T06:45:36.435930+00:00",
+  "records": [
+    {
+      "uid": "0ef736ea-c71c-42e0-a6b7-b105d5cb46b1",
+      "question": "What programs named Toonmax launched in 2005 or earlier have a broadcast share exactly equal to 3.0 percent?",
+      "gold_sql": "SELECT program.program_id FROM program\nJOIN broadcast ON program.program_id = broadcast.program_id\nJOIN broadcast_share ON program.program_id = broadcast_share.program_id\nWHERE program.launch <= 2005.0 AND program.name = 'Toonmax' AND broadcast_share.share_in_percent = 3.0",
+      "pred_sql": "SELECT program.Program_ID FROM program\nJOIN broadcast_share ON program.Program_ID = broadcast_share.Program_ID\nWHERE program.Name = 'Toonmax' AND program.Launch <= 2005 AND broadcast_share.Share_in_percent = 3.0",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.37
+    },
+    {
+      "uid": "1c8c3eeb-c66d-49c7-876e-12e5c33f9fa3",
+      "question": "Which programs named Kaku, originating from Beijing, owned by Beijing Television (BTV), launched in 2004 or earlier, were broadcast at night during May?",
+      "gold_sql": "SELECT program.program_id FROM program\nJOIN broadcast ON program.program_id = broadcast.program_id\nJOIN broadcast_share ON program.program_id = broadcast_share.program_id\nWHERE program.owner = 'Beijing Television (BTV)' AND broadcast_share.date LIKE '%May%' AND broadcast.time_of_day = 'Night' AND program.origin = 'Beijing' AND program.launch <= 2004.0 AND program.name = 'Kaku'",
+      "pred_sql": "SELECT program.Program_ID FROM program\nJOIN broadcast ON program.Program_ID = broadcast.Program_ID\nJOIN broadcast_share ON broadcast.Channel_ID = broadcast_share.Channel_ID AND broadcast.Program_ID = broadcast_share.Program_ID\nJOIN channel ON broadcast.Channel_ID = channel.Channel_ID\nWHERE program.Name = 'Kaku'\n  AND program.Origin = 'Beijing'\n  AND program.Owner = 'Beijing Television (BTV)'\n  AND program.Launch <= 2004\n  AND broadcast.Time_of_day = 'night'\n  AND broadcast_share.Date LIKE '____-05-%'",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.51
+    },
+    {
+      "uid": "1e023fdb-505a-439d-b6b5-700d0deb3f90",
+      "question": "Which programs that have related broadcasts and broadcast shares were launched in 2005.0 or later and originated exactly in Shanghai?",
+      "gold_sql": "SELECT program.program_id FROM program\nJOIN broadcast ON program.program_id = broadcast.program_id\nJOIN broadcast_share ON program.program_id = broadcast_share.program_id\nWHERE program.launch >= 2005.0 AND program.origin = 'Shanghai'",
+      "pred_sql": "SELECT program.Program_ID FROM program\nJOIN broadcast ON program.Program_ID = broadcast.Program_ID\nJOIN broadcast_share ON program.Program_ID = broadcast_share.Program_ID\nWHERE program.Launch >= 2005.0 AND program.Origin = 'Shanghai'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.41
+    },
+    {
+      "uid": "2f1e815e-7f9c-4e1c-bab7-9f8a4fc5ffa9",
+      "question": "Which programs launched in 2007 or later originate from Guangdong and have a broadcast share exactly equal to 1.1%?",
+      "gold_sql": "SELECT program.program_id FROM program\nJOIN broadcast ON program.program_id = broadcast.program_id\nJOIN broadcast_share ON program.program_id = broadcast_share.program_id\nWHERE broadcast_share.share_in_percent = 1.1 AND program.launch >= 2007.0 AND program.origin = 'Guangdong'",
+      "pred_sql": "SELECT DISTINCT program.Program_ID\nFROM program\nJOIN broadcast_share ON program.Program_ID = broadcast_share.Program_ID\nWHERE program.Launch >= 2007\n  AND program.Origin = 'Guangdong'\n  AND broadcast_share.Share_in_percent = 1.1",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.44
+    },
+    {
+      "uid": "8410b6a6-6375-4c81-966c-e75dd8e23aab",
+      "question": "Which programs originate exactly from Hunan and have both broadcast and broadcast share information?",
+      "gold_sql": "SELECT program.program_id FROM program\nJOIN broadcast ON program.program_id = broadcast.program_id\nJOIN broadcast_share ON program.program_id = broadcast_share.program_id\nWHERE program.origin = 'Hunan'",
+      "pred_sql": "SELECT program.Program_ID\nFROM program\nJOIN broadcast ON program.Program_ID = broadcast.Program_ID\nJOIN broadcast_share ON program.Program_ID = broadcast_share.Program_ID\nWHERE program.Origin = 'Hunan'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.25
+    },
+    {
+      "uid": "d01e7355-0c6a-4cdf-bef1-deccffc261f4",
+      "question": "Which programs owned by Hunan Broadcasting System (HBS) have a broadcast share exactly equal to 3.1 percent?",
+      "gold_sql": "SELECT program.program_id FROM program\nJOIN broadcast ON program.program_id = broadcast.program_id\nJOIN broadcast_share ON program.program_id = broadcast_share.program_id\nWHERE program.owner = 'Hunan Broadcasting System (HBS)' AND broadcast_share.share_in_percent = 3.1",
+      "pred_sql": "SELECT program.Program_ID FROM program\nJOIN broadcast_share ON program.Program_ID = broadcast_share.Program_ID\nWHERE program.Owner = 'Hunan Broadcasting System (HBS)' AND broadcast_share.Share_in_percent = 3.1",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.4
+    },
+    {
+      "uid": "f2afc81c-8381-4881-a176-8ab550e64868",
+      "question": "Which programs named Toonmax, owned by Shanghai Media Group (SMG), launched in 2005, have morning broadcasts in May with a broadcast share of at most 2.1 percent?",
+      "gold_sql": "SELECT program.program_id FROM program\nJOIN broadcast ON program.program_id = broadcast.program_id\nJOIN broadcast_share ON program.program_id = broadcast_share.program_id\nWHERE program.name = 'Toonmax' AND program.owner = 'Shanghai Media Group (SMG)' AND broadcast.time_of_day = 'Morning' AND broadcast_share.date LIKE '%May%' AND program.launch = 2005.0 AND broadcast_share.share_in_percent <= 2.1",
+      "pred_sql": "SELECT program.Program_ID FROM program\nJOIN broadcast ON program.Program_ID = broadcast.Program_ID\nJOIN broadcast_share ON broadcast.Channel_ID = broadcast_share.Channel_ID AND broadcast.Program_ID = broadcast_share.Program_ID\nWHERE program.Name = 'Toonmax' \n  AND program.Owner = 'Shanghai Media Group (SMG)'\n  AND program.Launch = 2005\n  AND broadcast.Time_of_day = 'morning'\n  AND broadcast_share.Date LIKE '____-05-%'\n  AND broadcast_share.Share_in_percent <= 2.1",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.46
+    },
+    {
+      "uid": "fb195a3b-0b5e-41d0-9ed0-61e35769d112",
+      "question": "Which programs named Aniworld, launched in 2005, owned by Hunan Broadcasting System (HBS), and originating from Hunan have broadcasts at night with at least 1.8% share during May?",
+      "gold_sql": "SELECT program.program_id FROM program\nJOIN broadcast ON program.program_id = broadcast.program_id\nJOIN broadcast_share ON program.program_id = broadcast_share.program_id\nWHERE program.launch = 2005.0 AND broadcast_share.date LIKE '%May%' AND program.origin = 'Hunan' AND program.name = 'Aniworld' AND broadcast.time_of_day = 'Night' AND broadcast_share.share_in_percent >= 1.8 AND program.owner = 'Hunan Broadcasting System (HBS)'",
+      "pred_sql": "SELECT program.Program_ID\nFROM program\nJOIN broadcast ON program.Program_ID = broadcast.Program_ID\nJOIN broadcast_share ON broadcast.Channel_ID = broadcast_share.Channel_ID AND broadcast.Program_ID = broadcast_share.Program_ID\nWHERE program.Name = 'Aniworld'\n  AND program.Launch = 2005\n  AND program.Owner = 'Hunan Broadcasting System (HBS)'\n  AND program.Origin = 'Hunan'\n  AND broadcast.Time_of_day = 'night'\n  AND broadcast_share.Share_in_percent >= 1.8\n  AND broadcast_share.Date LIKE '2005-05%'",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.59
+    },
+    {
+      "uid": "fec754db-36ef-4f70-8532-43571b2062dd",
+      "question": "Which programs owned by Beijing Television (BTV) launched in 2004 or earlier have a broadcast share exactly equal to 2.8 percent?",
+      "gold_sql": "SELECT program.program_id FROM program\nJOIN broadcast ON program.program_id = broadcast.program_id\nJOIN broadcast_share ON program.program_id = broadcast_share.program_id\nWHERE program.owner = 'Beijing Television (BTV)' AND broadcast_share.share_in_percent = 2.8 AND program.launch <= 2004.0",
+      "pred_sql": "SELECT DISTINCT program.Program_ID\nFROM program\nJOIN broadcast_share ON program.Program_ID = broadcast_share.Program_ID\nWHERE program.Owner = 'Beijing Television (BTV)'\n  AND program.Launch <= 2004\n  AND broadcast_share.Share_in_percent = 2.8",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.2
+    }
+  ]
+}

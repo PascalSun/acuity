@@ -7,7 +7,7 @@ rating per source and the distribution.
 Usage:
     uv run python scripts/py/eq_naturalness.py \
         --n 100 --judge anthropic:claude-sonnet-4-5-20250929 \
-        --output docs/papers/FlexBench/results/naturalness.json
+        --output results/naturalness.json
 """
 
 from __future__ import annotations

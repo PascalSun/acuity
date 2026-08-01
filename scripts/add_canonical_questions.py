@@ -61,13 +61,14 @@ def render_canonical(sql: str) -> str | None:
 
     # predicates: table.col OP value  (values are quoted strings or numbers)
     preds = re.findall(
-        r"(\w+)\.(\w+)\s*(>=|<=|!=|=|>|<|LIKE)\s*('(?:[^']*)'|[-\d.]+)",
+        # a quoted literal may contain doubled single quotes ('' escapes ')
+        r"(\w+)\.(\w+)\s*(>=|<=|!=|=|>|<|LIKE)\s*('(?:[^']|'')*'|[-\d.]+)",
         where,
         re.I,
     )
     cond_by_table: dict[str, list[str]] = {}
     for tbl, col, op, val in preds:
-        val = val.strip("'")
+        val = val[1:-1].replace("''", "'") if val.startswith("'") else val
         phrase = f"{humanize(col)} {OPS.get(op.upper(), op)} '{val}'"
         cond_by_table.setdefault(tbl, []).append(phrase)
 

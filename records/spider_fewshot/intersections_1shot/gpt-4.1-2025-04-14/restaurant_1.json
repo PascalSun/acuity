@@ -1,0 +1,124 @@
+{
+  "db_id": "restaurant_1",
+  "model": "gpt-4.1-2025-04-14",
+  "provider": "openai",
+  "tag": "gpt-4.1-2025-04-14",
+  "n": 10,
+  "n_correct": 9,
+  "accuracy": 0.9,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-05T06:40:25.096674+00:00",
+  "records": [
+    {
+      "uid": "08b029b1-6767-489c-96f8-a247dd327d32",
+      "question": "Which restaurants named Honeygrow have visits where customers spent at least 13.2?",
+      "gold_sql": "SELECT restaurant.resid FROM restaurant\nJOIN type_of_restaurant ON restaurant.resid = type_of_restaurant.resid\nJOIN visits_restaurant ON restaurant.resid = visits_restaurant.resid\nWHERE restaurant.resname = 'Honeygrow' AND visits_restaurant.spent >= 13.2",
+      "pred_sql": "SELECT Restaurant.ResID\nFROM Restaurant\nJOIN Visits_Restaurant ON Restaurant.ResID = Visits_Restaurant.ResID\nWHERE Restaurant.ResName = 'Honeygrow' AND Visits_Restaurant.Spent >= 13.2",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.76
+    },
+    {
+      "uid": "0bed289e-776a-43f0-a8a2-aec703f15ce5",
+      "question": "Where can I find Subway restaurants with addresses containing 3233 St Paul St?",
+      "gold_sql": "SELECT restaurant.resid FROM restaurant\nJOIN type_of_restaurant ON restaurant.resid = type_of_restaurant.resid\nJOIN visits_restaurant ON restaurant.resid = visits_restaurant.resid\nWHERE restaurant.address LIKE '%3233 St Paul St%' AND restaurant.resname = 'Subway'",
+      "pred_sql": "SELECT Restaurant.ResID FROM Restaurant WHERE ResName = 'Subway' AND Address LIKE '%3233 St Paul St%'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.86
+    },
+    {
+      "uid": "1031474f-6b3b-4223-a7f0-b2853c000fcc",
+      "question": "Which restaurants have a rating of at least 4 and were visited on or after 2017-10-08 13:00:30 where exactly 13.2 was spent?",
+      "gold_sql": "SELECT restaurant.resid FROM restaurant\nJOIN type_of_restaurant ON restaurant.resid = type_of_restaurant.resid\nJOIN visits_restaurant ON restaurant.resid = visits_restaurant.resid\nWHERE visits_restaurant.spent = 13.2 AND visits_restaurant.time >= '2017-10-08 13:00:30' AND restaurant.rating >= 4",
+      "pred_sql": "SELECT Restaurant.ResID\nFROM Restaurant\nJOIN Visits_Restaurant ON Restaurant.ResID = Visits_Restaurant.ResID\nWHERE Restaurant.Rating >= 4\n  AND Visits_Restaurant.Time >= '2017-10-08 13:00:30'\n  AND Visits_Restaurant.Spent = 13.2",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.25
+    },
+    {
+      "uid": "152cb61b-67ca-49e2-b7c3-1261c2cfa5b6",
+      "question": "Which restaurants named Honeygrow with a rating of exactly 4 have had visits since 2017-10-08 13:00:30 where customers spent at least 13.2?",
+      "gold_sql": "SELECT restaurant.resid FROM restaurant\nJOIN type_of_restaurant ON restaurant.resid = type_of_restaurant.resid\nJOIN visits_restaurant ON restaurant.resid = visits_restaurant.resid\nWHERE visits_restaurant.spent >= 13.2 AND restaurant.resname = 'Honeygrow' AND restaurant.rating = 4 AND visits_restaurant.time >= '2017-10-08 13:00:30'",
+      "pred_sql": "SELECT Restaurant.ResID\nFROM Restaurant\nJOIN Visits_Restaurant ON Restaurant.ResID = Visits_Restaurant.ResID\nWHERE Restaurant.ResName = 'Honeygrow'\n  AND Restaurant.Rating = 4\n  AND Visits_Restaurant.Time >= '2017-10-08 13:00:30'\n  AND Visits_Restaurant.Spent >= 13.2",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.92
+    },
+    {
+      "uid": "23f90186-89b2-4efd-a481-be967dc2a120",
+      "question": "What Subway restaurants with a rating of exactly 3 and an address containing 3233 St Paul St have visits where the amount spent is exactly 6.53 on or before 2017-10-09 18:15:00?",
+      "gold_sql": "SELECT restaurant.resid FROM restaurant\nJOIN type_of_restaurant ON restaurant.resid = type_of_restaurant.resid\nJOIN visits_restaurant ON restaurant.resid = visits_restaurant.resid\nWHERE restaurant.address LIKE '%3233 St Paul St%' AND visits_restaurant.time <= '2017-10-09 18:15:00' AND restaurant.rating = 3 AND visits_restaurant.spent = 6.53 AND restaurant.resname = 'Subway'",
+      "pred_sql": "SELECT Restaurant.ResID\nFROM Restaurant\nJOIN Visits_Restaurant ON Restaurant.ResID = Visits_Restaurant.ResID\nWHERE Restaurant.ResName = 'Subway'\n  AND Restaurant.Rating = 3\n  AND Restaurant.Address LIKE '%3233 St Paul St%'\n  AND Visits_Restaurant.Spent = 6.53\n  AND Visits_Restaurant.Time <= '2017-10-09 18:15:00'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.95
+    },
+    {
+      "uid": "3de2e012-d0f4-4e1c-bfed-dfa6edf1c50e",
+      "question": "Which restaurants have visits where customers spent at least 13.2?",
+      "gold_sql": "SELECT restaurant.resid FROM restaurant\nJOIN type_of_restaurant ON restaurant.resid = type_of_restaurant.resid\nJOIN visits_restaurant ON restaurant.resid = visits_restaurant.resid\nWHERE visits_restaurant.spent >= 13.2",
+      "pred_sql": "SELECT Restaurant.ResID\nFROM Restaurant\nJOIN Visits_Restaurant ON Restaurant.ResID = Visits_Restaurant.ResID\nWHERE Visits_Restaurant.Spent >= 13.2",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.94
+    },
+    {
+      "uid": "50e706f7-d906-481d-9622-ef837df254bf",
+      "question": "Which Subway restaurants with a rating of exactly 3 and an address containing MD 21218 had visits where at least $6.53 was spent on or before 2017-10-09 18:15:00?",
+      "gold_sql": "SELECT restaurant.resid FROM restaurant\nJOIN type_of_restaurant ON restaurant.resid = type_of_restaurant.resid\nJOIN visits_restaurant ON restaurant.resid = visits_restaurant.resid\nWHERE restaurant.address LIKE '%MD 21218%' AND visits_restaurant.spent >= 6.53 AND restaurant.rating = 3 AND restaurant.resname = 'Subway' AND visits_restaurant.time <= '2017-10-09 18:15:00'",
+      "pred_sql": "SELECT Restaurant.ResID\nFROM Restaurant\nJOIN Visits_Restaurant ON Restaurant.ResID = Visits_Restaurant.ResID\nWHERE Restaurant.ResName = 'Subway'\n  AND Restaurant.Rating = 3\n  AND Restaurant.Address LIKE '%MD 21218%'\n  AND Visits_Restaurant.Spent >= 6.53\n  AND Visits_Restaurant.Time <= '2017-10-09 18:15:00'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.05
+    },
+    {
+      "uid": "77855d97-763d-4c1b-86b6-7db4b6648bdd",
+      "question": "Which restaurants located in addresses containing Baltimore have visits where customers spent at most 13.2?",
+      "gold_sql": "SELECT restaurant.resid FROM restaurant\nJOIN type_of_restaurant ON restaurant.resid = type_of_restaurant.resid\nJOIN visits_restaurant ON restaurant.resid = visits_restaurant.resid\nWHERE visits_restaurant.spent <= 13.2 AND restaurant.address LIKE '%Baltimore%'",
+      "pred_sql": "SELECT Restaurant.ResID\nFROM Restaurant\nJOIN Visits_Restaurant ON Restaurant.ResID = Visits_Restaurant.ResID\nWHERE Restaurant.Address LIKE '%Baltimore%' AND Visits_Restaurant.Spent <= 13.2",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.92
+    },
+    {
+      "uid": "8188f976-45a4-4f57-bfb6-0b24befb65fc",
+      "question": "What restaurants named Honeygrow have a rating of at least 4 and where visitors spent at least 13.2?",
+      "gold_sql": "SELECT restaurant.resid FROM restaurant\nJOIN type_of_restaurant ON restaurant.resid = type_of_restaurant.resid\nJOIN visits_restaurant ON restaurant.resid = visits_restaurant.resid\nWHERE visits_restaurant.spent >= 13.2 AND restaurant.rating >= 4 AND restaurant.resname = 'Honeygrow'",
+      "pred_sql": "SELECT Restaurant.ResID\nFROM Restaurant\nJOIN Visits_Restaurant ON Restaurant.ResID = Visits_Restaurant.ResID\nWHERE Restaurant.ResName = 'Honeygrow'\n  AND Restaurant.Rating >= 4\n  AND Visits_Restaurant.Spent >= 13.2",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.95
+    },
+    {
+      "uid": "e65198b9-8050-49aa-ae2f-db93e41a8748",
+      "question": "Which Subway restaurants have visits where customers spent at least 6.53?",
+      "gold_sql": "SELECT restaurant.resid FROM restaurant\nJOIN type_of_restaurant ON restaurant.resid = type_of_restaurant.resid\nJOIN visits_restaurant ON restaurant.resid = visits_restaurant.resid\nWHERE restaurant.resname = 'Subway' AND visits_restaurant.spent >= 6.53",
+      "pred_sql": "SELECT Restaurant.ResID\nFROM Restaurant\nJOIN Type_Of_Restaurant ON Restaurant.ResID = Type_Of_Restaurant.ResID\nJOIN Restaurant_Type ON Type_Of_Restaurant.ResTypeID = Restaurant_Type.ResTypeID\nJOIN Visits_Restaurant ON Restaurant.ResID = Visits_Restaurant.ResID\nWHERE Restaurant_Type.ResTypeName = 'Subway' AND Visits_Restaurant.Spent >= 6.53",
+      "strategy": "2iE",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.96
+    }
+  ]
+}

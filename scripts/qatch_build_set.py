@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import math
 import re
 import sqlite3
@@ -21,7 +22,7 @@ import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
-SCRATCH = Path("/private/tmp/claude-501/-Users-pascal-DrSun-Papers/3fabceb3-8dfe-48c3-9b01-387d964e635a/scratchpad")
+SCRATCH = Path(os.environ.get("SCRATCH_DIR", "/tmp/acuity-scratch"))
 RAW = SCRATCH / "qatch_raw"
 SET_DIR = SCRATCH / "qatch_set"
 DB_COPIES = SCRATCH / "db_copies"

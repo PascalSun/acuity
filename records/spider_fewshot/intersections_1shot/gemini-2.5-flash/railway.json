@@ -1,0 +1,146 @@
+{
+  "db_id": "railway",
+  "model": "gemini-2.5-flash",
+  "provider": "gemini",
+  "tag": "gemini-2.5-flash",
+  "n": 12,
+  "n_correct": 11,
+  "accuracy": 0.9166666666666666,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-05T06:34:15.446675+00:00",
+  "records": [
+    {
+      "uid": "22ab21ad-5975-4e3a-a537-6046a7cec091",
+      "question": "Which railways built by Stephenson in 1909 have wheels of type 4-4-2T, manage operations starting in 2011, and include a train numbered 16031 arriving exactly at 23:39?",
+      "gold_sql": "SELECT railway.railway_id FROM railway\nJOIN train ON railway.railway_id = train.railway_id\nJOIN railway_manage ON railway.railway_id = railway_manage.railway_id\nWHERE train.train_num = '16031' AND railway.wheels = '4-4-2T' AND railway.builder = 'Stephenson' AND train.arrival = '23:39' AND railway_manage.from_year = '2011' AND railway.built = '1909'",
+      "pred_sql": "SELECT T1.Railway_ID FROM railway AS T1 JOIN railway_manage AS T2 ON T1.Railway_ID = T2.Railway_ID JOIN train AS T3 ON T1.Railway_ID = T3.Railway_ID WHERE T1.Builder = 'Stephenson' AND T1.Built = '1909' AND T1.Wheels = '4-4-2T' AND T2.From_Year = '2011' AND T3.Train_Num = '16031' AND T3.Arrival = '23:39'",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.3
+    },
+    {
+      "uid": "35dffe0d-7814-4d37-bacb-91acd1d9e498",
+      "question": "Which railways located in Bo'ness have trains numbered 12140 arriving exactly at 09:48 and have been managed since exactly 2013?",
+      "gold_sql": "SELECT railway.railway_id FROM railway\nJOIN train ON railway.railway_id = train.railway_id\nJOIN railway_manage ON railway.railway_id = railway_manage.railway_id\nWHERE train.arrival = '09:48' AND train.train_num = '12140' AND railway.location = 'Bo''ness' AND railway_manage.from_year = '2013'",
+      "pred_sql": "SELECT T1.Railway_ID FROM railway AS T1 JOIN train AS T2 ON T1.Railway_ID = T2.Railway_ID JOIN railway_manage AS T3 ON T1.Railway_ID = T3.Railway_ID WHERE T1.Location = 'Bo''ness' AND T2.Train_Num = '12140' AND T2.Arrival = '09:48' AND T3.From_Year = '2013'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.12
+    },
+    {
+      "uid": "48028022-3ec9-4feb-9b3b-60cb8cdd050d",
+      "question": "Which railways built in 1909 have wheels exactly 4-4-2T and are served by train number 16031 arriving at 23:39?",
+      "gold_sql": "SELECT railway.railway_id FROM railway\nJOIN train ON railway.railway_id = train.railway_id\nJOIN railway_manage ON railway.railway_id = railway_manage.railway_id\nWHERE railway.wheels = '4-4-2T' AND railway.built = '1909' AND train.train_num = '16031' AND train.arrival = '23:39'",
+      "pred_sql": "SELECT T1.Railway_ID FROM railway AS T1 JOIN train AS T2 ON T1.Railway_ID = T2.Railway_ID WHERE T1.Built = '1909' AND T1.Wheels = '4-4-2T' AND T2.Train_Num = '16031' AND T2.Arrival = '23:39'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.3
+    },
+    {
+      "uid": "4e87af2e-1965-4f9a-8be9-2e76e17c6e6c",
+      "question": "Which railways built in 1909 by Stephenson, located in Bressingham and managed from 2011, have the LTSR railway with the Andaman Exp train arriving at 23:39 and train number 16031?",
+      "gold_sql": "SELECT railway.railway_id FROM railway\nJOIN train ON railway.railway_id = train.railway_id\nJOIN railway_manage ON railway.railway_id = railway_manage.railway_id\nWHERE railway.built = '1909' AND railway_manage.from_year = '2011' AND railway.builder = 'Stephenson' AND railway.railway = 'LTSR' AND train.name = 'Andaman Exp' AND train.arrival = '23:39' AND train.train_num = '16031' AND railway.location = 'Bressingham'",
+      "pred_sql": "SELECT T1.Railway_ID FROM railway AS T1 JOIN railway_manage AS T2 ON T1.Railway_ID = T2.Railway_ID JOIN train AS T3 ON T1.Railway_ID = T3.Railway_ID WHERE T1.Built = '1909' AND T1.Builder = 'Stephenson' AND T1.Location = 'Bressingham' AND T2.From_Year = '2011' AND T1.Railway = 'LTSR' AND T3.Name = 'Andaman Exp' AND T3.Arrival = '23:39' AND T3.Train_Num = '16031'",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 6.09
+    },
+    {
+      "uid": "8eba7567-37b5-4947-864b-6d27f34daeb7",
+      "question": "What railways have exactly 4-4-2T wheels, were built in 1909, belong to LTSR, are located in Bressingham, and have trains arriving exactly at 23:39?",
+      "gold_sql": "SELECT railway.railway_id FROM railway\nJOIN train ON railway.railway_id = train.railway_id\nJOIN railway_manage ON railway.railway_id = railway_manage.railway_id\nWHERE railway.wheels = '4-4-2T' AND railway.built = '1909' AND railway.location = 'Bressingham' AND train.arrival = '23:39' AND railway.railway = 'LTSR'",
+      "pred_sql": "SELECT T1.Railway_ID FROM railway AS T1 JOIN train AS T2 ON T1.Railway_ID = T2.Railway_ID WHERE T1.Wheels = '4-4-2T' AND T1.Built = '1909' AND T1.Builder = 'LTSR' AND T1.Location = 'Bressingham' AND T2.Arrival = '23:39'",
+      "strategy": "2iM",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.54
+    },
+    {
+      "uid": "935b9f73-0f8c-485f-94be-91c676676a7d",
+      "question": "Which railways have management records starting exactly in 2011?",
+      "gold_sql": "SELECT railway.railway_id FROM railway\nJOIN train ON railway.railway_id = train.railway_id\nJOIN railway_manage ON railway.railway_id = railway_manage.railway_id\nWHERE railway_manage.from_year = '2011'",
+      "pred_sql": "SELECT T1.Railway_ID FROM railway AS T1 JOIN railway_manage AS T2 ON T1.Railway_ID = T2.Railway_ID WHERE T2.From_Year = '2011'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.28
+    },
+    {
+      "uid": "b237169f-8660-4a41-8a19-7b434a2c8d09",
+      "question": "Which railways built by GWR Swindon in 1905 with wheels 2-8-0 and objectnumber 1976-7001 were managed starting in 2012 and have train number 16032 arriving exactly at 13:04?",
+      "gold_sql": "SELECT railway.railway_id FROM railway\nJOIN train ON railway.railway_id = train.railway_id\nJOIN railway_manage ON railway.railway_id = railway_manage.railway_id\nWHERE train.arrival = '13:04' AND railway.wheels = '2-8-0' AND railway.built = '1905' AND railway.builder = 'GWR Swindon' AND railway.objectnumber = '1976-7001' AND railway_manage.from_year = '2012' AND train.train_num = '16032'",
+      "pred_sql": "SELECT T1.Railway_ID FROM railway AS T1 JOIN railway_manage AS T2 ON T1.Railway_ID = T2.Railway_ID JOIN train AS T3 ON T1.Railway_ID = T3.Railway_ID WHERE T1.Builder = 'GWR Swindon' AND T1.Built = '1905' AND T1.Wheels = '2-8-0' AND T1.ObjectNumber = '1976-7001' AND T2.From_Year = '2012' AND T3.Train_Num = '16032' AND T3.Arrival = '13:04'",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 4.5
+    },
+    {
+      "uid": "b5990ed8-cea1-456e-bcb9-b8d2453fe6e3",
+      "question": "What railways have exactly 4-4-0 wheels and are associated with both trains and railway management?",
+      "gold_sql": "SELECT railway.railway_id FROM railway\nJOIN train ON railway.railway_id = train.railway_id\nJOIN railway_manage ON railway.railway_id = railway_manage.railway_id\nWHERE railway.wheels = '4-4-0'",
+      "pred_sql": "SELECT DISTINCT T1.Railway_ID FROM railway AS T1 JOIN train AS T2 ON T1.Railway_ID = T2.Railway_ID JOIN railway_manage AS T3 ON T1.Railway_ID = T3.Railway_ID WHERE T1.Wheels = '4-4-0'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 4.49
+    },
+    {
+      "uid": "c8ea3ef5-6f6a-416e-8dd5-abaa8b2fe842",
+      "question": "Which railways exactly named LTSR are located in Bressingham?",
+      "gold_sql": "SELECT railway.railway_id FROM railway\nJOIN train ON railway.railway_id = train.railway_id\nJOIN railway_manage ON railway.railway_id = railway_manage.railway_id\nWHERE railway.railway = 'LTSR' AND railway.location = 'Bressingham'",
+      "pred_sql": "SELECT Railway_ID FROM railway WHERE Railway = 'LTSR' AND Location = 'Bressingham'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.56
+    },
+    {
+      "uid": "d0e2b89f-66ed-4247-9998-192896cca051",
+      "question": "Which railways built in 1909 are located in Bressingham and have management starting exactly in 2011?",
+      "gold_sql": "SELECT railway.railway_id FROM railway\nJOIN train ON railway.railway_id = train.railway_id\nJOIN railway_manage ON railway.railway_id = railway_manage.railway_id\nWHERE railway_manage.from_year = '2011' AND railway.location = 'Bressingham' AND railway.built = '1909'",
+      "pred_sql": "SELECT T1.Railway_ID FROM railway AS T1 JOIN railway_manage AS T2 ON T1.Railway_ID = T2.Railway_ID WHERE T1.Built = '1909' AND T1.Location = 'Bressingham' AND T2.From_Year = '2011'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.03
+    },
+    {
+      "uid": "e6edc2ba-3695-40e3-8322-fab74d2e3f5e",
+      "question": "Which railways have a train numbered 16032 arriving exactly at 13:04?",
+      "gold_sql": "SELECT railway.railway_id FROM railway\nJOIN train ON railway.railway_id = train.railway_id\nJOIN railway_manage ON railway.railway_id = railway_manage.railway_id\nWHERE train.train_num = '16032' AND train.arrival = '13:04'",
+      "pred_sql": "SELECT T1.Railway_ID FROM railway AS T1 JOIN train AS T2 ON T1.Railway_ID = T2.Railway_ID WHERE T2.Train_Num = '16032' AND T2.Arrival = '13:04'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.36
+    },
+    {
+      "uid": "eaf7178e-f9be-48e1-9000-ae8b4799b282",
+      "question": "Which railways built in 1905 with wheels 2-8-0 are located in Shildon and managed from 2012, where the train named Andaman Exp arrives at 13:04?",
+      "gold_sql": "SELECT railway.railway_id FROM railway\nJOIN train ON railway.railway_id = train.railway_id\nJOIN railway_manage ON railway.railway_id = railway_manage.railway_id\nWHERE railway.built = '1905' AND railway_manage.from_year = '2012' AND railway.wheels = '2-8-0' AND railway.location = 'Shildon' AND train.name = 'Andaman Exp' AND train.arrival = '13:04'",
+      "pred_sql": "SELECT T1.Railway_ID FROM railway AS T1 JOIN railway_manage AS T2 ON T1.Railway_ID = T2.Railway_ID JOIN train AS T3 ON T1.Railway_ID = T3.Railway_ID WHERE T1.Built = '1905' AND T1.Wheels = '2-8-0' AND T1.Location = 'Shildon' AND T2.From_Year = '2012' AND T3.Name = 'Andaman Exp' AND T3.Arrival = '13:04'",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 4.85
+    }
+  ]
+}

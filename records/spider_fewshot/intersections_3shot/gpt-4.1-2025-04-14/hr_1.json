@@ -1,0 +1,113 @@
+{
+  "db_id": "hr_1",
+  "model": "gpt-4.1-2025-04-14",
+  "provider": "openai",
+  "tag": "gpt-4.1-2025-04-14",
+  "n": 9,
+  "n_correct": 3,
+  "accuracy": 0.3333333333333333,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-05T07:01:33.888082+00:00",
+  "records": [
+    {
+      "uid": "15b50995-0feb-4af4-81b0-c71cbfc05399",
+      "question": "Which jobs where the title is Sales Representative had employees named Mattea Marvins with phone number 011.44.1346.329268 who were hired on or after 1987-08-20, earned a salary of at least 7200, had a commission percentage of at least 0.1, and whose job history ended exactly on 1998-12-31?",
+      "gold_sql": "SELECT jobs.job_id FROM jobs\nJOIN employees ON jobs.job_id = employees.job_id\nJOIN job_history ON jobs.job_id = job_history.job_id\nWHERE job_history.end_date = '1998-12-31' AND jobs.job_title = 'Sales Representative' AND employees.hire_date >= '1987-08-20' AND employees.salary >= 7200 AND employees.commission_pct >= 0.1 AND employees.last_name = 'Marvins' AND employees.first_name = 'Mattea' AND employees.phone_number = '011.44.1346.329268'",
+      "pred_sql": "SELECT jobs.JOB_ID FROM jobs\nJOIN employees ON jobs.JOB_ID = employees.JOB_ID\nJOIN job_history ON employees.EMPLOYEE_ID = job_history.EMPLOYEE_ID\nWHERE jobs.JOB_TITLE = 'Sales Representative'\nAND employees.FIRST_NAME = 'Mattea'\nAND employees.LAST_NAME = 'Marvins'\nAND employees.PHONE_NUMBER = '011.44.1346.329268'\nAND employees.HIRE_DATE >= '1987-08-20'\nAND employees.SALARY >= 7200\nAND employees.COMMISSION_PCT >= 0.1\nAND job_history.END_DATE = '1998-12-31'",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.42
+    },
+    {
+      "uid": "2cb6b0bf-58db-461c-861d-921c60bbc70f",
+      "question": "Which jobs have a max salary of at most 5000, are held by employees with the last name Stiles whose phone number is exactly 650.121.2034 and salary is at least 3200, who were hired on or before 1987-07-25, and have job history starting on or before 1999-01-01?",
+      "gold_sql": "SELECT jobs.job_id FROM jobs\nJOIN employees ON jobs.job_id = employees.job_id\nJOIN job_history ON jobs.job_id = job_history.job_id\nWHERE job_history.start_date <= '1999-01-01' AND employees.salary >= 3200 AND employees.phone_number = '650.121.2034' AND jobs.max_salary <= 5000 AND employees.last_name = 'Stiles' AND employees.hire_date <= '1987-07-25'",
+      "pred_sql": "SELECT jobs.JOB_ID\nFROM jobs\nJOIN employees ON jobs.JOB_ID = employees.JOB_ID\nJOIN job_history ON employees.EMPLOYEE_ID = job_history.EMPLOYEE_ID\nWHERE jobs.MAX_SALARY <= 5000\n  AND employees.LAST_NAME = 'Stiles'\n  AND employees.PHONE_NUMBER = '650.121.2034'\n  AND employees.SALARY >= 3200\n  AND employees.HIRE_DATE <= '1987-07-25'\n  AND job_history.START_DATE <= '1999-01-01'",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.4
+    },
+    {
+      "uid": "37decf52-e735-40d9-8484-155f54913599",
+      "question": "Which jobs have the job title \"Stock Clerk\", a maximum salary at most 5000, at least one employee with the email \"CDAVIES\" and a salary exactly 3100, and also have related job history records?",
+      "gold_sql": "SELECT jobs.job_id FROM jobs\nJOIN employees ON jobs.job_id = employees.job_id\nJOIN job_history ON jobs.job_id = job_history.job_id\nWHERE jobs.job_title = 'Stock Clerk' AND employees.email = 'CDAVIES' AND jobs.max_salary <= 5000 AND employees.salary = 3100",
+      "pred_sql": "SELECT jobs.JOB_ID\nFROM jobs\nJOIN employees ON jobs.JOB_ID = employees.JOB_ID\nJOIN job_history ON jobs.JOB_ID = job_history.JOB_ID\nWHERE jobs.JOB_TITLE = 'Stock Clerk'\n  AND jobs.MAX_SALARY <= 5000\n  AND employees.EMAIL = 'CDAVIES'\n  AND employees.SALARY = 3100",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.38
+    },
+    {
+      "uid": "49cd20b9-5bac-4924-b6e7-46afd0e5cdca",
+      "question": "Which jobs have employees who had job history ending on or before 1999-12-31?",
+      "gold_sql": "SELECT jobs.job_id FROM jobs\nJOIN employees ON jobs.job_id = employees.job_id\nJOIN job_history ON jobs.job_id = job_history.job_id\nWHERE job_history.end_date <= '1999-12-31'",
+      "pred_sql": "SELECT jobs.JOB_ID\nFROM jobs\nJOIN employees ON jobs.JOB_ID = employees.JOB_ID\nJOIN job_history ON employees.EMPLOYEE_ID = job_history.EMPLOYEE_ID\nWHERE job_history.END_DATE <= '1999-12-31'",
+      "strategy": "2iE",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.08
+    },
+    {
+      "uid": "60e7d7c3-e2e1-4139-9454-c2e41020d8ac",
+      "question": "Which jobs are held by the employee named Amit whose phone number is exactly 011.44.1346.729268?",
+      "gold_sql": "SELECT jobs.job_id FROM jobs\nJOIN employees ON jobs.job_id = employees.job_id\nJOIN job_history ON jobs.job_id = job_history.job_id\nWHERE employees.first_name = 'Amit' AND employees.phone_number = '011.44.1346.729268'",
+      "pred_sql": "SELECT jobs.JOB_ID FROM employees\nJOIN jobs ON employees.JOB_ID = jobs.JOB_ID\nWHERE employees.FIRST_NAME = 'Amit' AND employees.PHONE_NUMBER = '011.44.1346.729268'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.96
+    },
+    {
+      "uid": "8deece6f-ab21-41f0-ad18-8aa183c40df6",
+      "question": "Which jobs with the job title exactly 'Stock Clerk' and a minimum salary at most 2000 have employees named Michael with a salary at most 2900 and also have recorded job history entries?",
+      "gold_sql": "SELECT jobs.job_id FROM jobs\nJOIN employees ON jobs.job_id = employees.job_id\nJOIN job_history ON jobs.job_id = job_history.job_id\nWHERE employees.salary <= 2900 AND jobs.job_title = 'Stock Clerk' AND employees.first_name = 'Michael' AND jobs.min_salary <= 2000",
+      "pred_sql": "SELECT jobs.JOB_ID FROM jobs\nJOIN employees ON jobs.JOB_ID = employees.JOB_ID\nJOIN job_history ON jobs.JOB_ID = job_history.JOB_ID\nWHERE jobs.JOB_TITLE = 'Stock Clerk'\nAND jobs.MIN_SALARY <= 2000\nAND employees.FIRST_NAME = 'Michael'\nAND employees.SALARY <= 2900",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.12
+    },
+    {
+      "uid": "95bead9a-b6fc-4244-88a0-9ff1f8397442",
+      "question": "Which jobs where the job_title is Programmer have a min_salary of 4000 and are held by employees named Valli Pataballa with email VPATABAL earning at most 4800, whose job history started on or after 1993-01-13 and ended exactly on 1998-07-24?",
+      "gold_sql": "SELECT jobs.job_id FROM jobs\nJOIN employees ON jobs.job_id = employees.job_id\nJOIN job_history ON jobs.job_id = job_history.job_id\nWHERE employees.first_name = 'Valli' AND employees.email = 'VPATABAL' AND jobs.min_salary = 4000 AND job_history.start_date >= '1993-01-13' AND job_history.end_date = '1998-07-24' AND employees.last_name = 'Pataballa' AND employees.salary <= 4800 AND jobs.job_title = 'Programmer'",
+      "pred_sql": "SELECT jobs.JOB_ID\nFROM jobs\nJOIN employees ON jobs.JOB_ID = employees.JOB_ID\nJOIN job_history ON employees.EMPLOYEE_ID = job_history.EMPLOYEE_ID AND jobs.JOB_ID = job_history.JOB_ID\nWHERE jobs.JOB_TITLE = 'Programmer'\n  AND jobs.MIN_SALARY = 4000\n  AND employees.FIRST_NAME = 'Valli'\n  AND employees.LAST_NAME = 'Pataballa'\n  AND employees.EMAIL = 'VPATABAL'\n  AND employees.SALARY <= 4800\n  AND job_history.START_DATE >= '1993-01-13'\n  AND job_history.END_DATE = '1998-07-24'",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.57
+    },
+    {
+      "uid": "9baf8e16-e095-4a10-a2b2-8cde4e964d1d",
+      "question": "Which jobs have employees hired exactly on 1987-07-24 with a commission percentage of exactly 0.0, where the job history started on or before 1999-01-01 and ended on or after 1999-12-31, and the minimum salary is at most 2000?",
+      "gold_sql": "SELECT jobs.job_id FROM jobs\nJOIN employees ON jobs.job_id = employees.job_id\nJOIN job_history ON jobs.job_id = job_history.job_id\nWHERE employees.hire_date = '1987-07-24' AND job_history.start_date <= '1999-01-01' AND job_history.end_date >= '1999-12-31' AND employees.commission_pct = 0.0 AND jobs.min_salary <= 2000",
+      "pred_sql": "SELECT jobs.JOB_ID\nFROM jobs\nJOIN employees ON jobs.JOB_ID = employees.JOB_ID\nJOIN job_history ON employees.EMPLOYEE_ID = job_history.EMPLOYEE_ID AND jobs.JOB_ID = job_history.JOB_ID\nWHERE employees.HIRE_DATE = '1987-07-24'\n  AND employees.COMMISSION_PCT = 0.0\n  AND job_history.START_DATE <= '1999-01-01'\n  AND job_history.END_DATE >= '1999-12-31'\n  AND jobs.MIN_SALARY <= 2000",
+      "strategy": "2iM",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.4
+    },
+    {
+      "uid": "e182c484-d702-46ae-a8f5-64ae418ae761",
+      "question": "Which jobs had employees earning at least 4800 and also started on 1993-01-13 according to their job history?",
+      "gold_sql": "SELECT jobs.job_id FROM jobs\nJOIN employees ON jobs.job_id = employees.job_id\nJOIN job_history ON jobs.job_id = job_history.job_id\nWHERE job_history.start_date = '1993-01-13' AND employees.salary >= 4800",
+      "pred_sql": "SELECT jobs.JOB_ID\nFROM jobs\nJOIN employees ON jobs.JOB_ID = employees.JOB_ID\nJOIN job_history ON employees.EMPLOYEE_ID = job_history.EMPLOYEE_ID\nWHERE employees.SALARY >= 4800 AND job_history.START_DATE = '1993-01-13'",
+      "strategy": "2iE",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.17
+    }
+  ]
+}

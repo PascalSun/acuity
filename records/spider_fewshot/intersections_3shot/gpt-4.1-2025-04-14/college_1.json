@@ -1,0 +1,179 @@
+{
+  "db_id": "college_1",
+  "model": "gpt-4.1-2025-04-14",
+  "provider": "openai",
+  "tag": "gpt-4.1-2025-04-14",
+  "n": 15,
+  "n_correct": 10,
+  "accuracy": 0.6666666666666666,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-05T06:59:51.807677+00:00",
+  "records": [
+    {
+      "uid": "2978a388-bd45-485d-b713-8b9c94bb34cc",
+      "question": "Which employees have the last name 'Rob', the first name 'Peter', the job code 'PROF', have a related class taught by them, have a related professor record with office 'KLR 203E' and highest degree 'Ph.D.'?",
+      "gold_sql": "SELECT employee.emp_num FROM employee\nJOIN class ON employee.emp_num = class.prof_num\nJOIN professor ON employee.emp_num = professor.emp_num\nWHERE employee.emp_lname = 'Rob' AND professor.prof_office = 'KLR 203E' AND employee.emp_jobcode = 'PROF' AND professor.prof_high_degree = 'Ph.D.' AND employee.emp_fname = 'Peter'",
+      "pred_sql": "SELECT employee.emp_num FROM employee\nJOIN class ON employee.emp_num = class.prof_num\nJOIN professor ON employee.emp_num = professor.emp_num\nWHERE employee.emp_lname = 'Rob'\nAND employee.emp_fname = 'Peter'\nAND employee.emp_jobcode = 'PROF'\nAND professor.prof_office = 'KLR 203E'\nAND professor.prof_high_degree = 'Ph.D.'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.98
+    },
+    {
+      "uid": "2cd2495c-55f0-444a-a099-c8a74fca3260",
+      "question": "Which professor named Robert Smith born on 1937-12-30 teaches the class in room BUS252 during section 3 at TTh 2:30-3:45 p.m?",
+      "gold_sql": "SELECT employee.emp_num FROM employee\nJOIN class ON employee.emp_num = class.prof_num\nJOIN department ON employee.emp_num = department.emp_num\nWHERE class.class_time = 'TTh 2:30-3:45 p.m.' AND employee.emp_jobcode = 'PROF' AND employee.emp_fname = 'Robert' AND employee.emp_dob = '1937-12-30' AND employee.emp_lname = 'Smith' AND class.class_section = '3' AND class.class_room = 'BUS252'",
+      "pred_sql": "SELECT employee.emp_num FROM employee\nJOIN class ON employee.emp_num = class.prof_num\nWHERE employee.emp_fname = 'Robert' AND employee.emp_lname = 'Smith' AND employee.emp_dob = '1937-12-30' AND class.class_room = 'BUS252' AND class.class_section = '3' AND class.class_time = 'TTh 2:30-3:45 p.m'",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.02
+    },
+    {
+      "uid": "2e8b7694-42b6-432b-84da-4ca9361601ce",
+      "question": "Which employees named Peter Rob, born on 1940-6-20, are professors teaching class section 2 in room KLR200 at TTh 2:30-3:45 p.m?",
+      "gold_sql": "SELECT employee.emp_num FROM employee\nJOIN class ON employee.emp_num = class.prof_num\nJOIN professor ON employee.emp_num = professor.emp_num\nWHERE employee.emp_dob = '1940-6-20' AND class.class_section = '2' AND employee.emp_lname = 'Rob' AND class.class_time = 'TTh 2:30-3:45 p.m.' AND class.class_room = 'KLR200' AND employee.emp_fname = 'Peter'",
+      "pred_sql": "SELECT employee.emp_num\nFROM employee\nJOIN professor ON employee.emp_num = professor.emp_num\nJOIN class ON employee.emp_num = class.prof_num\nWHERE employee.emp_fname = 'Peter' AND employee.emp_lname = 'Rob' AND employee.emp_dob = '1940-6-20'\n  AND class.class_section = '2'\n  AND class.class_room = 'KLR200'\n  AND class.class_time = 'TTh 2:30-3:45 p.m'",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.07
+    },
+    {
+      "uid": "3962377f-d525-4d4a-a3e9-4de3ae62a3e4",
+      "question": "Which employees that have related class, department, and professor records have a professor extension exactly '4436'?",
+      "gold_sql": "SELECT employee.emp_num FROM employee\nJOIN class ON employee.emp_num = class.prof_num\nJOIN department ON employee.emp_num = department.emp_num\nJOIN professor ON employee.emp_num = professor.emp_num\nWHERE professor.prof_extension = '4436'",
+      "pred_sql": "SELECT employee.emp_num FROM employee\nJOIN class ON employee.emp_num = class.prof_num\nJOIN department ON employee.emp_num = department.emp_num\nJOIN professor ON employee.emp_num = professor.emp_num\nWHERE professor.prof_extension = '4436'",
+      "strategy": "3iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.86
+    },
+    {
+      "uid": "4a1b7d66-807f-4f55-a360-e29cb33712ae",
+      "question": "Who are the employees with an initial of B that are associated with classes, departments, and professors?",
+      "gold_sql": "SELECT employee.emp_num FROM employee\nJOIN class ON employee.emp_num = class.prof_num\nJOIN department ON employee.emp_num = department.emp_num\nJOIN professor ON employee.emp_num = professor.emp_num\nWHERE employee.emp_initial = 'B'",
+      "pred_sql": "SELECT EMPLOYEE.EMP_NUM FROM EMPLOYEE\nJOIN CLASS ON EMPLOYEE.EMP_NUM = CLASS.PROF_NUM\nJOIN DEPARTMENT ON EMPLOYEE.EMP_NUM = DEPARTMENT.EMP_NUM\nJOIN PROFESSOR ON EMPLOYEE.EMP_NUM = PROFESSOR.EMP_NUM\nWHERE EMPLOYEE.EMP_INITIAL = 'B'",
+      "strategy": "3iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.1
+    },
+    {
+      "uid": "4b547cf0-79e6-4194-82f1-601b0ea61701",
+      "question": "Who is the employee named Gerald Graztevski, born on 1939-3-18, with initial B, teaching in class room KLR211, working in the BUS school with a department extension of 3119?",
+      "gold_sql": "SELECT employee.emp_num FROM employee\nJOIN class ON employee.emp_num = class.prof_num\nJOIN department ON employee.emp_num = department.emp_num\nWHERE employee.emp_initial = 'B' AND department.school_code = 'BUS' AND class.class_room = 'KLR211' AND employee.emp_fname = 'Gerald' AND employee.emp_lname = 'Graztevski' AND employee.emp_dob = '1939-3-18' AND department.dept_extension = '3119'",
+      "pred_sql": "SELECT employee.emp_num\nFROM employee\nJOIN class ON employee.emp_num = class.prof_num\nJOIN department ON employee.emp_num = department.emp_num\nWHERE employee.emp_lname = 'Graztevski'\n  AND employee.emp_fname = 'Gerald'\n  AND employee.emp_initial = 'B'\n  AND employee.emp_dob = '1939-3-18'\n  AND class.class_room = 'KLR211'\n  AND department.school_code = 'BUS'\n  AND department.dept_extension = '3119'",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.13
+    },
+    {
+      "uid": "5ff65732-8581-4b25-a22d-84b3f0c7a5ed",
+      "question": "Which employees named Ross are also associated with both the department and professor roles?",
+      "gold_sql": "SELECT employee.emp_num FROM employee\nJOIN department ON employee.emp_num = department.emp_num\nJOIN professor ON employee.emp_num = professor.emp_num\nWHERE employee.emp_fname = 'Ross'",
+      "pred_sql": "SELECT EMPLOYEE.EMP_NUM\nFROM EMPLOYEE\nJOIN DEPARTMENT ON EMPLOYEE.EMP_NUM = DEPARTMENT.EMP_NUM\nJOIN PROFESSOR ON EMPLOYEE.EMP_NUM = PROFESSOR.EMP_NUM\nWHERE EMPLOYEE.EMP_LNAME = 'Ross'",
+      "strategy": "2iE",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.86
+    },
+    {
+      "uid": "9b766c47-b4ae-423d-8450-139fcdac9ad5",
+      "question": "Which employees are professors teaching classes where the class_section is 1?",
+      "gold_sql": "SELECT employee.emp_num FROM employee\nJOIN class ON employee.emp_num = class.prof_num\nJOIN professor ON employee.emp_num = professor.emp_num\nWHERE class.class_section = '1'",
+      "pred_sql": "SELECT employee.emp_num\nFROM employee\nJOIN professor ON employee.emp_num = professor.emp_num\nJOIN class ON employee.emp_num = class.prof_num\nWHERE class.class_section = '1'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.86
+    },
+    {
+      "uid": "a03af370-cda5-491d-8e22-7dc7dc2bb1bf",
+      "question": "Which professors with the initial A, born on 1937-12-30, have an office in BBG 208, teach classes at BUS252 during TTh 2:30-3:45 p.m., and belong to the department with extension 2008?",
+      "gold_sql": "SELECT employee.emp_num FROM employee\nJOIN class ON employee.emp_num = class.prof_num\nJOIN department ON employee.emp_num = department.emp_num\nJOIN professor ON employee.emp_num = professor.emp_num\nWHERE employee.emp_jobcode = 'PROF' AND department.dept_extension = '2008' AND class.class_room = 'BUS252' AND employee.emp_dob = '1937-12-30' AND class.class_time = 'TTh 2:30-3:45 p.m.' AND employee.emp_initial = 'A' AND professor.prof_office = 'BBG 208'",
+      "pred_sql": "SELECT employee.emp_num\nFROM employee\nJOIN professor ON employee.emp_num = professor.emp_num\nJOIN department ON professor.dept_code = department.dept_code\nJOIN class ON employee.emp_num = class.prof_num\nJOIN course ON class.crs_code = course.crs_code\nWHERE employee.emp_initial = 'A'\n  AND employee.emp_dob = '1937-12-30'\n  AND professor.prof_office = 'BBG 208'\n  AND course.crs_code = 'BUS252'\n  AND class.class_time = 'TTh 2:30-3:45 p.m.'\n  AND department.dept_extension = '2008'",
+      "strategy": "3iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.32
+    },
+    {
+      "uid": "c16ea840-4bb9-4d7b-b513-50c6f055cd28",
+      "question": "Which employees with the last name Smith and first initial A work in departments where the school code is exactly A&SCI?",
+      "gold_sql": "SELECT employee.emp_num FROM employee\nJOIN class ON employee.emp_num = class.prof_num\nJOIN department ON employee.emp_num = department.emp_num\nJOIN professor ON employee.emp_num = professor.emp_num\nWHERE department.school_code = 'A&SCI' AND employee.emp_initial = 'A' AND employee.emp_lname = 'Smith'",
+      "pred_sql": "SELECT EMPLOYEE.EMP_NUM FROM EMPLOYEE\nJOIN DEPARTMENT ON EMPLOYEE.EMP_NUM = DEPARTMENT.EMP_NUM\nWHERE EMPLOYEE.EMP_LNAME = 'Smith' AND EMPLOYEE.EMP_INITIAL = 'A' AND DEPARTMENT.SCHOOL_CODE = 'A&SCI'",
+      "strategy": "3iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.95
+    },
+    {
+      "uid": "cb67964a-55a0-4ef4-8d15-79f2d93ca24b",
+      "question": "What employees named Gerald Graztevski, hired on 1978-8-1 with the job code PROF, work in the department with extension 3119, have a professor extension of 4436, and teach the class at MWF 9:00-9:50 a.m?",
+      "gold_sql": "SELECT employee.emp_num FROM employee\nJOIN class ON employee.emp_num = class.prof_num\nJOIN department ON employee.emp_num = department.emp_num\nJOIN professor ON employee.emp_num = professor.emp_num\nWHERE class.class_time = 'MWF 9:00-9:50 a.m.' AND employee.emp_lname = 'Graztevski' AND department.dept_extension = '3119' AND employee.emp_hiredate = '1978-8-1' AND employee.emp_jobcode = 'PROF' AND employee.emp_fname = 'Gerald' AND professor.prof_extension = '4436'",
+      "pred_sql": "SELECT EMPLOYEE.EMP_NUM\nFROM EMPLOYEE\nJOIN PROFESSOR ON EMPLOYEE.EMP_NUM = PROFESSOR.EMP_NUM\nJOIN DEPARTMENT ON PROFESSOR.DEPT_CODE = DEPARTMENT.DEPT_CODE\nJOIN CLASS ON EMPLOYEE.EMP_NUM = CLASS.PROF_NUM\nWHERE EMPLOYEE.EMP_LNAME = 'Graztevski'\n  AND EMPLOYEE.EMP_FNAME = 'Gerald'\n  AND EMPLOYEE.EMP_HIREDATE = '1978-8-1'\n  AND EMPLOYEE.EMP_JOBCODE = 'PROF'\n  AND DEPARTMENT.DEPT_EXTENSION = '3119'\n  AND PROFESSOR.PROF_EXTENSION = '4436'\n  AND CLASS.CLASS_TIME = 'MWF 9:00-9:50 a.m'",
+      "strategy": "3iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.61
+    },
+    {
+      "uid": "cd5a622b-0438-455d-9e48-d57ec715e603",
+      "question": "Which employees with the last name Graztevski teach classes in room KLR211, work in the BUS school, and have their professor office exactly in KLR 211?",
+      "gold_sql": "SELECT employee.emp_num FROM employee\nJOIN class ON employee.emp_num = class.prof_num\nJOIN department ON employee.emp_num = department.emp_num\nJOIN professor ON employee.emp_num = professor.emp_num\nWHERE employee.emp_lname = 'Graztevski' AND class.class_room = 'KLR211' AND department.school_code = 'BUS' AND professor.prof_office = 'KLR 211'",
+      "pred_sql": "SELECT EMPLOYEE.EMP_NUM\nFROM EMPLOYEE\nJOIN CLASS ON EMPLOYEE.EMP_NUM = CLASS.PROF_NUM\nJOIN PROFESSOR ON EMPLOYEE.EMP_NUM = PROFESSOR.EMP_NUM\nJOIN DEPARTMENT ON PROFESSOR.DEPT_CODE = DEPARTMENT.DEPT_CODE\nWHERE EMPLOYEE.EMP_LNAME = 'Graztevski'\n  AND CLASS.CLASS_ROOM = 'KLR211'\n  AND DEPARTMENT.SCHOOL_CODE = 'BUS'\n  AND PROFESSOR.PROF_OFFICE = 'KLR 211'",
+      "strategy": "3iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.17
+    },
+    {
+      "uid": "e2c91b7f-2816-40f8-82b9-8da9b720db47",
+      "question": "Which employees with the last name Stoddard are professors in the Economics/Finance department at the BUS school and have an office in KLR 284?",
+      "gold_sql": "SELECT employee.emp_num FROM employee\nJOIN department ON employee.emp_num = department.emp_num\nJOIN professor ON employee.emp_num = professor.emp_num\nWHERE employee.emp_jobcode = 'PROF' AND department.dept_name = 'Economics/Finance' AND professor.prof_office = 'KLR 284' AND department.school_code = 'BUS' AND employee.emp_lname = 'Stoddard'",
+      "pred_sql": "SELECT employee.emp_num\nFROM employee\nJOIN professor ON employee.emp_num = professor.emp_num\nJOIN department ON professor.dept_code = department.dept_code\nWHERE employee.emp_lname = 'Stoddard'\n  AND department.dept_name = 'Economics/Finance'\n  AND department.school_code = 'BUS'\n  AND professor.prof_office = 'KLR 284'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.87
+    },
+    {
+      "uid": "f32c0e7c-7ea5-4006-a3bc-3e8b8285d3d6",
+      "question": "Which employees whose initial is B are involved in both classes and departments?",
+      "gold_sql": "SELECT employee.emp_num FROM employee\nJOIN class ON employee.emp_num = class.prof_num\nJOIN department ON employee.emp_num = department.emp_num\nWHERE employee.emp_initial = 'B'",
+      "pred_sql": "SELECT EMPLOYEE.EMP_NUM\nFROM EMPLOYEE\nWHERE EMPLOYEE.EMP_INITIAL = 'B'\nAND EMPLOYEE.EMP_NUM IN (SELECT PROF_NUM FROM CLASS)\nAND EMPLOYEE.EMP_NUM IN (SELECT EMP_NUM FROM DEPARTMENT)",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.92
+    },
+    {
+      "uid": "f780d4ba-a6a6-46d6-b401-c1c53c2d7157",
+      "question": "Which employees with the first name Gerald, last name Graztevski, and hire date 1978-8-1 have related class records taught by them and have department records in the Accounting department of the BUS school code?",
+      "gold_sql": "SELECT employee.emp_num FROM employee\nJOIN class ON employee.emp_num = class.prof_num\nJOIN department ON employee.emp_num = department.emp_num\nWHERE employee.emp_fname = 'Gerald' AND department.dept_name = 'Accounting' AND employee.emp_hiredate = '1978-8-1' AND department.school_code = 'BUS' AND employee.emp_lname = 'Graztevski'",
+      "pred_sql": "SELECT employee.emp_num FROM employee\nJOIN class ON employee.emp_num = class.prof_num\nJOIN department ON employee.emp_num = department.emp_num\nWHERE employee.emp_fname = 'Gerald'\nAND employee.emp_lname = 'Graztevski'\nAND employee.emp_hiredate = '1978-8-1'\nAND department.dept_name = 'Accounting'\nAND department.school_code = 'BUS'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.04
+    }
+  ]
+}

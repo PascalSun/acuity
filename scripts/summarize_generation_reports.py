@@ -3,7 +3,7 @@
 Usage:
     python scripts/py/summarize_generation_reports.py \
         --input data/spider/qa/flexbench \
-        --output-dir docs/papers/FlexBench/results/spider
+        --output-dir results/spider
 """
 
 from __future__ import annotations

@@ -40,6 +40,6 @@ for bench, path in [
     for m, a in sorted(stats["accuracy"].items()):
         print(f"  {m:35s} {a:.4f}")
 
-dst = "docs/papers/FlexBench/results/e2_final_matched4.json"
+dst = "results/e2_final_matched4.json"
 json.dump(out, open(dst, "w"), indent=1)
 print("wrote", dst)

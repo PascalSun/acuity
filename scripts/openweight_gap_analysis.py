@@ -66,6 +66,6 @@ out["finetune_gain_by_join"] = {k: {"n": len(v), "base": acc(TAGS[1], v), "finet
 print("gain by tier:", {k: round(v["gain_pts"], 1) for k, v in sorted(out["finetune_gain_by_tier"].items())})
 print("gain by join:", {k: round(v["gain_pts"], 1) for k, v in sorted(out["finetune_gain_by_join"].items())})
 
-dst = "docs/papers/FlexBench/results/openweight_gap_analysis.json"
+dst = "results/openweight_gap_analysis.json"
 json.dump(out, open(dst, "w"), indent=1)
 print("wrote", dst)

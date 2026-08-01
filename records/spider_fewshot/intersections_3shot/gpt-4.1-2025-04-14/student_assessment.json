@@ -1,0 +1,212 @@
+{
+  "db_id": "student_assessment",
+  "model": "gpt-4.1-2025-04-14",
+  "provider": "openai",
+  "tag": "gpt-4.1-2025-04-14",
+  "n": 18,
+  "n_correct": 17,
+  "accuracy": 0.9444444444444444,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-05T07:02:46.031542+00:00",
+  "records": [
+    {
+      "uid": "16aa0999-0b55-41d5-855e-b5271b0543da",
+      "question": "Who has the email address leila14@example.net and a cell mobile number of (262)347-9364x516?",
+      "gold_sql": "SELECT people.person_id FROM people\nJOIN students ON people.person_id = students.student_id\nJOIN people_addresses ON people.person_id = people_addresses.person_id\nJOIN candidates ON people.person_id = candidates.candidate_id\nWHERE people.email_address = 'leila14@example.net' AND people.cell_mobile_number = '(262)347-9364x516'",
+      "pred_sql": "SELECT people.person_id FROM people WHERE people.email_address = 'leila14@example.net' AND people.cell_mobile_number = '(262)347-9364x516'",
+      "strategy": "3iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.76
+    },
+    {
+      "uid": "1e2fb9e2-8fc3-4e68-8ea5-ec70755ae58c",
+      "question": "Who is Lizeth Bell with the login name mkou whose mobile number is 812.228.0645x91481 and password is 76a93d1d3b7becc932d203beac61d064bd54e947, and who has student details Joe and candidate details Robin?",
+      "gold_sql": "SELECT people.person_id FROM people\nJOIN students ON people.person_id = students.student_id\nJOIN candidates ON people.person_id = candidates.candidate_id\nWHERE people.cell_mobile_number = '812.228.0645x91481' AND people.password = '76a93d1d3b7becc932d203beac61d064bd54e947' AND people.first_name = 'Lizeth' AND people.middle_name = 'Bell' AND students.student_details = 'Joe' AND people.login_name = 'mkou' AND candidates.candidate_details = 'Robin'",
+      "pred_sql": "SELECT People.person_id\nFROM People\nJOIN Students ON People.person_id = Students.student_id\nJOIN Candidates ON People.person_id = Candidates.candidate_id\nWHERE People.first_name = 'Lizeth'\nAND People.last_name = 'Bell'\nAND People.login_name = 'mkou'\nAND People.cell_mobile_number = '812.228.0645x91481'\nAND People.password = '76a93d1d3b7becc932d203beac61d064bd54e947'\nAND Students.student_details = 'Joe'\nAND Candidates.candidate_details = 'Robin'",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.39
+    },
+    {
+      "uid": "28a7fc54-8259-4f65-b922-6397a07ef7a5",
+      "question": "What person has the email terry.kuhlman@example.org, first name Mayra, middle name Haley, login name rzxu, cell number 724-681-4161x51632, and also has student details as Sarah and candidate details as Leo with the password ecae473cb54601e01457078ac0cdf4a1ced837bb?",
+      "gold_sql": "SELECT people.person_id FROM people\nJOIN students ON people.person_id = students.student_id\nJOIN people_addresses ON people.person_id = people_addresses.person_id\nJOIN candidates ON people.person_id = candidates.candidate_id\nWHERE people.email_address = 'terry.kuhlman@example.org' AND students.student_details = 'Sarah' AND candidates.candidate_details = 'Leo' AND people.middle_name = 'Haley' AND people.first_name = 'Mayra' AND people.cell_mobile_number = '724-681-4161x51632' AND people.password = 'ecae473cb54601e01457078ac0cdf4a1ced837bb' AND people.login_name = 'rzxu'",
+      "pred_sql": "SELECT People.person_id\nFROM People\nJOIN Students ON People.person_id = Students.student_id\nJOIN Candidates ON People.person_id = Candidates.candidate_id\nWHERE People.email_address = 'terry.kuhlman@example.org'\n  AND People.first_name = 'Mayra'\n  AND People.middle_name = 'Haley'\n  AND People.login_name = 'rzxu'\n  AND People.cell_mobile_number = '724-681-4161x51632'\n  AND Students.student_details = 'Sarah'\n  AND Candidates.candidate_details = 'Leo'\n  AND People.password = 'ecae473cb54601e01457078ac0cdf4a1ced837bb'",
+      "strategy": "3iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.46
+    },
+    {
+      "uid": "29f51bca-1031-4b9f-b46a-b7f37cc97138",
+      "question": "Who has the middle name Hayley, a cell phone number of (262)347-9364x516, student details listed as Barry, and an address recorded on or after 2008-05-26 20:43:41?",
+      "gold_sql": "SELECT people.person_id FROM people\nJOIN students ON people.person_id = students.student_id\nJOIN people_addresses ON people.person_id = people_addresses.person_id\nJOIN candidates ON people.person_id = candidates.candidate_id\nWHERE people.middle_name = 'Hayley' AND students.student_details = 'Barry' AND people_addresses.date_from >= '2008-05-26 20:43:41' AND people.cell_mobile_number = '(262)347-9364x516'",
+      "pred_sql": "SELECT People.person_id\nFROM People\nJOIN Students ON People.person_id = Students.student_id\nJOIN People_Addresses ON People.person_id = People_Addresses.person_id\nWHERE People.middle_name = 'Hayley'\n  AND People.cell_mobile_number = '(262)347-9364x516'\n  AND Students.student_details = 'Barry'\n  AND People_Addresses.date_from >= '2008-05-26 20:43:41'",
+      "strategy": "3iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.23
+    },
+    {
+      "uid": "2f4d46b8-4383-4859-9e56-2d5c1fe3b1ac",
+      "question": "Who in the people database is both a student with details exactly Sarah and a candidate with details exactly Leo?",
+      "gold_sql": "SELECT people.person_id FROM people\nJOIN students ON people.person_id = students.student_id\nJOIN candidates ON people.person_id = candidates.candidate_id\nWHERE students.student_details = 'Sarah' AND candidates.candidate_details = 'Leo'",
+      "pred_sql": "SELECT people.person_id\nFROM People AS people\nJOIN Students ON people.person_id = Students.student_id AND Students.student_details = 'Sarah'\nJOIN Candidates ON people.person_id = Candidates.candidate_id AND Candidates.candidate_details = 'Leo'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.98
+    },
+    {
+      "uid": "3fd88869-6f89-4442-8408-ab8c3be9b920",
+      "question": "What person has the first name Shannon, middle name Elissa, last name Senger, login name pgub, email javier.trantow@example.net, and password 5e4ff49a61b3544da3ad7dc7e2cf28847564c64c, while also being a student with details Marry and a candidate with details Jane?",
+      "gold_sql": "SELECT people.person_id FROM people\nJOIN students ON people.person_id = students.student_id\nJOIN candidates ON people.person_id = candidates.candidate_id\nWHERE people.middle_name = 'Elissa' AND candidates.candidate_details = 'Jane' AND people.login_name = 'pgub' AND people.first_name = 'Shannon' AND people.email_address = 'javier.trantow@example.net' AND people.last_name = 'Senger' AND people.password = '5e4ff49a61b3544da3ad7dc7e2cf28847564c64c' AND students.student_details = 'Marry'",
+      "pred_sql": "SELECT people.person_id\nFROM People AS people\nJOIN Students ON people.person_id = Students.student_id\nJOIN Candidates ON people.person_id = Candidates.candidate_id\nWHERE people.first_name = 'Shannon'\n  AND people.middle_name = 'Elissa'\n  AND people.last_name = 'Senger'\n  AND people.login_name = 'pgub'\n  AND people.email_address = 'javier.trantow@example.net'\n  AND people.password = '5e4ff49a61b3544da3ad7dc7e2cf28847564c64c'\n  AND Students.student_details = 'Marry'\n  AND Candidates.candidate_details = 'Jane'",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.52
+    },
+    {
+      "uid": "522fd0a3-6f14-407a-8af0-447f9af130a6",
+      "question": "Which people named Hoyt Wintheiser with the password c55795df86182959094b83e27900f7cf44ced570 lived at an address from 2010-11-26 05:21:12 to 2018-03-12 21:10:02?",
+      "gold_sql": "SELECT people.person_id FROM people\nJOIN students ON people.person_id = students.student_id\nJOIN people_addresses ON people.person_id = people_addresses.person_id\nWHERE people.last_name = 'Wintheiser' AND people_addresses.date_from = '2010-11-26 05:21:12' AND people.first_name = 'Hoyt' AND people_addresses.date_to = '2018-03-12 21:10:02' AND people.password = 'c55795df86182959094b83e27900f7cf44ced570'",
+      "pred_sql": "SELECT People.person_id FROM People\nJOIN People_Addresses ON People.person_id = People_Addresses.person_id\nWHERE People.first_name = 'Hoyt' AND People.last_name = 'Wintheiser'\nAND People.password = 'c55795df86182959094b83e27900f7cf44ced570'\nAND People_Addresses.date_from = '2010-11-26 05:21:12'\nAND People_Addresses.date_to = '2018-03-12 21:10:02'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.31
+    },
+    {
+      "uid": "68f0ebb9-36d1-4517-8e84-49aee299ac0b",
+      "question": "Which people have the login name exactly equal to zops and are linked to both addresses and candidate profiles?",
+      "gold_sql": "SELECT people.person_id FROM people\nJOIN people_addresses ON people.person_id = people_addresses.person_id\nJOIN candidates ON people.person_id = candidates.candidate_id\nWHERE people.login_name = 'zops'",
+      "pred_sql": "SELECT People.person_id\nFROM People\nJOIN People_Addresses ON People.person_id = People_Addresses.person_id\nJOIN Candidates ON People.person_id = Candidates.candidate_id\nWHERE People.login_name = 'zops'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.0
+    },
+    {
+      "uid": "6d71fbe1-b2e0-4bd4-aae1-ab3a407176f1",
+      "question": "Who is Lizeth Bell Bartoletti with login name mkou, cell number 812.228.0645x91481, and email celestine11@example.net, whose address was valid on or before 2018-02-23 22:44:18?",
+      "gold_sql": "SELECT people.person_id FROM people\nJOIN students ON people.person_id = students.student_id\nJOIN people_addresses ON people.person_id = people_addresses.person_id\nJOIN candidates ON people.person_id = candidates.candidate_id\nWHERE people.email_address = 'celestine11@example.net' AND people_addresses.date_to <= '2018-02-23 22:44:18' AND people.first_name = 'Lizeth' AND people.last_name = 'Bartoletti' AND people.cell_mobile_number = '812.228.0645x91481' AND people.login_name = 'mkou' AND people.middle_name = 'Bell'",
+      "pred_sql": "SELECT People.person_id\nFROM People\nJOIN People_Addresses ON People.person_id = People_Addresses.person_id\nJOIN Addresses ON People_Addresses.address_id = Addresses.address_id\nWHERE People.first_name = 'Lizeth'\n  AND People.middle_name = 'Bell'\n  AND People.last_name = 'Bartoletti'\n  AND People.login_name = 'mkou'\n  AND People.cell_mobile_number = '812.228.0645x91481'\n  AND People.email_address = 'celestine11@example.net'\n  AND (People_Addresses.date_from IS NULL OR People_Addresses.date_from <= '2018-02-23 22:44:18')\n  AND (People_Addresses.date_to IS NULL OR People_Addresses.date_to >= '2018-02-23 22:44:18')",
+      "strategy": "3iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.55
+    },
+    {
+      "uid": "84a350f2-4364-43c4-85bb-e106dfbda87f",
+      "question": "What people have the email address stanley.monahan@example.org, last name Wintheiser, middle name Mercedes, password c55795df86182959094b83e27900f7cf44ced570, and candidate details exactly Jack?",
+      "gold_sql": "SELECT people.person_id FROM people\nJOIN students ON people.person_id = students.student_id\nJOIN candidates ON people.person_id = candidates.candidate_id\nWHERE people.email_address = 'stanley.monahan@example.org' AND people.last_name = 'Wintheiser' AND candidates.candidate_details = 'Jack' AND people.password = 'c55795df86182959094b83e27900f7cf44ced570' AND people.middle_name = 'Mercedes'",
+      "pred_sql": "SELECT People.person_id FROM People\nJOIN Candidates ON People.person_id = Candidates.candidate_id\nWHERE People.email_address = 'stanley.monahan@example.org'\n  AND People.last_name = 'Wintheiser'\n  AND People.middle_name = 'Mercedes'\n  AND People.password = 'c55795df86182959094b83e27900f7cf44ced570'\n  AND Candidates.candidate_details = 'Jack'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.23
+    },
+    {
+      "uid": "a37b01b5-08a3-421a-9e74-662f198d3a32",
+      "question": "What people have the middle name Mercedes and a password exactly equal to c55795df86182959094b83e27900f7cf44ced570?",
+      "gold_sql": "SELECT people.person_id FROM people\nJOIN students ON people.person_id = students.student_id\nJOIN people_addresses ON people.person_id = people_addresses.person_id\nWHERE people.middle_name = 'Mercedes' AND people.password = 'c55795df86182959094b83e27900f7cf44ced570'",
+      "pred_sql": "SELECT people.person_id FROM people WHERE people.middle_name = 'Mercedes' AND people.password = 'c55795df86182959094b83e27900f7cf44ced570'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.93
+    },
+    {
+      "uid": "c52b3d6d-6397-4ff0-be2f-3a21df1fc1e1",
+      "question": "What people have the first name Shannon, middle name Elissa, login name pgub, candidate details exactly Jane, and an address dated on or after 2012-09-26 13:21:00?",
+      "gold_sql": "SELECT people.person_id FROM people\nJOIN students ON people.person_id = students.student_id\nJOIN people_addresses ON people.person_id = people_addresses.person_id\nJOIN candidates ON people.person_id = candidates.candidate_id\nWHERE candidates.candidate_details = 'Jane' AND people.first_name = 'Shannon' AND people.middle_name = 'Elissa' AND people_addresses.date_from >= '2012-09-26 13:21:00' AND people.login_name = 'pgub'",
+      "pred_sql": "SELECT People.person_id FROM People\nJOIN Candidates ON People.person_id = Candidates.candidate_id\nJOIN People_Addresses ON People.person_id = People_Addresses.person_id\nWHERE People.first_name = 'Shannon'\n  AND People.middle_name = 'Elissa'\n  AND People.login_name = 'pgub'\n  AND Candidates.candidate_details = 'Jane'\n  AND (People_Addresses.date_from >= '2012-09-26 13:21:00' OR (People_Addresses.date_from IS NULL AND People_Addresses.date_to >= '2012-09-26 13:21:00'))",
+      "strategy": "3iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.45
+    },
+    {
+      "uid": "cbdec573-04b6-455f-b162-581dccd6e11a",
+      "question": "Who has the login name uuol, middle name Arielle, email adele.gibson@example.net, and password 7be9c03d5467d563555c51ebb3eb78e7f90832ec, with cell number 1-372-548-7538x314, candidate details Tao, and addresses lasting at least from 2014-05-10 00:32:31 to 2018-03-08 06:16:47?",
+      "gold_sql": "SELECT people.person_id FROM people\nJOIN people_addresses ON people.person_id = people_addresses.person_id\nJOIN candidates ON people.person_id = candidates.candidate_id\nWHERE people.password = '7be9c03d5467d563555c51ebb3eb78e7f90832ec' AND people.cell_mobile_number = '1-372-548-7538x314' AND people_addresses.date_from >= '2014-05-10 00:32:31' AND people.middle_name = 'Arielle' AND candidates.candidate_details = 'Tao' AND people.email_address = 'adele.gibson@example.net' AND people_addresses.date_to >= '2018-03-08 06:16:47' AND people.login_name = 'uuol'",
+      "pred_sql": "SELECT People.person_id\nFROM People\nJOIN Candidates ON People.person_id = Candidates.candidate_id\nJOIN People_Addresses ON People.person_id = People_Addresses.person_id\nWHERE People.login_name = 'uuol'\n  AND People.middle_name = 'Arielle'\n  AND People.email_address = 'adele.gibson@example.net'\n  AND People.password = '7be9c03d5467d563555c51ebb3eb78e7f90832ec'\n  AND People.cell_mobile_number = '1-372-548-7538x314'\n  AND Candidates.candidate_details = 'Tao'\n  AND People_Addresses.date_from <= '2014-05-10 00:32:31'\n  AND (People_Addresses.date_to IS NULL OR People_Addresses.date_to >= '2018-03-08 06:16:47')",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.02
+    },
+    {
+      "uid": "da55e06c-9611-4d85-b365-751c93b85ddc",
+      "question": "Who in the people database has the first name Hoyt, the login name bnto, the cell mobile number 1-603-110-0647, and an address record with the date to exactly 2018-03-12 21:10:02?",
+      "gold_sql": "SELECT people.person_id FROM people\nJOIN students ON people.person_id = students.student_id\nJOIN people_addresses ON people.person_id = people_addresses.person_id\nJOIN candidates ON people.person_id = candidates.candidate_id\nWHERE people.first_name = 'Hoyt' AND people.login_name = 'bnto' AND people.cell_mobile_number = '1-603-110-0647' AND people_addresses.date_to = '2018-03-12 21:10:02'",
+      "pred_sql": "SELECT People.person_id FROM People\nJOIN People_Addresses ON People.person_id = People_Addresses.person_id\nWHERE People.first_name = 'Hoyt'\nAND People.login_name = 'bnto'\nAND People.cell_mobile_number = '1-603-110-0647'\nAND People_Addresses.date_to = '2018-03-12 21:10:02'",
+      "strategy": "3iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.16
+    },
+    {
+      "uid": "de71fecd-9399-4824-a6de-eee1cd88ae27",
+      "question": "What people have the last name Bartoletti, first name Lizeth, and middle name Bell, with student details exactly Joe, candidate details exactly Robin, and an address period starting exactly on 2015-05-24 16:14:12 and ending at most on 2018-02-23 22:44:18?",
+      "gold_sql": "SELECT people.person_id FROM people\nJOIN students ON people.person_id = students.student_id\nJOIN people_addresses ON people.person_id = people_addresses.person_id\nJOIN candidates ON people.person_id = candidates.candidate_id\nWHERE people_addresses.date_to <= '2018-02-23 22:44:18' AND people_addresses.date_from = '2015-05-24 16:14:12' AND people.last_name = 'Bartoletti' AND people.first_name = 'Lizeth' AND students.student_details = 'Joe' AND people.middle_name = 'Bell' AND candidates.candidate_details = 'Robin'",
+      "pred_sql": "SELECT People.person_id\nFROM People\nJOIN Students ON People.person_id = Students.student_id\nJOIN Candidates ON People.person_id = Candidates.candidate_id\nJOIN People_Addresses ON People.person_id = People_Addresses.person_id\nWHERE People.last_name = 'Bartoletti'\n  AND People.first_name = 'Lizeth'\n  AND People.middle_name = 'Bell'\n  AND Students.student_details = 'Joe'\n  AND Candidates.candidate_details = 'Robin'\n  AND People_Addresses.date_from = '2015-05-24 16:14:12'\n  AND People_Addresses.date_to <= '2018-02-23 22:44:18'",
+      "strategy": "3iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.27
+    },
+    {
+      "uid": "f09dd0a5-148f-4d65-825d-3a3b6696d070",
+      "question": "Which people with the last name Hartmann have addresses dated at most 2008-07-31 02:17:25 and are both students and candidates?",
+      "gold_sql": "SELECT people.person_id FROM people\nJOIN students ON people.person_id = students.student_id\nJOIN people_addresses ON people.person_id = people_addresses.person_id\nJOIN candidates ON people.person_id = candidates.candidate_id\nWHERE people_addresses.date_from <= '2008-07-31 02:17:25' AND people.last_name = 'Hartmann'",
+      "pred_sql": "SELECT People.person_id\nFROM People\nJOIN People_Addresses ON People.person_id = People_Addresses.person_id\nJOIN Students ON People.person_id = Students.student_id\nJOIN Candidates ON People.person_id = Candidates.candidate_id\nWHERE People.last_name = 'Hartmann'\n  AND People_Addresses.date_from <= '2008-07-31 02:17:25'",
+      "strategy": "3iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.04
+    },
+    {
+      "uid": "f2d67841-6bc6-4961-92f8-05e6689192fd",
+      "question": "Which people are students and candidates with an address dated on or before 2008-07-31 02:17:25?",
+      "gold_sql": "SELECT people.person_id FROM people\nJOIN students ON people.person_id = students.student_id\nJOIN people_addresses ON people.person_id = people_addresses.person_id\nJOIN candidates ON people.person_id = candidates.candidate_id\nWHERE people_addresses.date_from <= '2008-07-31 02:17:25'",
+      "pred_sql": "SELECT People.person_id\nFROM People\nJOIN Students ON People.person_id = Students.student_id\nJOIN Candidates ON People.person_id = Candidates.candidate_id\nJOIN People_Addresses ON People.person_id = People_Addresses.person_id\nWHERE People_Addresses.date_from <= '2008-07-31 02:17:25'",
+      "strategy": "3iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.13
+    },
+    {
+      "uid": "fe38259d-578f-4baf-b103-8d2e46054ae1",
+      "question": "What people have the last name Bartoletti, login name mkou, cell mobile number 812.228.0645x91481, and had an address valid on or before 2015-05-24 16:14:12 that ended exactly on 2018-02-23 22:44:18?",
+      "gold_sql": "SELECT people.person_id FROM people\nJOIN people_addresses ON people.person_id = people_addresses.person_id\nJOIN candidates ON people.person_id = candidates.candidate_id\nWHERE people.last_name = 'Bartoletti' AND people.login_name = 'mkou' AND people_addresses.date_to = '2018-02-23 22:44:18' AND people.cell_mobile_number = '812.228.0645x91481' AND people_addresses.date_from <= '2015-05-24 16:14:12'",
+      "pred_sql": "SELECT People.person_id\nFROM People\nJOIN People_Addresses ON People.person_id = People_Addresses.person_id\nWHERE People.last_name = 'Bartoletti'\n  AND People.login_name = 'mkou'\n  AND People.cell_mobile_number = '812.228.0645x91481'\n  AND People_Addresses.date_from <= '2015-05-24 16:14:12'\n  AND People_Addresses.date_to = '2018-02-23 22:44:18'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.29
+    }
+  ]
+}

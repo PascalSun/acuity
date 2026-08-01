@@ -53,7 +53,7 @@ nb, nm = len(bench_rows), len(model_order) + 3
 fig_h = 0.26*(nb+nm) + 1.15
 fig, (ax1, ax2) = plt.subplots(
     2, 1, figsize=(7.0, fig_h), dpi=300,
-    gridspec_kw={"height_ratios": [nb, nm], "hspace": 0.62})
+    gridspec_kw={"height_ratios": [nb, nm], "hspace": 0.40})
 
 def draw_grid(ax, rows, values, cmap, vmax, zero_blank, fmt, label_thresh, infeasible_map=None):
     infeasible_map = infeasible_map or {}
@@ -115,8 +115,6 @@ ax2.set_title("What models can do — execution accuracy per class, six models o
 for ax, nrows in [(ax1, nb), (ax2, nm)]:
     ax.add_patch(plt.Rectangle((9.0, 0.0), 12.0, nrows, facecolor="none",
                  edgecolor="#B3261E", lw=1.4, zorder=5, clip_on=False))
-ax1.text(15.0, nb+1.55, "boxed: classes rarely or never posed by academic benchmarks",
-         ha="center", va="center", fontsize=6.8, color="#282C34", clip_on=False)
 
 # unify horizontal extent of the two panels (y-label widths differ)
 fig.canvas.draw()

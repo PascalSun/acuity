@@ -1,0 +1,146 @@
+{
+  "db_id": "music_1",
+  "model": "gpt-4.1-2025-04-14",
+  "provider": "openai",
+  "tag": "gpt-4.1-2025-04-14",
+  "n": 12,
+  "n_correct": 6,
+  "accuracy": 0.5,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-05T06:40:06.104380+00:00",
+  "records": [
+    {
+      "uid": "037b4ee8-2377-4c54-a254-0d3803eae78f",
+      "question": "Which genres with a rating of exactly 8 have artists from India who prefer them?",
+      "gold_sql": "SELECT genre.g_name FROM genre\nJOIN artist ON genre.g_name = artist.preferred_genre\nJOIN song ON genre.g_name = song.genre_is\nWHERE genre.rating = '8' AND artist.country = 'India'",
+      "pred_sql": "SELECT genre.g_name\nFROM genre\nJOIN artist ON genre.g_name = artist.preferred_genre\nWHERE genre.rating = '8' AND artist.country = 'India'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.77
+    },
+    {
+      "uid": "05b8c64f-5e95-49dd-bd76-7ac950431ed2",
+      "question": "Which genres have songs with a resolution of at least 1080 and artists that prefer those genres?",
+      "gold_sql": "SELECT genre.g_name FROM genre\nJOIN artist ON genre.g_name = artist.preferred_genre\nJOIN song ON genre.g_name = song.genre_is\nWHERE song.resolution >= 1080",
+      "pred_sql": "SELECT DISTINCT genre.g_name\nFROM genre\nJOIN artist ON artist.preferred_genre = genre.g_name\nJOIN song ON song.genre_is = genre.g_name AND song.artist_name = artist.artist_name\nWHERE song.resolution >= 1080",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.86
+    },
+    {
+      "uid": "05c33579-dfda-4811-9abb-e88ba31fdf20",
+      "question": "Which genres have a rating of 8, are most popular in Bangladesh, and include songs rated at least 10 from artists and songs both based in India?",
+      "gold_sql": "SELECT genre.g_name FROM genre\nJOIN artist ON genre.g_name = artist.preferred_genre\nJOIN song ON genre.g_name = song.genre_is\nWHERE song.rating >= 10 AND genre.rating = '8' AND artist.country = 'India' AND song.country = 'India' AND genre.most_popular_in = 'Bangladesh'",
+      "pred_sql": "SELECT genre.g_name\nFROM genre\nJOIN song ON genre.g_name = song.genre_is\nJOIN artist ON song.artist_name = artist.artist_name\nWHERE genre.rating = '8'\n  AND genre.most_popular_in = 'Bangladesh'\n  AND song.rating >= 10\n  AND artist.country = 'India'\n  AND song.country = 'India'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.9
+    },
+    {
+      "uid": "14b30342-4448-4b8c-91d7-fc4cde919bc8",
+      "question": "Which genres feature male artists from India with Bangla songs rated at least 8 released on 28-AUG-2011?",
+      "gold_sql": "SELECT genre.g_name FROM genre\nJOIN artist ON genre.g_name = artist.preferred_genre\nJOIN song ON genre.g_name = song.genre_is\nWHERE song.languages = 'bangla' AND song.releasedate = '28-AUG-2011' AND artist.country = 'India' AND song.rating >= 8 AND artist.gender = 'Male'",
+      "pred_sql": "SELECT DISTINCT genre.g_name\nFROM genre\nJOIN artist ON genre.g_name = artist.preferred_genre\nJOIN song ON artist.artist_name = song.artist_name\nWHERE artist.gender = 'male'\n  AND artist.country = 'India'\n  AND song.languages = 'Bangla'\n  AND song.rating >= 8\n  AND song.releasedate = '2011-08-28'",
+      "strategy": "2iM",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.88
+    },
+    {
+      "uid": "1b2bc215-5ead-458b-976d-833e13e838ba",
+      "question": "Which genres include artists from Bangladesh with the song Shukno patar nupur pae rated at most 5 and resolution no more than 512?",
+      "gold_sql": "SELECT genre.g_name FROM genre\nJOIN artist ON genre.g_name = artist.preferred_genre\nJOIN song ON genre.g_name = song.genre_is\nWHERE artist.country = 'Bangladesh' AND song.song_name = 'Shukno patar nupur pae' AND song.rating <= 5 AND song.resolution <= 512",
+      "pred_sql": "SELECT genre.g_name\nFROM genre\nJOIN artist ON genre.g_name = artist.preferred_genre\nJOIN song ON artist.artist_name = song.artist_name\nWHERE artist.country = 'Bangladesh'\n  AND song.song_name = 'Shukno patar nupur pae'\n  AND song.rating <= 5\n  AND song.resolution <= 512",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.91
+    },
+    {
+      "uid": "4df2ae1d-ae54-444f-839c-452877989ecb",
+      "question": "Which genres rated 7 are most popular in Canada and have songs named My love released on 24-JAN-2007 in the USA with a rating of at least 6, performed by artists from the USA?",
+      "gold_sql": "SELECT genre.g_name FROM genre\nJOIN artist ON genre.g_name = artist.preferred_genre\nJOIN song ON genre.g_name = song.genre_is\nWHERE genre.most_popular_in = 'Canada' AND song.song_name = 'My love' AND artist.country = 'USA' AND genre.rating = '7' AND song.rating >= 6 AND song.releasedate = '24-JAN-2007' AND song.country = 'USA'",
+      "pred_sql": "SELECT genre.g_name\nFROM genre\nJOIN song ON genre.g_name = song.genre_is\nJOIN artist ON song.artist_name = artist.artist_name\nWHERE genre.rating = '7'\n  AND genre.most_popular_in = 'Canada'\n  AND song.song_name = 'My love'\n  AND song.releasedate = '2007-01-24'\n  AND song.country = 'USA'\n  AND song.rating >= 6\n  AND artist.country = 'USA'",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.06
+    },
+    {
+      "uid": "5b415f2f-c2b1-4620-8591-160b56daff9d",
+      "question": "Which genres include the song named Tumi robe nirobe with a rating of at least 8?",
+      "gold_sql": "SELECT genre.g_name FROM genre\nJOIN artist ON genre.g_name = artist.preferred_genre\nJOIN song ON genre.g_name = song.genre_is\nWHERE song.rating >= 8 AND song.song_name = 'Tumi robe nirobe'",
+      "pred_sql": "SELECT genre.g_name\nFROM genre\nJOIN song ON song.genre_is = genre.g_name\nWHERE song.song_name = 'Tumi robe nirobe' AND song.rating >= 8",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.18
+    },
+    {
+      "uid": "7753221c-1c41-4e45-a57c-0575e248fd53",
+      "question": "Which genres are most popular in America and include English songs named Just beat it with a rating of at most 8?",
+      "gold_sql": "SELECT genre.g_name FROM genre\nJOIN artist ON genre.g_name = artist.preferred_genre\nJOIN song ON genre.g_name = song.genre_is\nWHERE genre.most_popular_in = 'America' AND song.song_name = 'Just beat it' AND song.rating <= 8 AND song.languages = 'english'",
+      "pred_sql": "SELECT genre.g_name\nFROM genre\nJOIN song ON genre.g_name = song.genre_is\nWHERE genre.most_popular_in = 'America'\n  AND song.languages = 'English'\n  AND song.song_name = 'Just beat it'\n  AND song.rating <= 8",
+      "strategy": "2iM",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.81
+    },
+    {
+      "uid": "a57ff5d5-2000-4785-821b-13e0691ef431",
+      "question": "Which genres are most popular in Canada and feature male artists from the USA with English songs named My love that have a rating of at least 6, resolution 1080, and are from the USA?",
+      "gold_sql": "SELECT genre.g_name FROM genre\nJOIN artist ON genre.g_name = artist.preferred_genre\nJOIN song ON genre.g_name = song.genre_is\nWHERE song.country = 'USA' AND artist.country = 'USA' AND song.languages = 'english' AND genre.most_popular_in = 'Canada' AND artist.gender = 'Male' AND song.song_name = 'My love' AND song.rating >= 6 AND song.resolution = 1080",
+      "pred_sql": "SELECT genre.g_name\nFROM genre\nJOIN artist ON genre.g_name = artist.preferred_genre\nJOIN song ON artist.artist_name = song.artist_name\nWHERE genre.most_popular_in = 'Canada'\n  AND artist.gender = 'male'\n  AND artist.country = 'USA'\n  AND song.song_name = 'My love'\n  AND song.rating >= 6\n  AND song.resolution = 1080\n  AND song.country = 'USA'\n  AND song.languages = 'English'",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.27
+    },
+    {
+      "uid": "d2fa9bb2-04eb-44c6-b0d7-59ef3bf96969",
+      "question": "What genres feature the song \"Shukno patar nupur pae\" released on 21-SEP-1997, with a rating of 5, resolution of at least 512, performed by female artists from Bangladesh, where both the song and artist are from Bangladesh?",
+      "gold_sql": "SELECT genre.g_name FROM genre\nJOIN artist ON genre.g_name = artist.preferred_genre\nJOIN song ON genre.g_name = song.genre_is\nWHERE song.rating = 5 AND artist.country = 'Bangladesh' AND song.country = 'Bangladesh' AND song.resolution >= 512 AND artist.gender = 'Female' AND song.song_name = 'Shukno patar nupur pae' AND song.releasedate = '21-SEP-1997'",
+      "pred_sql": "SELECT genre.g_name\nFROM song\nJOIN artist ON song.artist_name = artist.artist_name\nJOIN genre ON song.genre_is = genre.g_name\nWHERE song.song_name = 'Shukno patar nupur pae'\n  AND song.releasedate = '1997-09-21'\n  AND song.rating = 5\n  AND song.resolution >= 512\n  AND artist.gender = 'female'\n  AND artist.country = 'Bangladesh'\n  AND song.country = 'Bangladesh'",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.58
+    },
+    {
+      "uid": "e92e09ca-5cfc-4a09-9d54-e277c36b243d",
+      "question": "Which genres with a rating of 9 include the song exactly named Ami opar hoye?",
+      "gold_sql": "SELECT genre.g_name FROM genre\nJOIN artist ON genre.g_name = artist.preferred_genre\nJOIN song ON genre.g_name = song.genre_is\nWHERE song.song_name = 'Ami opar hoye' AND genre.rating = '9'",
+      "pred_sql": "SELECT genre.g_name\nFROM genre\nJOIN song ON song.genre_is = genre.g_name\nWHERE genre.rating = '9' AND song.song_name = 'Ami opar hoye'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.76
+    },
+    {
+      "uid": "f7bf0cde-1b8b-4f35-9eaa-bfee0963ea27",
+      "question": "What genres with a rating of 7 are most popular in Bangladesh and include Bangladeshi artists and Bangladeshi Bangla songs named Shukno patar nupur pae that have a rating of at least 5 and resolution of at most 512?",
+      "gold_sql": "SELECT genre.g_name FROM genre\nJOIN artist ON genre.g_name = artist.preferred_genre\nJOIN song ON genre.g_name = song.genre_is\nWHERE song.rating >= 5 AND artist.country = 'Bangladesh' AND song.song_name = 'Shukno patar nupur pae' AND song.languages = 'bangla' AND genre.most_popular_in = 'Bangladesh' AND song.country = 'Bangladesh' AND song.resolution <= 512 AND genre.rating = '7'",
+      "pred_sql": "SELECT genre.g_name\nFROM genre\nJOIN artist ON genre.g_name = artist.preferred_genre\nJOIN song ON artist.artist_name = song.artist_name\nWHERE genre.rating = '7'\n  AND genre.most_popular_in = 'Bangladesh'\n  AND artist.country = 'Bangladesh'\n  AND song.country = 'Bangladesh'\n  AND song.languages = 'Bangla'\n  AND song.song_name = 'Shukno patar nupur pae'\n  AND song.rating >= 5\n  AND song.resolution <= 512",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.13
+    }
+  ]
+}

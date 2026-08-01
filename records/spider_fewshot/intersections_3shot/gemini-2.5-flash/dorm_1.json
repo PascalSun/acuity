@@ -1,0 +1,113 @@
+{
+  "db_id": "dorm_1",
+  "model": "gemini-2.5-flash",
+  "provider": "gemini",
+  "tag": "gemini-2.5-flash",
+  "n": 9,
+  "n_correct": 9,
+  "accuracy": 1.0,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-05T06:53:15.519318+00:00",
+  "records": [
+    {
+      "uid": "28abb55c-a4db-4ad1-b69a-65e488b89366",
+      "question": "Which dormitories with the name \"Bud Jones Hall\" that have a gender designation of 'M', have a student capacity of at least 116, and have related has_amenity and lives_in records where the lives_in room number is at most 48?",
+      "gold_sql": "SELECT dorm.dormid FROM dorm\nJOIN has_amenity ON dorm.dormid = has_amenity.dormid\nJOIN lives_in ON dorm.dormid = lives_in.dormid\nWHERE dorm.gender = 'M' AND lives_in.room_number <= 48 AND dorm.student_capacity >= 116 AND dorm.dorm_name = 'Bud Jones Hall'",
+      "pred_sql": "SELECT T1.dormid FROM Dorm AS T1 JOIN Has_amenity AS T2 ON T1.dormid = T2.dormid JOIN Lives_in AS T3 ON T1.dormid = T3.dormid WHERE T1.dorm_name = 'Bud Jones Hall' AND T1.gender = 'M' AND T1.student_capacity >= 116 AND T3.room_number <= 48",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.23
+    },
+    {
+      "uid": "46317ed7-ce17-4d6f-9712-6317e2efc028",
+      "question": "Which dorm entities have a dorm_name exactly equal to 'Dorm-plex 2000', a gender exactly equal to 'X', a student_capacity of at least 400, have related has_amenity records, have related lives_in records with room_number at most 105?",
+      "gold_sql": "SELECT dorm.dormid FROM dorm\nJOIN has_amenity ON dorm.dormid = has_amenity.dormid\nJOIN lives_in ON dorm.dormid = lives_in.dormid\nWHERE dorm.gender = 'X' AND dorm.student_capacity >= 400 AND lives_in.room_number <= 105 AND dorm.dorm_name = 'Dorm-plex 2000'",
+      "pred_sql": "SELECT T1.dormid FROM Dorm AS T1 JOIN Has_amenity AS T2 ON T1.dormid = T2.dormid JOIN Lives_in AS T3 ON T1.dormid = T3.dormid WHERE T1.dorm_name = 'Dorm-plex 2000' AND T1.gender = 'X' AND T1.student_capacity >= 400 AND T3.room_number <= 105",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.53
+    },
+    {
+      "uid": "65e96deb-40e4-4b69-a7b8-4c195e9b40d2",
+      "question": "Which dormitories named exactly 'Fawlty Towers' that have associated has_amenity records and associated lives_in records include at least one resident living in a room with a room number greater than or equal to 113?",
+      "gold_sql": "SELECT dorm.dormid FROM dorm\nJOIN has_amenity ON dorm.dormid = has_amenity.dormid\nJOIN lives_in ON dorm.dormid = lives_in.dormid\nWHERE lives_in.room_number >= 113 AND dorm.dorm_name = 'Fawlty Towers'",
+      "pred_sql": "SELECT DISTINCT T1.dormid FROM Dorm AS T1 JOIN Has_amenity AS T2 ON T1.dormid = T2.dormid JOIN Lives_in AS T3 ON T1.dormid = T3.dormid WHERE T1.dorm_name = 'Fawlty Towers' AND T3.room_number >= 113",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.43
+    },
+    {
+      "uid": "8221e3e7-19ba-499b-8602-1f0d31543181",
+      "question": "Which dorm entities that have related has_amenity and lives_in records have a lives_in room_number exactly 405, a dorm_name exactly 'Dorm-plex 2000', a student_capacity at least 400, and a gender exactly 'X'?",
+      "gold_sql": "SELECT dorm.dormid FROM dorm\nJOIN has_amenity ON dorm.dormid = has_amenity.dormid\nJOIN lives_in ON dorm.dormid = lives_in.dormid\nWHERE lives_in.room_number = 405 AND dorm.dorm_name = 'Dorm-plex 2000' AND dorm.student_capacity >= 400 AND dorm.gender = 'X'",
+      "pred_sql": "SELECT DISTINCT T1.dormid FROM Dorm AS T1 JOIN Has_amenity AS T2 ON T1.dormid = T2.dormid JOIN Lives_in AS T3 ON T1.dormid = T3.dormid WHERE T3.room_number = 405 AND T1.dorm_name = 'Dorm-plex 2000' AND T1.student_capacity >= 400 AND T1.gender = 'X'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.01
+    },
+    {
+      "uid": "ad7e167b-a551-4655-90ad-81af9e701762",
+      "question": "Which dorms have the name 'Anonymous Donor Hall', have a student capacity exactly 128, and also have recorded has_amenity and lives_in entries?",
+      "gold_sql": "SELECT dorm.dormid FROM dorm\nJOIN has_amenity ON dorm.dormid = has_amenity.dormid\nJOIN lives_in ON dorm.dormid = lives_in.dormid\nWHERE dorm.dorm_name = 'Anonymous Donor Hall' AND dorm.student_capacity = 128",
+      "pred_sql": "SELECT DISTINCT T1.dormid FROM Dorm AS T1 JOIN Has_amenity AS T2 ON T1.dormid = T2.dormid JOIN Lives_in AS T3 ON T1.dormid = T3.dormid WHERE T1.dorm_name = 'Anonymous Donor Hall' AND T1.student_capacity = 128",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.85
+    },
+    {
+      "uid": "cbebb257-42df-40f8-ba2f-8277112d2140",
+      "question": "Which dorm entities have related amenity records and related resident records with a room number at most 405, and have gender exactly 'X'?",
+      "gold_sql": "SELECT dorm.dormid FROM dorm\nJOIN has_amenity ON dorm.dormid = has_amenity.dormid\nJOIN lives_in ON dorm.dormid = lives_in.dormid\nWHERE lives_in.room_number <= 405 AND dorm.gender = 'X'",
+      "pred_sql": "SELECT DISTINCT T1.dormid FROM Dorm AS T1 JOIN Has_amenity AS T2 ON T1.dormid = T2.dormid JOIN Lives_in AS T3 ON T1.dormid = T3.dormid WHERE T3.room_number <= 405 AND T1.gender = 'X'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.1
+    },
+    {
+      "uid": "d0132908-ef9d-458b-b7af-819272d45c08",
+      "question": "Which dorm entities that have related has_amenity and lives_in records have a dorm_name exactly equal to 'Dorm-plex 2000', a gender exactly equal to 'X', a student_capacity of at least 400, and have lives_in records with a room_number at most 317?",
+      "gold_sql": "SELECT dorm.dormid FROM dorm\nJOIN has_amenity ON dorm.dormid = has_amenity.dormid\nJOIN lives_in ON dorm.dormid = lives_in.dormid\nWHERE lives_in.room_number <= 317 AND dorm.dorm_name = 'Dorm-plex 2000' AND dorm.gender = 'X' AND dorm.student_capacity >= 400",
+      "pred_sql": "SELECT DISTINCT T1.dormid FROM Dorm AS T1 JOIN Has_amenity AS T2 ON T1.dormid = T2.dormid JOIN Lives_in AS T3 ON T1.dormid = T3.dormid WHERE T1.dorm_name = 'Dorm-plex 2000' AND T1.gender = 'X' AND T1.student_capacity >= 400 AND T3.room_number <= 317",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.68
+    },
+    {
+      "uid": "deeb0a19-7422-4559-ad2b-073fe5fb5af6",
+      "question": "Which dormitories have a related amenity and also have a resident living in room number 215?",
+      "gold_sql": "SELECT dorm.dormid FROM dorm\nJOIN has_amenity ON dorm.dormid = has_amenity.dormid\nJOIN lives_in ON dorm.dormid = lives_in.dormid\nWHERE lives_in.room_number = 215",
+      "pred_sql": "SELECT Dorm.dormid FROM Dorm JOIN Has_amenity ON Dorm.dormid = Has_amenity.dormid JOIN Lives_in ON Dorm.dormid = Lives_in.dormid WHERE Lives_in.room_number = 215",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 9.12
+    },
+    {
+      "uid": "eb31d1b3-2a5b-49b1-b930-c2fa68f41311",
+      "question": "Which dorms that have recorded has_amenity and lives_in records have a gender exactly equal to 'X', a student capacity at least 400, and have lives_in records with room numbers at least 317?",
+      "gold_sql": "SELECT dorm.dormid FROM dorm\nJOIN has_amenity ON dorm.dormid = has_amenity.dormid\nJOIN lives_in ON dorm.dormid = lives_in.dormid\nWHERE lives_in.room_number >= 317 AND dorm.gender = 'X' AND dorm.student_capacity >= 400",
+      "pred_sql": "SELECT DISTINCT T1.dormid FROM Dorm AS T1 JOIN Has_amenity AS T2 ON T1.dormid = T2.dormid JOIN Lives_in AS T3 ON T1.dormid = T3.dormid WHERE T1.gender = 'X' AND T1.student_capacity >= 400 AND T3.room_number >= 317",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.47
+    }
+  ]
+}

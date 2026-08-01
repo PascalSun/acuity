@@ -1,0 +1,66 @@
+{
+  "db_id": "real_estate_properties",
+  "model": "claude-haiku-4-5-20251001",
+  "provider": "anthropic",
+  "tag": "claude-haiku-4-5-20251001",
+  "n": 4,
+  "n_correct": 3,
+  "accuracy": 0.75,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-04T11:25:52.092614+00:00",
+  "records": [
+    {
+      "uid": "44f5a1f1dd928137",
+      "question": "What are the names of properties that are either houses or apartments with more than 1 room?",
+      "gold_sql": "SELECT property_name FROM Properties WHERE property_type_code  =  \"House\" UNION SELECT property_name FROM Properties WHERE property_type_code  =  \"Apartment\" AND room_count  >  1",
+      "pred_sql": "SELECT p.property_name\nFROM Properties p\nJOIN Ref_Property_Types rpt ON p.property_type_code = rpt.property_type_code\nWHERE (rpt.property_type_code = 'HSE' OR rpt.property_type_code = 'APT')\nAND p.room_count > 1",
+      "strategy": null,
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.72,
+      "row_f1": 0.0,
+      "correct_multiset": false
+    },
+    {
+      "uid": "7d5fa9e32528f8cb",
+      "question": "How many available features are there in total?",
+      "gold_sql": "SELECT count(*) FROM Other_Available_Features",
+      "pred_sql": "SELECT COUNT(*) FROM `Other_Available_Features`",
+      "strategy": null,
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.31,
+      "row_f1": 1.0,
+      "correct_multiset": true
+    },
+    {
+      "uid": "a75cbc03ba4886b6",
+      "question": "What is the feature type name of feature AirCon?",
+      "gold_sql": "SELECT T2.feature_type_name FROM Other_Available_Features AS T1 JOIN Ref_Feature_Types AS T2 ON T1.feature_type_code  =  T2.feature_type_code WHERE T1.feature_name  =  \"AirCon\"",
+      "pred_sql": "SELECT T2.feature_type_name\nFROM Other_Available_Features T1\nJOIN Ref_Feature_Types T2 ON T1.feature_type_code = T2.feature_type_code\nWHERE T1.feature_name = 'AirCon'",
+      "strategy": null,
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.18,
+      "row_f1": 1.0,
+      "correct_multiset": true
+    },
+    {
+      "uid": "d50f270ffd1788a4",
+      "question": "Show the property type descriptions of properties belonging to that code.",
+      "gold_sql": "SELECT T2.property_type_description FROM Properties AS T1 JOIN Ref_Property_Types AS T2 ON T1.property_type_code  =  T2.property_type_code GROUP BY T1.property_type_code",
+      "pred_sql": "SELECT DISTINCT T2.property_type_description\nFROM Properties T1\nJOIN Ref_Property_Types T2 ON T1.property_type_code = T2.property_type_code",
+      "strategy": null,
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.76,
+      "row_f1": 1.0,
+      "correct_multiset": true
+    }
+  ]
+}

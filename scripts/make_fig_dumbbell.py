@@ -6,8 +6,8 @@ import matplotlib
 matplotlib.rcParams['pdf.fonttype'] = 42
 import matplotlib.pyplot as plt
 
-closed = json.load(open('docs/papers/FlexBench/results/dualform_certified_permodel.json'))
-ow = json.load(open('docs/papers/FlexBench/results/openweight_gap_analysis.json'))
+closed = json.load(open('results/dualform_certified_permodel.json'))
+ow = json.load(open('results/openweight_gap_analysis.json'))
 
 NAME = {
     "claude-sonnet-4-5-20250929": "Sonnet 4.5", "gpt-4.1-2025-04-14": "GPT-4.1",

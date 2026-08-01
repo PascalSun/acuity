@@ -19,14 +19,15 @@ records/spider_rewrite_scaled/<model>/.
 
 import argparse
 import json
+import os
 import random
 import shutil
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-ACUITY = Path("/Users/pascal/DrSun/acuity")
-KAIA = Path("/Users/pascal/DrSun/KAIA/Talk2Metadata")
+ACUITY = Path(__file__).resolve().parents[1]
+KAIA = Path(os.environ.get("T2M_ROOT", "/Users/pascal/DrSun/KAIA/Talk2Metadata"))
 
 MODELS = [
     "gpt-4.1-2025-04-14",

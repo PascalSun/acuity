@@ -1,0 +1,102 @@
+{
+  "db_id": "insurance_and_eClaims",
+  "model": "gpt-4.1-2025-04-14",
+  "provider": "openai",
+  "tag": "gpt-4.1-2025-04-14",
+  "n": 8,
+  "n_correct": 2,
+  "accuracy": 0.25,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-05T07:01:36.191963+00:00",
+  "records": [
+    {
+      "uid": "1971a433-aef4-4365-ac49-e1637e856fb2",
+      "question": "Which staff created Medical documents and have claims currently marked as In progress?",
+      "gold_sql": "SELECT staff.staff_id FROM staff\nJOIN claims_documents ON staff.staff_id = claims_documents.created_by_staff_id\nJOIN claims_processing ON staff.staff_id = claims_processing.staff_id\nWHERE claims_documents.document_type_code = 'Medical' AND claims_processing.claim_outcome_code = 'In progress'",
+      "pred_sql": "SELECT Staff.Staff_ID\nFROM Staff\nJOIN Claims_Documents ON Staff.Staff_ID = Claims_Documents.Created_by_Staff_ID\nJOIN Claim_Headers ON Claims_Documents.Claim_ID = Claim_Headers.Claim_Header_ID\nWHERE Claims_Documents.Document_Type_Code = 'Medical'\n  AND Claim_Headers.Claim_Status_Code = 'In progress'",
+      "strategy": "2iE",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.17
+    },
+    {
+      "uid": "2eab6f9c-4188-4a5b-b693-8d9b99e5fb1f",
+      "question": "Which staff members have created claim documents and currently have claims with the outcome code exactly In progress?",
+      "gold_sql": "SELECT staff.staff_id FROM staff\nJOIN claims_documents ON staff.staff_id = claims_documents.created_by_staff_id\nJOIN claims_processing ON staff.staff_id = claims_processing.staff_id\nWHERE claims_processing.claim_outcome_code = 'In progress'",
+      "pred_sql": "SELECT Staff.Staff_ID\nFROM Staff\nJOIN Claims_Documents ON Staff.Staff_ID = Claims_Documents.Created_by_Staff_ID\nJOIN Claim_Headers ON Claims_Documents.Claim_ID = Claim_Headers.Claim_Header_ID\nJOIN Claims_Processing ON Claim_Headers.Claim_Header_ID = Claims_Processing.Claim_ID\nWHERE Claims_Processing.Claim_Outcome_Code = 'In progress'",
+      "strategy": "2iE",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.23
+    },
+    {
+      "uid": "338d1c7b-ec26-4041-adf1-b2c705fed71a",
+      "question": "Which staff members with Roman details created Document-type claims on day 3 that currently have an In progress outcome?",
+      "gold_sql": "SELECT staff.staff_id FROM staff\nJOIN claims_documents ON staff.staff_id = claims_documents.created_by_staff_id\nJOIN claims_processing ON staff.staff_id = claims_processing.staff_id\nWHERE claims_processing.claim_outcome_code = 'In progress' AND staff.staff_details = 'Roman' AND claims_documents.document_type_code = 'Document' AND claims_documents.created_date = 3",
+      "pred_sql": "SELECT Staff.Staff_ID\nFROM Staff\nJOIN Claims_Documents ON Staff.Staff_ID = Claims_Documents.Created_by_Staff_ID\nJOIN Claim_Headers ON Claims_Documents.Claim_ID = Claim_Headers.Claim_Header_ID\nJOIN Claims_Processing ON Claim_Headers.Claim_Header_ID = Claims_Processing.Claim_ID\nWHERE Staff.Staff_Details LIKE '%Roman%'\n  AND Claims_Documents.Document_Type_Code = 'claims'\n  AND Claims_Documents.Created_Date = 3\n  AND Claims_Processing.Claim_Outcome_Code = 'In progress'",
+      "strategy": "2iM",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.63
+    },
+    {
+      "uid": "33fcea4a-7693-4314-94dd-2cea3f90c90a",
+      "question": "Which staff members named Margaretta have created claims documents and are involved in claims processing?",
+      "gold_sql": "SELECT staff.staff_id FROM staff\nJOIN claims_documents ON staff.staff_id = claims_documents.created_by_staff_id\nJOIN claims_processing ON staff.staff_id = claims_processing.staff_id\nWHERE staff.staff_details = 'Margaretta'",
+      "pred_sql": "SELECT Staff.Staff_ID\nFROM Staff\nJOIN Claims_Documents ON Staff.Staff_ID = Claims_Documents.Created_by_Staff_ID\nJOIN Claims_Processing ON Staff.Staff_ID = Claims_Processing.Staff_ID\nWHERE Staff.Staff_Details LIKE '%Margaretta%'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.05
+    },
+    {
+      "uid": "3a1554a5-9585-4c3f-880f-291caab32019",
+      "question": "Which staff members have details exactly as Vernie, created documents with document_type_code exactly Document on date 1, and have claims settled with claim_outcome_code exactly Settled?",
+      "gold_sql": "SELECT staff.staff_id FROM staff\nJOIN claims_documents ON staff.staff_id = claims_documents.created_by_staff_id\nJOIN claims_processing ON staff.staff_id = claims_processing.staff_id\nWHERE staff.staff_details = 'Vernie' AND claims_processing.claim_outcome_code = 'Settled' AND claims_documents.created_date = 1 AND claims_documents.document_type_code = 'Document'",
+      "pred_sql": "SELECT Staff.Staff_ID\nFROM Staff\nJOIN Claims_Documents ON Staff.Staff_ID = Claims_Documents.Created_by_Staff_ID\nJOIN Claim_Headers ON Claims_Documents.Claim_ID = Claim_Headers.Claim_Header_ID\nJOIN Claims_Processing ON Claim_Headers.Claim_Header_ID = Claims_Processing.Claim_ID\nWHERE Staff.Staff_Details = 'Vernie'\n  AND Claims_Documents.Document_Type_Code = 'Document'\n  AND Claims_Documents.Created_Date = 1\n  AND Claims_Processing.Claim_Outcome_Code = 'Settled'\n  AND Claim_Headers.Date_of_Settlement IS NOT NULL",
+      "strategy": "2iM",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.36
+    },
+    {
+      "uid": "4a57c7bc-f749-4819-9c2c-337ec6e8ad01",
+      "question": "Which staff members have both processed claims and created documents where the document type code is exactly Document?",
+      "gold_sql": "SELECT staff.staff_id FROM staff\nJOIN claims_documents ON staff.staff_id = claims_documents.created_by_staff_id\nJOIN claims_processing ON staff.staff_id = claims_processing.staff_id\nWHERE claims_documents.document_type_code = 'Document'",
+      "pred_sql": "SELECT Staff.Staff_ID\nFROM Staff\nWHERE Staff.Staff_ID IN (\n    SELECT DISTINCT Claims_Processing.Staff_ID\n    FROM Claims_Processing\n    WHERE Claims_Processing.Staff_ID IS NOT NULL\n)\nAND Staff.Staff_ID IN (\n    SELECT DISTINCT Claims_Documents.Created_by_Staff_ID\n    FROM Claims_Documents\n    WHERE Claims_Documents.Document_Type_Code = 'Document'\n      AND Claims_Documents.Created_by_Staff_ID IS NOT NULL\n)",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.29
+    },
+    {
+      "uid": "9f9f5f3d-3fc4-4445-9cef-dfbcf1db6548",
+      "question": "Who are the staff with details as Bo who created Medical documents on day 3 and handled claims that were marked as Disputed?",
+      "gold_sql": "SELECT staff.staff_id FROM staff\nJOIN claims_documents ON staff.staff_id = claims_documents.created_by_staff_id\nJOIN claims_processing ON staff.staff_id = claims_processing.staff_id\nWHERE claims_processing.claim_outcome_code = 'Disputed' AND staff.staff_details = 'Bo' AND claims_documents.created_date = 3 AND claims_documents.document_type_code = 'Medical'",
+      "pred_sql": "SELECT Staff.Staff_ID\nFROM Staff\nJOIN Claims_Documents ON Staff.Staff_ID = Claims_Documents.Created_by_Staff_ID\nJOIN Claim_Headers ON Claims_Documents.Claim_ID = Claim_Headers.Claim_Header_ID\nJOIN Claims_Processing ON Claim_Headers.Claim_Header_ID = Claims_Processing.Claim_ID AND Claims_Processing.Staff_ID = Staff.Staff_ID\nWHERE Staff.Staff_Details = 'Bo'\n  AND Claims_Documents.Document_Type_Code = 'Medical'\n  AND Claims_Documents.Created_Date = 3\n  AND Claim_Headers.Claim_Status_Code = 'Disputed'",
+      "strategy": "2iM",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.36
+    },
+    {
+      "uid": "a5fff4ac-ed2a-4ef7-be75-df666a7baf6c",
+      "question": "Which staff members named Cathryn have created medical documents on the 8th and are associated with disputed claims outcomes?",
+      "gold_sql": "SELECT staff.staff_id FROM staff\nJOIN claims_documents ON staff.staff_id = claims_documents.created_by_staff_id\nJOIN claims_processing ON staff.staff_id = claims_processing.staff_id\nWHERE staff.staff_details = 'Cathryn' AND claims_documents.created_date = 8 AND claims_processing.claim_outcome_code = 'Disputed' AND claims_documents.document_type_code = 'Medical'",
+      "pred_sql": "SELECT Staff.Staff_ID\nFROM Staff\nJOIN Claims_Documents ON Staff.Staff_ID = Claims_Documents.Created_by_Staff_ID\nJOIN Claim_Headers ON Claims_Documents.Claim_ID = Claim_Headers.Claim_Header_ID\nJOIN Claims_Processing ON Claim_Headers.Claim_Header_ID = Claims_Processing.Claim_ID\nWHERE Staff.Staff_Details LIKE '%Cathryn%'\nAND Claims_Documents.Document_Type_Code = 'medical'\nAND strftime('%d', Claims_Documents.Created_Date) = '08'\nAND Claims_Processing.Claim_Outcome_Code = 'disputed'",
+      "strategy": "2iM",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.37
+    }
+  ]
+}

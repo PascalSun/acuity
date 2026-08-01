@@ -19,12 +19,12 @@ natural-form set, 10/DB over the 151 DBs with existing controlled-regime
 records, drawn from uids in records/spider_natural/acuity_final/ so the
 paired controlled-vs-operational comparison shares uids exactly.
 
-Usage (from /Users/pascal/DrSun/KAIA/Talk2Metadata):
-    .venv/bin/python /Users/pascal/DrSun/acuity/scripts/operational_spider.py \
+Usage (from the Talk2Metadata checkout; set T2M_ROOT if it is elsewhere):
+    .venv/bin/python scripts/operational_spider.py \
         --smoke                     # 5 questions x 1 model, print SQL + scores
-    .venv/bin/python /Users/pascal/DrSun/acuity/scripts/operational_spider.py \
+    .venv/bin/python scripts/operational_spider.py \
         --run                       # full 6-model run (resumable per shard)
-    .venv/bin/python /Users/pascal/DrSun/acuity/scripts/operational_spider.py \
+    .venv/bin/python scripts/operational_spider.py \
         --analyze                   # write results/operational_spider.json
 """
 
@@ -44,10 +44,10 @@ from datetime import datetime, timezone
 from itertools import combinations
 from pathlib import Path
 
-T2M = Path("/Users/pascal/DrSun/KAIA/Talk2Metadata")
+T2M = Path(os.environ.get("T2M_ROOT", "/Users/pascal/DrSun/KAIA/Talk2Metadata"))
 sys.path.insert(0, str(T2M / "src"))
 
-ACUITY = Path("/Users/pascal/DrSun/acuity")
+ACUITY = Path(__file__).resolve().parents[1]
 REC_CONTROLLED = ACUITY / "records" / "spider_natural" / "acuity_final"
 REC_OUT = ACUITY / "records" / "spider_operational"
 RESULT_OUT = ACUITY / "results" / "operational_spider.json"

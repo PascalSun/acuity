@@ -11,7 +11,7 @@ databases is evidence of memorization.
 Usage:
     uv run python scripts/py/e2_contamination_probe.py \
         --models openai:gpt-4.1-2025-04-14,gemini:gemini-2.5-flash \
-        --n 100 --output docs/papers/FlexBench/results/contamination_probe.json
+        --n 100 --output results/contamination_probe.json
 """
 
 from __future__ import annotations

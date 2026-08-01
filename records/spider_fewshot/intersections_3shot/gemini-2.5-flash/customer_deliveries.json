@@ -1,0 +1,201 @@
+{
+  "db_id": "customer_deliveries",
+  "model": "gemini-2.5-flash",
+  "provider": "gemini",
+  "tag": "gemini-2.5-flash",
+  "n": 17,
+  "n_correct": 15,
+  "accuracy": 0.8823529411764706,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-05T06:51:54.850279+00:00",
+  "records": [
+    {
+      "uid": "022c805f-1c04-4d22-a8fd-e2c525cc3322",
+      "question": "What addresses exactly match 045 Marquardt Village Suite 484 and are linked to both customers and delivery route locations?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN customer_addresses ON addresses.address_id = customer_addresses.address_id\nJOIN delivery_route_locations ON addresses.address_id = delivery_route_locations.location_address_id\nWHERE addresses.address_details = '045 Marquardt Village Suite 484'",
+      "pred_sql": "SELECT DISTINCT T1.address_id FROM Addresses AS T1 JOIN Customer_Addresses AS T2 ON T1.address_id = T2.address_id JOIN Delivery_Route_Locations AS T3 ON T1.address_id = T3.location_address_id WHERE T1.address_details = '045 Marquardt Village Suite 484'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.63
+    },
+    {
+      "uid": "09682b54-2168-4462-9b48-1193400e4033",
+      "question": "What addresses are located in Gerholdtown, Illinois, with zip code 297 and country USA, linked to an employee named Dovie whose phone number is 944-507-0999, and have a customer address date to exactly 2018-03-06 15:48:13?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN customer_addresses ON addresses.address_id = customer_addresses.address_id\nJOIN employees ON addresses.address_id = employees.employee_address_id\nWHERE addresses.state_province_county = 'Illinois' AND customer_addresses.date_to = '2018-03-06 15:48:13' AND addresses.zip_postcode = '297' AND employees.employee_name = 'Dovie' AND addresses.country = 'USA' AND addresses.city = 'Gerholdtown' AND employees.employee_phone = '944-507-0999'",
+      "pred_sql": "SELECT T1.address_id FROM Addresses AS T1 JOIN Employees AS T2 ON T1.address_id = T2.employee_address_id JOIN Customer_Addresses AS T3 ON T1.address_id = T3.address_id WHERE T1.city = 'Gerholdtown' AND T1.state_province_county = 'Illinois' AND T1.zip_postcode = '297' AND T1.country = 'USA' AND T2.employee_name = 'Dovie' AND T2.employee_phone = '944-507-0999' AND T3.date_to = '2018-03-06 15:48:13'",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.36
+    },
+    {
+      "uid": "1c6cff87-362e-4f25-bd7c-783009f9acaf",
+      "question": "Which addresses in Giovannaton, Tennessee are linked to employees named Cristian whose phone is 1-833-492-9430, have customer addresses dated on or before 2012-08-31 15:41:03, and are located on delivery routes containing Pfannerstill and Rutherford?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN customer_addresses ON addresses.address_id = customer_addresses.address_id\nJOIN delivery_route_locations ON addresses.address_id = delivery_route_locations.location_address_id\nJOIN employees ON addresses.address_id = employees.employee_address_id\nWHERE delivery_route_locations.location_name LIKE '%Pfannerstill and Rutherford%' AND employees.employee_phone = '1-833-492-9430' AND customer_addresses.date_from <= '2012-08-31 15:41:03' AND employees.employee_name = 'Cristian' AND addresses.city = 'Giovannaton' AND addresses.state_province_county = 'Tennessee'",
+      "pred_sql": "SELECT T1.address_id FROM Addresses AS T1 JOIN Employees AS T2 ON T1.address_id = T2.employee_address_id JOIN Customer_Addresses AS T3 ON T1.address_id = T3.address_id JOIN Delivery_Route_Locations AS T4 ON T1.address_id = T4.location_address_id WHERE T1.city = 'Giovannaton' AND T1.state_province_county = 'Tennessee' AND T2.employee_name = 'Cristian' AND T2.employee_phone = '1-833-492-9430' AND T3.date_from <= '2012-08-31 15:41:03' AND T4.route_id IN ( SELECT T_DRL1.route_id FROM Delivery_Route_Locations AS T_DRL1 WHERE T_DRL1.location_name = 'Pfannerstill' INTERSECT SELECT T_DRL2.route_id FROM Delivery_Route_Locations AS T_DRL2 WHERE T_DRL2.location_name = 'Rutherford' )",
+      "strategy": "3iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 10.22
+    },
+    {
+      "uid": "1fac7ccb-1bfe-4a06-b9cf-066d7333d9c9",
+      "question": "Which addresses in Giovannaton are linked to customers, delivery routes, and employees?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN customer_addresses ON addresses.address_id = customer_addresses.address_id\nJOIN delivery_route_locations ON addresses.address_id = delivery_route_locations.location_address_id\nJOIN employees ON addresses.address_id = employees.employee_address_id\nWHERE addresses.city = 'Giovannaton'",
+      "pred_sql": "SELECT DISTINCT T1.address_id FROM Addresses AS T1 JOIN Customer_Addresses AS T2 ON T1.address_id = T2.address_id JOIN Delivery_Route_Locations AS T3 ON T1.address_id = T3.location_address_id JOIN Employees AS T4 ON T1.address_id = T4.employee_address_id WHERE T1.city = 'Giovannaton'",
+      "strategy": "3iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.52
+    },
+    {
+      "uid": "296f5ac9-c976-4bd0-be14-d0a857e83afe",
+      "question": "Which addresses in Flossiefurt, Michigan have the zip code 460, the address details 3020 Steuber Gardens Apt. 620, are classified as Apartments, and are linked to employee Eino with phone number 033.973.3729x07313?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN customer_addresses ON addresses.address_id = customer_addresses.address_id\nJOIN employees ON addresses.address_id = employees.employee_address_id\nWHERE addresses.zip_postcode = '460' AND addresses.address_details = '3020 Steuber Gardens Apt. 620' AND addresses.state_province_county = 'Michigan' AND employees.employee_name = 'Eino' AND employees.employee_phone = '033.973.3729x07313' AND addresses.city = 'Flossiefurt' AND customer_addresses.address_type = 'Apartment'",
+      "pred_sql": "SELECT Addresses.address_id FROM Addresses JOIN Employees ON Addresses.address_id = Employees.employee_address_id JOIN Customer_Addresses ON Addresses.address_id = Customer_Addresses.address_id WHERE Addresses.city = 'Flossiefurt' AND Addresses.state_province_county = 'Michigan' AND Addresses.zip_postcode = '460' AND Addresses.address_details = '3020 Steuber Gardens Apt. 620' AND Employees.employee_name = 'Eino' AND Employees.employee_phone = '033.973.3729x07313' AND Customer_Addresses.address_type = 'Apartments'",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 11.09
+    },
+    {
+      "uid": "4638e6ae-f991-4f46-a5ae-71c2f4b767c9",
+      "question": "Which addresses located in the city of East Frederic with the zip postcode 674 and address details 6187 Feil Extension Apt. 749 also have associated customer addresses and delivery route locations?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN customer_addresses ON addresses.address_id = customer_addresses.address_id\nJOIN delivery_route_locations ON addresses.address_id = delivery_route_locations.location_address_id\nWHERE addresses.city = 'East Frederic' AND addresses.zip_postcode = '674' AND addresses.address_details = '6187 Feil Extension Apt. 749'",
+      "pred_sql": "SELECT DISTINCT T1.address_id FROM Addresses AS T1 JOIN Customer_Addresses AS T2 ON T1.address_id = T2.address_id JOIN Delivery_Route_Locations AS T3 ON T1.address_id = T3.location_address_id WHERE T1.city = 'East Frederic' AND T1.zip_postcode = '674' AND T1.address_details = '6187 Feil Extension Apt. 749'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.69
+    },
+    {
+      "uid": "46c519b6-58bf-40a8-8e5a-9640d14a2dba",
+      "question": "Which addresses are located in Michigan with the zip code exactly 460 and are linked to both customers and employees?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN customer_addresses ON addresses.address_id = customer_addresses.address_id\nJOIN employees ON addresses.address_id = employees.employee_address_id\nWHERE addresses.state_province_county = 'Michigan' AND addresses.zip_postcode = '460'",
+      "pred_sql": "SELECT T1.address_id FROM Addresses AS T1 JOIN Customer_Addresses AS T2 ON T1.address_id = T2.address_id JOIN Employees AS T3 ON T1.address_id = T3.employee_address_id WHERE T1.state_province_county = 'Michigan' AND T1.zip_postcode = '460'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 5.47
+    },
+    {
+      "uid": "51315978-c07c-480e-9b74-25300d636509",
+      "question": "Which addresses have a zip_postcode exactly equal to '960', have related customer_addresses with a date_to at most '2018-02-25 15:34:58', and also have related delivery_route_locations and employees?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN customer_addresses ON addresses.address_id = customer_addresses.address_id\nJOIN delivery_route_locations ON addresses.address_id = delivery_route_locations.location_address_id\nJOIN employees ON addresses.address_id = employees.employee_address_id\nWHERE addresses.zip_postcode = '960' AND customer_addresses.date_to <= '2018-02-25 15:34:58'",
+      "pred_sql": "SELECT T1.address_id FROM Addresses AS T1 JOIN Customer_Addresses AS T2 ON T1.address_id = T2.address_id JOIN Delivery_Route_Locations AS T3 ON T1.address_id = T3.location_address_id JOIN Employees AS T4 ON T1.address_id = T4.employee_address_id WHERE T1.zip_postcode = '960' AND T2.date_to <= '2018-02-25 15:34:58'",
+      "strategy": "3iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.63
+    },
+    {
+      "uid": "5489b406-7dfc-4daa-bc5d-44f675f5c51f",
+      "question": "Which addresses have related customer_addresses with address_type exactly 'House', related delivery_route_locations, related employees, and have address_details exactly '045 Marquardt Village Suite 484' and state_province_county exactly 'California'?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN customer_addresses ON addresses.address_id = customer_addresses.address_id\nJOIN delivery_route_locations ON addresses.address_id = delivery_route_locations.location_address_id\nJOIN employees ON addresses.address_id = employees.employee_address_id\nWHERE customer_addresses.address_type = 'House' AND addresses.address_details = '045 Marquardt Village Suite 484' AND addresses.state_province_county = 'California'",
+      "pred_sql": "SELECT T1.address_id FROM Addresses AS T1 JOIN Customer_Addresses AS T2 ON T1.address_id = T2.address_id JOIN Delivery_Route_Locations AS T3 ON T1.address_id = T3.location_address_id JOIN Employees AS T4 ON T1.address_id = T4.employee_address_id WHERE T2.address_type = 'House' AND T1.address_details = '045 Marquardt Village Suite 484' AND T1.state_province_county = 'California'",
+      "strategy": "3iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.91
+    },
+    {
+      "uid": "6fc3ced6-9e5d-415a-91b6-941274b9189b",
+      "question": "Where are the addresses located in Maine with the zip postcode exactly 674 that are linked to both customers and delivery route locations?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN customer_addresses ON addresses.address_id = customer_addresses.address_id\nJOIN delivery_route_locations ON addresses.address_id = delivery_route_locations.location_address_id\nWHERE addresses.zip_postcode = '674' AND addresses.state_province_county = 'Maine'",
+      "pred_sql": "SELECT DISTINCT T1.address_id FROM Addresses AS T1 JOIN Customer_Addresses AS T2 ON T1.address_id = T2.address_id JOIN Delivery_Route_Locations AS T3 ON T1.address_id = T3.location_address_id WHERE T1.state_province_county = 'Maine' AND T1.zip_postcode = '674'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.53
+    },
+    {
+      "uid": "739ac43b-4aee-480f-91a0-b663031defd9",
+      "question": "Which addresses in Carterside, USA with zip_postcode 827 are linked to employee Lew, have customer address records starting exactly on 2017-11-01 10:59:35 and ending on or after 2018-03-09 05:05:17, and include delivery route locations containing Dietrich and Smitham?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN customer_addresses ON addresses.address_id = customer_addresses.address_id\nJOIN delivery_route_locations ON addresses.address_id = delivery_route_locations.location_address_id\nJOIN employees ON addresses.address_id = employees.employee_address_id\nWHERE delivery_route_locations.location_name LIKE '%Dietrich and Smitham%' AND addresses.zip_postcode = '827' AND addresses.country = 'USA' AND customer_addresses.date_to >= '2018-03-09 05:05:17' AND employees.employee_name = 'Lew' AND customer_addresses.date_from = '2017-11-01 10:59:35' AND addresses.city = 'Carterside'",
+      "pred_sql": "SELECT T1.address_id FROM Addresses AS T1 JOIN Employees AS T2 ON T1.address_id = T2.employee_address_id JOIN Customer_Addresses AS T3 ON T1.address_id = T3.address_id JOIN Delivery_Route_Locations AS T4 ON T1.address_id = T4.location_address_id WHERE T1.city = 'Carterside' AND T1.country = 'USA' AND T1.zip_postcode = '827' AND T2.employee_name = 'Lew' AND T3.date_from = '2017-11-01 10:59:35' AND T3.date_to >= '2018-03-09 05:05:17' AND T4.location_name LIKE '%Dietrich%' AND T4.location_name LIKE '%Smitham%'",
+      "strategy": "3iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 21.02
+    },
+    {
+      "uid": "7921d15d-4888-46a4-b52b-71381c741bb0",
+      "question": "Which addresses located in the city of Carterside have associated customer addresses, delivery route locations, and employees whose name is exactly Lew and phone number is exactly 776.002.6775?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN customer_addresses ON addresses.address_id = customer_addresses.address_id\nJOIN delivery_route_locations ON addresses.address_id = delivery_route_locations.location_address_id\nJOIN employees ON addresses.address_id = employees.employee_address_id\nWHERE addresses.city = 'Carterside' AND employees.employee_name = 'Lew' AND employees.employee_phone = '776.002.6775'",
+      "pred_sql": "SELECT T1.address_id FROM Addresses AS T1 JOIN Customer_Addresses AS T2 ON T1.address_id = T2.address_id JOIN Delivery_Route_Locations AS T3 ON T1.address_id = T3.location_address_id JOIN Employees AS T4 ON T1.address_id = T4.employee_address_id WHERE T1.city = 'Carterside' AND T4.employee_name = 'Lew' AND T4.employee_phone = '776.002.6775'",
+      "strategy": "3iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.86
+    },
+    {
+      "uid": "89a44eee-ec81-4bcf-8032-20047d62e25e",
+      "question": "Which addresses have address details exactly equal to '203 Joseph Hills', have related customer_addresses with a date_from at most '2016-09-06 19:23:46' and a date_to at least '2018-02-25 15:34:58', and also have related delivery_route_locations?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN customer_addresses ON addresses.address_id = customer_addresses.address_id\nJOIN delivery_route_locations ON addresses.address_id = delivery_route_locations.location_address_id\nWHERE addresses.address_details = '203 Joseph Hills' AND customer_addresses.date_from <= '2016-09-06 19:23:46' AND customer_addresses.date_to >= '2018-02-25 15:34:58'",
+      "pred_sql": "SELECT DISTINCT T1.address_id FROM Addresses AS T1 JOIN Customer_Addresses AS T2 ON T1.address_id = T2.address_id JOIN Delivery_Route_Locations AS T3 ON T1.address_id = T3.location_address_id WHERE T1.address_details = '203 Joseph Hills' AND T2.date_from <= '2016-09-06 19:23:46' AND T2.date_to >= '2018-02-25 15:34:58'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.95
+    },
+    {
+      "uid": "a3ef91b8-4b60-4963-9195-c19d2bc487c0",
+      "question": "Which addresses have the address details exactly equal to '203 Joseph Hills', the city exactly equal to 'Giovannaton', are associated with at least one customer address, at least one delivery route location, and at least one employee whose phone number is exactly '1-833-492-9430'?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN customer_addresses ON addresses.address_id = customer_addresses.address_id\nJOIN delivery_route_locations ON addresses.address_id = delivery_route_locations.location_address_id\nJOIN employees ON addresses.address_id = employees.employee_address_id\nWHERE employees.employee_phone = '1-833-492-9430' AND addresses.address_details = '203 Joseph Hills' AND addresses.city = 'Giovannaton'",
+      "pred_sql": "SELECT T1.address_id FROM Addresses AS T1 JOIN Customer_Addresses AS T2 ON T1.address_id = T2.address_id JOIN Delivery_Route_Locations AS T3 ON T1.address_id = T3.location_address_id JOIN Employees AS T4 ON T1.address_id = T4.employee_address_id WHERE T1.address_details = '203 Joseph Hills' AND T1.city = 'Giovannaton' AND T4.employee_phone = '1-833-492-9430'",
+      "strategy": "3iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.75
+    },
+    {
+      "uid": "a6f835e4-b43a-446f-9592-ab697c24251b",
+      "question": "Which addresses in Wyoming, USA have the zip code 234 and are linked to an employee with the phone number 620.905.4152x7146?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN customer_addresses ON addresses.address_id = customer_addresses.address_id\nJOIN employees ON addresses.address_id = employees.employee_address_id\nWHERE addresses.zip_postcode = '234' AND employees.employee_phone = '620.905.4152x7146' AND addresses.state_province_county = 'Wyoming' AND addresses.country = 'USA'",
+      "pred_sql": "SELECT T1.address_id FROM Addresses AS T1 INNER JOIN Employees AS T2 ON T1.address_id = T2.employee_address_id WHERE T1.state_province_county = 'Wyoming' AND T1.country = 'USA' AND T1.zip_postcode = '234' AND T2.employee_phone = '620.905.4152x7146'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.16
+    },
+    {
+      "uid": "c3a8ad0c-bebd-4af3-93db-a269ab3e2b0c",
+      "question": "Where are the addresses located in the USA with the zip postcode exactly 960 that are linked to customers, delivery routes, and employees?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN customer_addresses ON addresses.address_id = customer_addresses.address_id\nJOIN delivery_route_locations ON addresses.address_id = delivery_route_locations.location_address_id\nJOIN employees ON addresses.address_id = employees.employee_address_id\nWHERE addresses.zip_postcode = '960' AND addresses.country = 'USA'",
+      "pred_sql": "SELECT DISTINCT T1.address_id FROM Addresses AS T1 JOIN Customer_Addresses AS T2 ON T1.address_id = T2.address_id JOIN Delivery_Route_Locations AS T3 ON T1.address_id = T3.location_address_id JOIN Employees AS T4 ON T1.address_id = T4.employee_address_id WHERE T1.country = 'USA' AND T1.zip_postcode = '960'",
+      "strategy": "3iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.62
+    },
+    {
+      "uid": "e4de4254-345d-4698-9df3-fa28a874031d",
+      "question": "Where are the addresses in Giovannaton, Tennessee with address details 203 Joseph Hills that are listed as House type from 2011-05-24 21:49:34, linked to employee Cristian whose phone is 1-833-492-9430?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN customer_addresses ON addresses.address_id = customer_addresses.address_id\nJOIN employees ON addresses.address_id = employees.employee_address_id\nWHERE addresses.city = 'Giovannaton' AND addresses.address_details = '203 Joseph Hills' AND employees.employee_phone = '1-833-492-9430' AND addresses.state_province_county = 'Tennessee' AND customer_addresses.date_from = '2011-05-24 21:49:34' AND customer_addresses.address_type = 'House' AND employees.employee_name = 'Cristian'",
+      "pred_sql": "SELECT T1.address_id FROM Addresses AS T1 JOIN Employees AS T2 ON T1.address_id = T2.employee_address_id JOIN Customer_Addresses AS T3 ON T1.address_id = T3.address_id WHERE T1.city = 'Giovannaton' AND T1.state_province_county = 'Tennessee' AND T1.address_details = '203 Joseph Hills' AND T2.employee_name = 'Cristian' AND T2.employee_phone = '1-833-492-9430' AND T3.address_type = 'House' AND T3.date_from = '2011-05-24 21:49:34'",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 11.29
+    }
+  ]
+}

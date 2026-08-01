@@ -2,8 +2,8 @@
 
 Usage:
     PYTHONPATH=src python scripts/py/plot_generation_report_summary.py \
-        --summary docs/papers/FlexBench/results/spider_quota/spider_flexbench.json \
-        --output-dir docs/papers/FlexBench/figures \
+        --summary results/spider_quota/spider_flexbench.json \
+        --output-dir figures \
         --basename fig6_quota_shortfall
 """
 

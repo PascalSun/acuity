@@ -1,0 +1,201 @@
+{
+  "db_id": "e_government",
+  "model": "gpt-4.1-mini",
+  "provider": "openai",
+  "tag": "gpt-4.1-mini",
+  "n": 17,
+  "n_correct": 13,
+  "accuracy": 0.7647058823529411,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-05T06:20:16.430346+00:00",
+  "records": [
+    {
+      "uid": "158b240f-a08f-480a-ae26-6069a0129906",
+      "question": "Which parties that have related party addresses, party forms, and party services have a party phone exactly equal to '231.232.0099', have party forms with a form status code exactly equal to 'Partially Completed', and have party services with a booking made date at most '2018-03-24 09:20:46'?",
+      "gold_sql": "SELECT parties.party_id FROM parties\nJOIN party_addresses ON parties.party_id = party_addresses.party_id\nJOIN party_forms ON parties.party_id = party_forms.party_id\nJOIN party_services ON parties.party_id = party_services.customer_id\nWHERE party_forms.form_status_code = 'Partially Completed' AND parties.party_phone = '231.232.0099' AND party_services.booking_made_date <= '2018-03-24 09:20:46'",
+      "pred_sql": "SELECT DISTINCT parties.party_id\nFROM Parties parties\nJOIN Party_Addresses pa ON parties.party_id = pa.party_id\nJOIN Party_Forms pf ON parties.party_id = pf.party_id\nJOIN Party_Services ps ON parties.party_id = ps.customer_id\nWHERE parties.party_phone = '231.232.0099'\n  AND pf.form_status_code = 'Partially Completed'\n  AND ps.booking_made_date <= '2018-03-24 09:20:46'",
+      "strategy": "3iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.49
+    },
+    {
+      "uid": "23e24a53-1b8e-49a4-ab0f-900804c56e7a",
+      "question": "Which parties have the email exactly alanna.boehm@example.net and are linked to both addresses and forms?",
+      "gold_sql": "SELECT parties.party_id FROM parties\nJOIN party_addresses ON parties.party_id = party_addresses.party_id\nJOIN party_forms ON parties.party_id = party_forms.party_id\nWHERE parties.party_email = 'alanna.boehm@example.net'",
+      "pred_sql": "SELECT p.party_id\nFROM Parties p\nJOIN Party_Addresses pa ON p.party_id = pa.party_id\nJOIN Party_Forms pf ON p.party_id = pf.party_id\nWHERE p.party_email = 'alanna.boehm@example.net'\nGROUP BY p.party_id",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.27
+    },
+    {
+      "uid": "2e4edd2e-28a9-44fe-aecf-d23fa270eedc",
+      "question": "Which parties have addresses dated on or after 2016-05-24 08:11:04 with address end dates on or after 2018-03-04 08:34:45 and have a form where the status code is exactly Partially Completed?",
+      "gold_sql": "SELECT parties.party_id FROM parties\nJOIN party_addresses ON parties.party_id = party_addresses.party_id\nJOIN party_forms ON parties.party_id = party_forms.party_id\nJOIN party_services ON parties.party_id = party_services.customer_id\nWHERE party_addresses.date_address_from >= '2016-05-24 08:11:04' AND party_addresses.date_address_to >= '2018-03-04 08:34:45' AND party_forms.form_status_code = 'Partially Completed'",
+      "pred_sql": "SELECT DISTINCT parties.party_id\nFROM Parties parties\nJOIN Party_Addresses pa ON parties.party_id = pa.party_id\nJOIN Party_Forms pf ON parties.party_id = pf.party_id\nWHERE pa.date_address_from >= '2016-05-24 08:11:04'\n  AND (pa.date_address_to >= '2018-03-04 08:34:45' OR pa.date_address_to IS NULL)\n  AND pf.form_status_code = 'Partially Completed'",
+      "strategy": "3iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.61
+    },
+    {
+      "uid": "382201c6-ea93-4387-84b5-54dd40d9b242",
+      "question": "What parties have forms with a status of Completed that started completion exactly on 2017-11-27 11:57:03 and were fully completed on or before 2018-02-15 13:15:25, while also having services with a service date at most 2018-03-19 14:38:29 and bookings made on or after 2018-03-24 18:05:07?",
+      "gold_sql": "SELECT parties.party_id FROM parties\nJOIN party_forms ON parties.party_id = party_forms.party_id\nJOIN party_services ON parties.party_id = party_services.customer_id\nWHERE party_forms.form_status_code = 'Completed' AND party_services.service_datetime <= '2018-03-19 14:38:29' AND party_forms.date_completion_started = '2017-11-27 11:57:03' AND party_services.booking_made_date >= '2018-03-24 18:05:07' AND party_forms.date_fully_completed <= '2018-02-15 13:15:25'",
+      "pred_sql": "SELECT DISTINCT p.party_id\nFROM Parties p\nJOIN Party_Forms pf ON p.party_id = pf.party_id\nJOIN Party_Services ps ON p.party_id = ps.customer_id\nWHERE pf.form_status_code = 'Completed'\n  AND pf.date_completion_started = '2017-11-27 11:57:03'\n  AND pf.date_fully_completed <= '2018-02-15 13:15:25'\n  AND ps.service_datetime <= '2018-03-19 14:38:29'\n  AND ps.booking_made_date >= '2018-03-24 18:05:07'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.71
+    },
+    {
+      "uid": "7cf87464-de02-4bdc-bdd8-7c730b5aeb1f",
+      "question": "Which parties that have related party_addresses, party_forms, and party_services records have the email exactly equal to 'noe.ziemann@example.org' and have at least one party_forms record with a date_fully_completed at most '2018-02-18 16:09:04'?",
+      "gold_sql": "SELECT parties.party_id FROM parties\nJOIN party_addresses ON parties.party_id = party_addresses.party_id\nJOIN party_forms ON parties.party_id = party_forms.party_id\nJOIN party_services ON parties.party_id = party_services.customer_id\nWHERE parties.party_email = 'noe.ziemann@example.org' AND party_forms.date_fully_completed <= '2018-02-18 16:09:04'",
+      "pred_sql": "SELECT Parties.party_id\nFROM Parties\nJOIN Party_Addresses ON Parties.party_id = Party_Addresses.party_id\nJOIN Party_Forms ON Parties.party_id = Party_Forms.party_id\nJOIN Party_Services ON Parties.party_id = Party_Services.customer_id\nWHERE Parties.party_email = 'noe.ziemann@example.org'\n  AND Party_Forms.date_fully_completed <= '2018-02-18 16:09:04'",
+      "strategy": "3iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.32
+    },
+    {
+      "uid": "7ebaac4c-c795-4738-be74-87e17cbda54a",
+      "question": "Which parties have a payment method of Direct Debit, a phone number of 186-726-9855, forms with status Work In Progress that started no later than 2017-12-04 18:20:10 and were fully completed on or after 2018-01-31 17:09:32, and services booked by 2018-03-25 12:56:09 with a service date exactly on 2018-03-08 23:52:44?",
+      "gold_sql": "SELECT parties.party_id FROM parties\nJOIN party_forms ON parties.party_id = party_forms.party_id\nJOIN party_services ON parties.party_id = party_services.customer_id\nWHERE party_forms.form_status_code = 'Work In Progress' AND parties.payment_method_code = 'Direct Debit' AND parties.party_phone = '186-726-9855' AND party_forms.date_fully_completed >= '2018-01-31 17:09:32' AND party_services.booking_made_date <= '2018-03-25 12:56:09' AND party_forms.date_completion_started <= '2017-12-04 18:20:10' AND party_services.service_datetime = '2018-03-08 23:52:44'",
+      "pred_sql": "SELECT p.party_id\nFROM Parties p\nJOIN Party_Forms pf ON p.party_id = pf.party_id\nJOIN Party_Services ps ON p.party_id = ps.customer_id\nWHERE p.payment_method_code = 'Direct Debit'\n  AND p.party_phone = '186-726-9855'\n  AND pf.form_status_code = 'Work In Progress'\n  AND pf.date_completion_started <= '2017-12-04 18:20:10'\n  AND pf.date_fully_completed >= '2018-01-31 17:09:32'\n  AND ps.booking_made_date <= '2018-03-25 12:56:09'\n  AND ps.service_datetime = '2018-03-08 23:52:44'",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.07
+    },
+    {
+      "uid": "8387bdd0-ca80-49c1-bc24-671992e4d5b2",
+      "question": "Who has the email alanna.boehm@example.net, uses Cheque as their payment method, has a billing address, and a form that is partially completed?",
+      "gold_sql": "SELECT parties.party_id FROM parties\nJOIN party_addresses ON parties.party_id = party_addresses.party_id\nJOIN party_forms ON parties.party_id = party_forms.party_id\nJOIN party_services ON parties.party_id = party_services.customer_id\nWHERE parties.party_email = 'alanna.boehm@example.net' AND party_forms.form_status_code = 'Partially Completed' AND parties.payment_method_code = 'Cheque' AND party_addresses.address_type_code = 'Billing'",
+      "pred_sql": "SELECT p.party_id\nFROM Parties p\nJOIN Party_Addresses pa ON p.party_id = pa.party_id\nJOIN Party_Forms pf ON p.party_id = pf.party_id\nWHERE p.party_email = 'alanna.boehm@example.net'\n  AND p.payment_method_code = 'Cheque'\n  AND pa.address_type_code = 'billing'\n  AND pf.form_status_code = 'partially completed'",
+      "strategy": "3iM",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.3
+    },
+    {
+      "uid": "8a509027-cf25-4d80-b111-6399801a0e7d",
+      "question": "Which parties that have related party_addresses and party_services with a service_datetime exactly equal to '2018-03-05 13:02:22' also have a party_phone exactly equal to '529-074-5348' and a party_email exactly equal to 'alanna.boehm@example.net'?",
+      "gold_sql": "SELECT parties.party_id FROM parties\nJOIN party_addresses ON parties.party_id = party_addresses.party_id\nJOIN party_services ON parties.party_id = party_services.customer_id\nWHERE party_services.service_datetime = '2018-03-05 13:02:22' AND parties.party_phone = '529-074-5348' AND parties.party_email = 'alanna.boehm@example.net'",
+      "pred_sql": "SELECT p.party_id\nFROM Parties p\nJOIN Party_Addresses pa ON p.party_id = pa.party_id\nJOIN Party_Services ps ON p.party_id = ps.customer_id\nWHERE ps.service_datetime = '2018-03-05 13:02:22'\n  AND p.party_phone = '529-074-5348'\n  AND p.party_email = 'alanna.boehm@example.net'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.41
+    },
+    {
+      "uid": "9300d5c0-c1de-4ac8-950f-7e1585482775",
+      "question": "Which parties use Cash as their payment method, have the email erick.mills@example.com, a Residence address valid on 2018-02-27 09:21:41, and started and fully completed their forms on 2017-12-09 21:26:11 and 2018-02-05 16:16:58 respectively?",
+      "gold_sql": "SELECT parties.party_id FROM parties\nJOIN party_addresses ON parties.party_id = party_addresses.party_id\nJOIN party_forms ON parties.party_id = party_forms.party_id\nWHERE parties.party_email = 'erick.mills@example.com' AND party_addresses.address_type_code = 'Residence' AND party_forms.date_completion_started = '2017-12-09 21:26:11' AND party_addresses.date_address_to = '2018-02-27 09:21:41' AND parties.payment_method_code = 'Cash' AND party_forms.date_fully_completed = '2018-02-05 16:16:58'",
+      "pred_sql": "SELECT p.party_id\nFROM Parties p\nJOIN Party_Addresses pa ON p.party_id = pa.party_id\nJOIN Addresses a ON pa.address_id = a.address_id\nJOIN Party_Forms pf ON p.party_id = pf.party_id\nWHERE p.payment_method_code = 'Cash'\n  AND p.party_email = 'erick.mills@example.com'\n  AND pa.address_type_code = 'Residence'\n  AND pa.date_address_from <= '2018-02-27 09:21:41'\n  AND (pa.date_address_to IS NULL OR pa.date_address_to >= '2018-02-27 09:21:41')\n  AND pf.date_completion_started = '2017-12-09 21:26:11'\n  AND pf.date_fully_completed = '2018-02-05 16:16:58'",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.26
+    },
+    {
+      "uid": "93b24309-5b50-461f-a36c-b12dae74c5d4",
+      "question": "Which parties have started their forms on or before 2017-12-04 16:57:31 where the form_status_code is Partially Completed?",
+      "gold_sql": "SELECT parties.party_id FROM parties\nJOIN party_addresses ON parties.party_id = party_addresses.party_id\nJOIN party_forms ON parties.party_id = party_forms.party_id\nJOIN party_services ON parties.party_id = party_services.customer_id\nWHERE party_forms.date_completion_started <= '2017-12-04 16:57:31' AND party_forms.form_status_code = 'Partially Completed'",
+      "pred_sql": "SELECT party_id FROM Party_Forms WHERE date_completion_started <= '2017-12-04 16:57:31' AND form_status_code = 'Partially Completed'",
+      "strategy": "3iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.03
+    },
+    {
+      "uid": "943614e1-22d8-49b8-8cc4-b398c3ff29da",
+      "question": "Which parties have the phone number 186-726-9855 and are associated with both forms and services?",
+      "gold_sql": "SELECT parties.party_id FROM parties\nJOIN party_forms ON parties.party_id = party_forms.party_id\nJOIN party_services ON parties.party_id = party_services.customer_id\nWHERE parties.party_phone = '186-726-9855'",
+      "pred_sql": "SELECT DISTINCT p.party_id\nFROM Parties p\nJOIN Party_Forms pf ON p.party_id = pf.party_id\nJOIN Party_Services ps ON p.party_id = ps.customer_id\nWHERE p.party_phone = '186-726-9855'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.13
+    },
+    {
+      "uid": "9c063859-0b4e-4561-879c-8cf004861a76",
+      "question": "What parties have a payment method code of Credit Card and an email exactly daniel.charity@example.net, with form completion started on or after 2017-12-04 16:57:31?",
+      "gold_sql": "SELECT parties.party_id FROM parties\nJOIN party_addresses ON parties.party_id = party_addresses.party_id\nJOIN party_forms ON parties.party_id = party_forms.party_id\nWHERE party_forms.date_completion_started >= '2017-12-04 16:57:31' AND parties.payment_method_code = 'Credit Card' AND parties.party_email = 'daniel.charity@example.net'",
+      "pred_sql": "SELECT Parties.party_id\nFROM Parties\nJOIN Party_Forms ON Parties.party_id = Party_Forms.party_id\nWHERE Parties.payment_method_code = 'Credit Card'\n  AND Parties.party_email = 'daniel.charity@example.net'\n  AND Party_Forms.date_completion_started >= '2017-12-04 16:57:31'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.24
+    },
+    {
+      "uid": "b031fcba-409c-4f55-8821-2a11d98995fb",
+      "question": "What parties with the phone number 1-985-957-5462 and email jamir.hyatt@example.net, who pay by Credit Card, have a Residence address valid exactly on 2018-02-09 08:47:26 that started on or after 2017-01-07 12:02:39, and began form completion on or after 2017-12-18 01:32:49?",
+      "gold_sql": "SELECT parties.party_id FROM parties\nJOIN party_addresses ON parties.party_id = party_addresses.party_id\nJOIN party_forms ON parties.party_id = party_forms.party_id\nWHERE party_forms.date_completion_started >= '2017-12-18 01:32:49' AND party_addresses.date_address_from >= '2017-01-07 12:02:39' AND parties.party_phone = '1-985-957-5462' AND party_addresses.date_address_to = '2018-02-09 08:47:26' AND party_addresses.address_type_code = 'Residence' AND parties.party_email = 'jamir.hyatt@example.net' AND parties.payment_method_code = 'Credit Card'",
+      "pred_sql": "SELECT p.party_id\nFROM Parties p\nJOIN Party_Addresses pa ON p.party_id = pa.party_id\nJOIN Addresses a ON pa.address_id = a.address_id\nJOIN Party_Forms pf ON p.party_id = pf.party_id\nWHERE p.party_phone = '1-985-957-5462'\n  AND p.party_email = 'jamir.hyatt@example.net'\n  AND p.payment_method_code = 'Credit Card'\n  AND pa.address_type_code = 'Residence'\n  AND pa.date_address_from >= '2017-01-07 12:02:39'\n  AND (pa.date_address_to IS NULL OR pa.date_address_to > '2018-02-09 08:47:26')\n  AND pa.date_address_from <= '2018-02-09 08:47:26'\n  AND pf.date_completion_started >= '2017-12-18 01:32:49'",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.44
+    },
+    {
+      "uid": "b62cea2f-c2ac-4f21-a5c5-07e49b676e4a",
+      "question": "What parties have a payment method that is exactly Credit Card and also have associated addresses and forms?",
+      "gold_sql": "SELECT parties.party_id FROM parties\nJOIN party_addresses ON parties.party_id = party_addresses.party_id\nJOIN party_forms ON parties.party_id = party_forms.party_id\nWHERE parties.payment_method_code = 'Credit Card'",
+      "pred_sql": "SELECT DISTINCT p.party_id\nFROM Parties p\nJOIN Party_Addresses pa ON p.party_id = pa.party_id\nJOIN Party_Forms pf ON p.party_id = pf.party_id\nWHERE p.payment_method_code = 'Credit Card'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.15
+    },
+    {
+      "uid": "d05c3ea2-30c6-49df-a867-b0f19b0f1ac0",
+      "question": "Which parties have a payment method of Credit Card, a phone number of 1-950-874-1693x65923, a partially completed form finished on 2018-01-28 22:29:07, and service booked on 2018-03-25 11:52:29 with service date exactly 2018-03-15 09:48:27?",
+      "gold_sql": "SELECT parties.party_id FROM parties\nJOIN party_addresses ON parties.party_id = party_addresses.party_id\nJOIN party_forms ON parties.party_id = party_forms.party_id\nJOIN party_services ON parties.party_id = party_services.customer_id\nWHERE party_services.booking_made_date = '2018-03-25 11:52:29' AND parties.party_phone = '1-950-874-1693x65923' AND party_forms.date_fully_completed = '2018-01-28 22:29:07' AND party_forms.form_status_code = 'Partially Completed' AND parties.payment_method_code = 'Credit Card' AND party_services.service_datetime = '2018-03-15 09:48:27'",
+      "pred_sql": "SELECT p.party_id\nFROM Parties p\nJOIN Party_Forms pf ON p.party_id = pf.party_id\nJOIN Party_Services ps ON p.party_id = ps.customer_id\nWHERE p.payment_method_code = 'Credit Card'\n  AND p.party_phone = '1-950-874-1693x65923'\n  AND pf.form_status_code = 'partially completed'\n  AND pf.date_fully_completed = '2018-01-28 22:29:07'\n  AND ps.booking_made_date = '2018-03-25 11:52:29'\n  AND ps.service_datetime = '2018-03-15 09:48:27'",
+      "strategy": "3iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.83
+    },
+    {
+      "uid": "d10ccb0e-c711-451f-9ebd-8324f62ba314",
+      "question": "Which parties have addresses dated on or before 2016-04-15 03:54:06 and also have associated forms and services?",
+      "gold_sql": "SELECT parties.party_id FROM parties\nJOIN party_addresses ON parties.party_id = party_addresses.party_id\nJOIN party_forms ON parties.party_id = party_forms.party_id\nJOIN party_services ON parties.party_id = party_services.customer_id\nWHERE party_addresses.date_address_from <= '2016-04-15 03:54:06'",
+      "pred_sql": "SELECT DISTINCT p.party_id\nFROM Parties p\nJOIN Party_Addresses pa ON p.party_id = pa.party_id\nJOIN Party_Forms pf ON p.party_id = pf.party_id\nJOIN Party_Services ps ON p.party_id = ps.customer_id\nWHERE pa.date_address_from <= '2016-04-15 03:54:06'",
+      "strategy": "3iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.31
+    },
+    {
+      "uid": "e4fa426b-67da-4bff-83d1-44e9015da66a",
+      "question": "Which parties have a payment method code of Cheque, a phone number of 529-074-5348, and an email of alanna.boehm@example.net, with a billing address, forms started on 2017-12-05 19:48:45 and fully completed on 2018-01-30 09:33:37, plus services booked on or before 2018-03-24 10:17:36 and performed on or before 2018-03-05 13:02:22?",
+      "gold_sql": "SELECT parties.party_id FROM parties\nJOIN party_addresses ON parties.party_id = party_addresses.party_id\nJOIN party_forms ON parties.party_id = party_forms.party_id\nJOIN party_services ON parties.party_id = party_services.customer_id\nWHERE party_services.booking_made_date <= '2018-03-24 10:17:36' AND parties.payment_method_code = 'Cheque' AND party_services.service_datetime <= '2018-03-05 13:02:22' AND party_forms.date_fully_completed = '2018-01-30 09:33:37' AND party_forms.date_completion_started = '2017-12-05 19:48:45' AND party_addresses.address_type_code = 'Billing' AND parties.party_phone = '529-074-5348' AND parties.party_email = 'alanna.boehm@example.net'",
+      "pred_sql": "SELECT p.party_id\nFROM Parties p\nJOIN Party_Addresses pa ON p.party_id = pa.party_id\nJOIN Party_Forms pf ON p.party_id = pf.party_id\nJOIN Party_Services ps ON p.party_id = ps.customer_id\nWHERE p.payment_method_code = 'Cheque'\n  AND p.party_phone = '529-074-5348'\n  AND p.party_email = 'alanna.boehm@example.net'\n  AND pa.address_type_code = 'billing'\n  AND pf.date_completion_started = '2017-12-05 19:48:45'\n  AND pf.date_fully_completed = '2018-01-30 09:33:37'\n  AND ps.booking_made_date <= '2018-03-24 10:17:36'\n  AND ps.service_datetime <= '2018-03-05 13:02:22'",
+      "strategy": "3iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.49
+    }
+  ]
+}

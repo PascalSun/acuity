@@ -51,7 +51,7 @@ def main():
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--output", type=Path,
-                    default=Path("docs/papers/FlexBench/results/naturalness_rewrite.json"))
+                    default=Path("results/naturalness_rewrite.json"))
     args = ap.parse_args()
 
     pairs = []

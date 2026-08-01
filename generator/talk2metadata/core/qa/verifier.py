@@ -130,6 +130,20 @@ class QAVerifier:
                 for f in (qa_pair.involved_filters or [])
             ) or "  (none)"
 
+            # Joined tables that carry no predicate still constrain the answer:
+            # the equi-join requires a matching row to exist. The judge cannot
+            # see that from the filter list, so name those tables explicitly.
+            filtered_tables = {f.get("table") for f in (qa_pair.involved_filters or [])}
+            target_table = (qa_pair.metadata or {}).get("target_table")
+            silent_branches = [
+                t for t in (qa_pair.involved_tables or [])
+                if t not in filtered_tables and t != target_table
+            ]
+            branches_desc = (
+                "\n".join(f"  - {t}" for t in silent_branches)
+                if silent_branches else "  (none)"
+            )
+
             prompt = f"""You are a strict quality judge for a Text-to-SQL benchmark.
 
 **Question**: {qa_pair.question}
@@ -142,11 +156,16 @@ class QAVerifier:
 **Structured filter conditions**:
 {filters_desc}
 
+**Joined tables carrying no filter** (each imposes an existence requirement — the
+entity must HAVE a related record there — which the question must state):
+{branches_desc}
+
 Judge whether the QUESTION faithfully and coherently expresses the SQL:
 1. faithful_conditions: every filter condition is expressed in the question — none dropped, none invented.
-2. faithful_operators: operator strictness preserved (>= is "at least"/"or more", > is strictly "more than", <= is "at most"/"or fewer", < is strictly "less than", = is exact).
-3. faithful_values: every value appears verbatim (numbers digit-for-digit, no rounding or "around"; strings exact).
-4. coherent: grammatical, unambiguous, sounds like a real user question.
+2. faithful_joins: every joined table carrying no filter is expressed as an existence requirement (e.g. "... that also have recorded orders").
+3. faithful_operators: operator strictness preserved (>= is "at least"/"or more", > is strictly "more than", <= is "at most"/"or fewer", < is strictly "less than", = is exact).
+4. faithful_values: every value appears verbatim (numbers digit-for-digit, no rounding or "around"; strings exact).
+5. coherent: grammatical, unambiguous, sounds like a real user question.
 
 Respond with ONLY a JSON object:
 {{"faithful": true/false, "coherent": true/false, "issue": "<empty string if all pass, else one short sentence naming the first violated check>"}}"""

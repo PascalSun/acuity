@@ -13,6 +13,7 @@ Task B (naturalness) is omitted from v2 (already airtight, n=50/50, p=1e-13) —
 score it from the previous export.
 """
 import json
+import os
 import hashlib
 import random
 from collections import defaultdict
@@ -21,7 +22,7 @@ from pathlib import Path
 SEED = 43
 N_NEG = {"spider": 10, "bird": 7, "wamex": 4, "acywa": 4}  # ~ proportional to positives
 ANN = Path(__file__).resolve().parents[1] / "annotation"
-KAIA = Path("/Users/pascal/DrSun/KAIA/Talk2Metadata")
+KAIA = Path(os.environ.get("T2M_ROOT", "/Users/pascal/DrSun/KAIA/Talk2Metadata"))
 
 POOL_GLOBS = {
     "spider": "data/spider/qa/flexbench/*/qa_pairs.json",

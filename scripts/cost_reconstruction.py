@@ -91,6 +91,6 @@ per500 = gusd / accepted * 500
 print(f"  per 500-pair private benchmark: ${per500:.2f} generation")
 out["per_500_pair_generation_usd"] = per500
 
-dst = "docs/papers/FlexBench/results/cost_reconstruction.json"
+dst = "results/cost_reconstruction.json"
 json.dump(out, open(dst, "w"), indent=1)
 print("wrote", dst)

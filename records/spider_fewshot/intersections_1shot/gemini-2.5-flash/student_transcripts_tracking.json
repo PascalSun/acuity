@@ -1,0 +1,135 @@
+{
+  "db_id": "student_transcripts_tracking",
+  "model": "gemini-2.5-flash",
+  "provider": "gemini",
+  "tag": "gemini-2.5-flash",
+  "n": 11,
+  "n_correct": 11,
+  "accuracy": 1.0,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-05T06:36:09.335963+00:00",
+  "records": [
+    {
+      "uid": "1c4246ca-fb9c-4c39-a42e-dd0fae1dd785",
+      "question": "What courses named la have a section where the section_name is u?",
+      "gold_sql": "SELECT courses.course_id FROM courses\nJOIN sections ON courses.course_id = sections.course_id\nJOIN student_enrolment_courses ON courses.course_id = student_enrolment_courses.course_id\nWHERE sections.section_name = 'u' AND courses.course_name = 'la'",
+      "pred_sql": "SELECT T1.course_id FROM Courses AS T1 INNER JOIN Sections AS T2 ON T1.course_id = T2.course_id WHERE T1.course_name = 'la' AND T2.section_name = 'u'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.66
+    },
+    {
+      "uid": "25f8eb98-fff8-405e-949f-ae7dabdd958e",
+      "question": "Which courses have the name pl with a description of p and include a section named k whose description is nesciunt?",
+      "gold_sql": "SELECT courses.course_id FROM courses\nJOIN sections ON courses.course_id = sections.course_id\nJOIN student_enrolment_courses ON courses.course_id = student_enrolment_courses.course_id\nWHERE courses.course_name = 'pl' AND courses.course_description = 'p' AND sections.section_name = 'k' AND sections.section_description = 'nesciunt'",
+      "pred_sql": "SELECT T1.course_id FROM Courses AS T1 INNER JOIN Sections AS T2 ON T1.course_id = T2.course_id WHERE T1.course_name = 'pl' AND T1.course_description = 'p' AND T2.section_name = 'k' AND T2.section_description = 'nesciunt'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.57
+    },
+    {
+      "uid": "3d4220ee-b078-4fc3-805d-5d5d31fb83a7",
+      "question": "Which courses have the name ml and include sections described as qui?",
+      "gold_sql": "SELECT courses.course_id FROM courses\nJOIN sections ON courses.course_id = sections.course_id\nJOIN student_enrolment_courses ON courses.course_id = student_enrolment_courses.course_id\nWHERE courses.course_name = 'ml' AND sections.section_description = 'qui'",
+      "pred_sql": "SELECT T1.course_id FROM Courses AS T1 INNER JOIN Sections AS T2 ON T1.course_id = T2.course_id WHERE T1.course_name = 'ml' AND T2.section_description = 'qui'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.57
+    },
+    {
+      "uid": "5f53c0c3-667c-4d65-aa3e-dddf1c31c70a",
+      "question": "Which courses named exactly pl have both sections and student enrollments?",
+      "gold_sql": "SELECT courses.course_id FROM courses\nJOIN sections ON courses.course_id = sections.course_id\nJOIN student_enrolment_courses ON courses.course_id = student_enrolment_courses.course_id\nWHERE courses.course_name = 'pl'",
+      "pred_sql": "SELECT DISTINCT T1.course_id FROM Courses AS T1 JOIN Sections AS T2 ON T1.course_id = T2.course_id JOIN Student_Enrolment_Courses AS T3 ON T1.course_id = T3.course_id WHERE T1.course_name = 'pl'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.36
+    },
+    {
+      "uid": "66b0997b-fd60-4a08-b266-d3beb8259b62",
+      "question": "Which courses have sections where the description is exactly nesciunt and the section name is exactly k?",
+      "gold_sql": "SELECT courses.course_id FROM courses\nJOIN sections ON courses.course_id = sections.course_id\nJOIN student_enrolment_courses ON courses.course_id = student_enrolment_courses.course_id\nWHERE sections.section_description = 'nesciunt' AND sections.section_name = 'k'",
+      "pred_sql": "SELECT T1.course_id FROM Courses AS T1 INNER JOIN Sections AS T2 ON T1.course_id = T2.course_id WHERE T2.section_description = 'nesciunt' AND T2.section_name = 'k'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.57
+    },
+    {
+      "uid": "681fab87-0aea-4f0b-b4ca-bfb4908e51e1",
+      "question": "Which courses have students enrolled where the section name is exactly c?",
+      "gold_sql": "SELECT courses.course_id FROM courses\nJOIN sections ON courses.course_id = sections.course_id\nJOIN student_enrolment_courses ON courses.course_id = student_enrolment_courses.course_id\nWHERE sections.section_name = 'c'",
+      "pred_sql": "SELECT DISTINCT T1.course_id FROM Courses AS T1 JOIN Sections AS T2 ON T1.course_id = T2.course_id JOIN Student_Enrolment_Courses AS T3 ON T1.course_id = T3.course_id WHERE T2.section_name = 'c'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 6.44
+    },
+    {
+      "uid": "684d96e9-dcc4-4767-8b5f-88193ebfd2da",
+      "question": "Which courses named math with description q have a section named b where the section description is exactly voluptatem?",
+      "gold_sql": "SELECT courses.course_id FROM courses\nJOIN sections ON courses.course_id = sections.course_id\nJOIN student_enrolment_courses ON courses.course_id = student_enrolment_courses.course_id\nWHERE sections.section_description = 'voluptatem' AND courses.course_name = 'math' AND sections.section_name = 'b' AND courses.course_description = 'q'",
+      "pred_sql": "SELECT T1.course_id FROM Courses AS T1 JOIN Sections AS T2 ON T1.course_id = T2.course_id WHERE T1.course_name = 'math' AND T1.course_description = 'q' AND T2.section_name = 'b' AND T2.section_description = 'voluptatem'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.03
+    },
+    {
+      "uid": "76441f40-3fe0-476e-9d26-3a7ad3a4a556",
+      "question": "Which courses named en with a description of k have sections named o where the section description is et?",
+      "gold_sql": "SELECT courses.course_id FROM courses\nJOIN sections ON courses.course_id = sections.course_id\nJOIN student_enrolment_courses ON courses.course_id = student_enrolment_courses.course_id\nWHERE courses.course_description = 'k' AND sections.section_description = 'et' AND courses.course_name = 'en' AND sections.section_name = 'o'",
+      "pred_sql": "SELECT T1.course_id FROM Courses AS T1 JOIN Sections AS T2 ON T1.course_id = T2.course_id WHERE T1.course_name = 'en' AND T1.course_description = 'k' AND T2.section_name = 'o' AND T2.section_description = 'et'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.02
+    },
+    {
+      "uid": "af121eb8-503a-42be-b5c2-660ca5dc2e29",
+      "question": "Which courses with the description exactly equal to p have sections and student enrollments?",
+      "gold_sql": "SELECT courses.course_id FROM courses\nJOIN sections ON courses.course_id = sections.course_id\nJOIN student_enrolment_courses ON courses.course_id = student_enrolment_courses.course_id\nWHERE courses.course_description = 'p'",
+      "pred_sql": "SELECT DISTINCT T1.course_id FROM Courses AS T1 JOIN Sections AS T2 ON T1.course_id = T2.course_id JOIN Student_Enrolment_Courses AS T3 ON T1.course_id = T3.course_id WHERE T1.course_description = 'p'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.37
+    },
+    {
+      "uid": "c696804b-9760-4466-a980-d35a6a4f61e4",
+      "question": "Which courses have the course name en with a course description exactly k and a section where the section name is o?",
+      "gold_sql": "SELECT courses.course_id FROM courses\nJOIN sections ON courses.course_id = sections.course_id\nJOIN student_enrolment_courses ON courses.course_id = student_enrolment_courses.course_id\nWHERE sections.section_name = 'o' AND courses.course_description = 'k' AND courses.course_name = 'en'",
+      "pred_sql": "SELECT T1.course_id FROM Courses AS T1 INNER JOIN Sections AS T2 ON T1.course_id = T2.course_id WHERE T1.course_name LIKE '%en' AND T1.course_description = 'k' AND T2.section_name = 'o'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.21
+    },
+    {
+      "uid": "f440492e-6e99-49cb-b590-403f0f008b99",
+      "question": "Which courses have the name math with a description of q and include a section named b where the section description is voluptatem?",
+      "gold_sql": "SELECT courses.course_id FROM courses\nJOIN sections ON courses.course_id = sections.course_id\nJOIN student_enrolment_courses ON courses.course_id = student_enrolment_courses.course_id\nWHERE courses.course_description = 'q' AND courses.course_name = 'math' AND sections.section_name = 'b' AND sections.section_description = 'voluptatem'",
+      "pred_sql": "SELECT T1.course_id FROM Courses AS T1 INNER JOIN Sections AS T2 ON T1.course_id = T2.course_id WHERE T1.course_name = 'math' AND T1.course_description = 'q' AND T2.section_name = 'b' AND T2.section_description = 'voluptatem'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.86
+    }
+  ]
+}

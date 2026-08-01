@@ -9,10 +9,11 @@
    a time and skip only the crashing generator(s), recording which.
 """
 import json
+import os
 import time
 from pathlib import Path
 
-SCRATCH = Path("/private/tmp/claude-501/-Users-pascal-DrSun-Papers/3fabceb3-8dfe-48c3-9b01-387d964e635a/scratchpad")
+SCRATCH = Path(os.environ.get("SCRATCH_DIR", "/tmp/acuity-scratch"))
 OUT = SCRATCH / "qatch_raw"
 
 import qatch.connectors.sqlite_connector as sc

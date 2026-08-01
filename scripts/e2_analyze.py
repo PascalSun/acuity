@@ -15,7 +15,7 @@ per (benchmark, set):
 Usage:
     uv run python scripts/py/e2_analyze.py \
         --input data/spider/e2_pilot --benchmark spider \
-        --output docs/papers/FlexBench/results/e2_pilot_spider.json
+        --output results/e2_pilot_spider.json
 """
 
 from __future__ import annotations

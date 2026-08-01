@@ -1,0 +1,212 @@
+{
+  "db_id": "riding_club",
+  "model": "gpt-4.1-mini",
+  "provider": "openai",
+  "tag": "gpt-4.1-mini",
+  "n": 18,
+  "n_correct": 13,
+  "accuracy": 0.7222222222222222,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-05T06:21:56.809882+00:00",
+  "records": [
+    {
+      "uid": "0291f16f-d896-4f7f-8ff9-99d7b26313d1",
+      "question": "Which clubs have a coach named Joe Fabbri with rank at most 2 and match results showing exactly 20 gold, 8 bronze, and 9 small silver medals?",
+      "gold_sql": "SELECT club.club_id FROM club\nJOIN coach ON club.club_id = coach.club_id\nJOIN match_result ON club.club_id = match_result.club_id\nWHERE coach.rank <= 2 AND match_result.gold = 20 AND coach.coach_name = 'Joe Fabbri' AND match_result.bronze = 8 AND match_result.small_silver = 9",
+      "pred_sql": "SELECT club.Club_ID\nFROM club\nJOIN coach ON club.Club_ID = coach.Club_ID\nJOIN match_result ON club.Club_ID = match_result.Club_ID\nWHERE coach.Coach_name = 'Joe Fabbri'\n  AND coach.Rank <= 2\n  AND match_result.Gold = 20\n  AND match_result.Bronze = 8\n  AND match_result.Small_Silver = 9",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.39
+    },
+    {
+      "uid": "0a54f80a-703d-40d7-acde-c83e20466d8b",
+      "question": "Which clubs named 'AIK' have at least one coach and have at least one match result with gold exactly 20?",
+      "gold_sql": "SELECT club.club_id FROM club\nJOIN coach ON club.club_id = coach.club_id\nJOIN match_result ON club.club_id = match_result.club_id\nWHERE club.club_name = 'AIK' AND match_result.gold = 20",
+      "pred_sql": "SELECT DISTINCT club.Club_ID\nFROM club\nJOIN coach ON club.Club_ID = coach.Club_ID\nJOIN match_result ON club.Club_ID = match_result.Club_ID\nWHERE club.Club_name = 'AIK' AND match_result.Gold = 20",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.22
+    },
+    {
+      "uid": "1282472a-5f00-4f79-b90c-0932f62334f6",
+      "question": "What clubs named AIK are in the USA region with a male coach named Jameson Tomas, having at most rank 1, exactly 20 gold medals, at least 9 small silver medals, and at least 168 points?",
+      "gold_sql": "SELECT club.club_id FROM club\nJOIN coach ON club.club_id = coach.club_id\nJOIN match_result ON club.club_id = match_result.club_id\nWHERE club.region = 'USA' AND coach.coach_name = 'Jameson Tomas' AND match_result.rank <= 1 AND club.club_name = 'AIK' AND match_result.small_silver >= 9 AND coach.gender = 'M' AND match_result.gold = 20 AND match_result.points >= 168",
+      "pred_sql": "SELECT club.Club_ID\nFROM club\nJOIN coach ON club.Club_ID = coach.Club_ID\nJOIN match_result ON club.Club_ID = match_result.Club_ID\nWHERE club.Club_name = 'AIK'\n  AND club.Region = 'USA'\n  AND coach.Gender = 'Male'\n  AND coach.Coach_name = 'Jameson Tomas'\n  AND match_result.Rank <= 1\n  AND match_result.Gold = 20\n  AND match_result.Small_Silver >= 9\n  AND match_result.Points >= 168",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.47
+    },
+    {
+      "uid": "1e625666-0698-452d-9e7d-fcb4ce0e7987",
+      "question": "Which clubs in the USA that started in 2009 have coach Jameson Tomas ranked 1, with match results showing exactly 168 points, exactly 9 small silver, at most 14 big silver, and a rank of at least 1?",
+      "gold_sql": "SELECT club.club_id FROM club\nJOIN coach ON club.club_id = coach.club_id\nJOIN match_result ON club.club_id = match_result.club_id\nWHERE match_result.points = 168 AND match_result.small_silver = 9 AND coach.rank = 1 AND match_result.big_silver <= 14 AND club.start_year = 2009 AND match_result.rank >= 1 AND coach.coach_name = 'Jameson Tomas' AND club.region = 'USA'",
+      "pred_sql": "SELECT club.Club_ID\nFROM club\nJOIN coach ON club.Club_ID = coach.Club_ID\nJOIN match_result ON club.Club_ID = match_result.Club_ID\nWHERE club.Region = 'USA'\n  AND club.Start_year = 2009\n  AND coach.Coach_name = 'Jameson Tomas'\n  AND coach.Rank = 1\n  AND match_result.Points = 168\n  AND match_result.Small_Silver = 9\n  AND match_result.Big_Silver <= 14\n  AND match_result.Rank >= 1",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.53
+    },
+    {
+      "uid": "328548ef-5caa-4cee-8f77-e2c12b8229b6",
+      "question": "Which clubs have coaches and have achieved a rank of at least 1 in their match results?",
+      "gold_sql": "SELECT club.club_id FROM club\nJOIN coach ON club.club_id = coach.club_id\nJOIN match_result ON club.club_id = match_result.club_id\nWHERE match_result.rank >= 1",
+      "pred_sql": "SELECT DISTINCT club.Club_ID\nFROM club\nJOIN coach ON club.Club_ID = coach.Club_ID\nJOIN match_result ON club.Club_ID = match_result.Club_ID\nWHERE match_result.Rank >= 1",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.07
+    },
+    {
+      "uid": "39f8c312-9ad4-42fd-a8ae-c5baa4bc5b90",
+      "question": "Which clubs coached by Jameson Tomas have at least 14 big silver medals but no more than 8 bronze medals?",
+      "gold_sql": "SELECT club.club_id FROM club\nJOIN coach ON club.club_id = coach.club_id\nJOIN match_result ON club.club_id = match_result.club_id\nWHERE match_result.big_silver >= 14 AND match_result.bronze <= 8 AND coach.coach_name = 'Jameson Tomas'",
+      "pred_sql": "SELECT club.Club_ID\nFROM club\nJOIN coach ON club.Club_ID = coach.Club_ID\nJOIN match_result ON club.Club_ID = match_result.Club_ID\nWHERE coach.Coach_name = 'Jameson Tomas'\n  AND match_result.Big_Silver >= 14\n  AND match_result.Bronze <= 8",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 8.68
+    },
+    {
+      "uid": "43f7005f-5f6d-4110-8c29-cb94b94f80ce",
+      "question": "Which clubs named 'AIK' have at least one related coach and at least one related match_result where big_silver is at most 14, rank is exactly 1, and small_silver is at least 9?",
+      "gold_sql": "SELECT club.club_id FROM club\nJOIN coach ON club.club_id = coach.club_id\nJOIN match_result ON club.club_id = match_result.club_id\nWHERE match_result.big_silver <= 14 AND match_result.rank = 1 AND match_result.small_silver >= 9 AND club.club_name = 'AIK'",
+      "pred_sql": "SELECT club.Club_ID\nFROM club\nJOIN coach ON club.Club_ID = coach.Club_ID\nJOIN match_result ON club.Club_ID = match_result.Club_ID\nWHERE club.Club_name = 'AIK'\n  AND match_result.Big_Silver <= 14\n  AND match_result.Rank = 1\n  AND match_result.Small_Silver >= 9\nGROUP BY club.Club_ID",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.55
+    },
+    {
+      "uid": "4add6575-a653-4717-a0ee-d663dce0a3f4",
+      "question": "Which clubs have at least one related coach and have match results where the number of big silver medals won is at most 9 and the number of gold medals won is exactly 12?",
+      "gold_sql": "SELECT club.club_id FROM club\nJOIN coach ON club.club_id = coach.club_id\nJOIN match_result ON club.club_id = match_result.club_id\nWHERE match_result.big_silver <= 9 AND match_result.gold = 12",
+      "pred_sql": "SELECT DISTINCT club.Club_ID\nFROM club\nJOIN coach ON club.Club_ID = coach.Club_ID\nJOIN match_result ON club.Club_ID = match_result.Club_ID\nWHERE match_result.Big_Silver <= 9 AND match_result.Gold = 12",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.14
+    },
+    {
+      "uid": "5f61deb1-e454-41bd-bf85-aa6eb447d3b3",
+      "question": "Which clubs based in the USA started in 2005 or later, have male coaches ranked at most 3, and have match results with at least 102 points, ranks no more than 3, and no more than 12 gold medals?",
+      "gold_sql": "SELECT club.club_id FROM club\nJOIN coach ON club.club_id = coach.club_id\nJOIN match_result ON club.club_id = match_result.club_id\nWHERE coach.gender = 'M' AND match_result.points >= 102 AND club.start_year >= 2005 AND match_result.rank <= 3 AND match_result.gold <= 12 AND club.region = 'USA' AND coach.rank <= 3",
+      "pred_sql": "SELECT DISTINCT club.Club_ID\nFROM club\nJOIN coach ON club.Club_ID = coach.Club_ID\nJOIN match_result ON club.Club_ID = match_result.Club_ID\nWHERE club.Region = 'USA'\n  AND club.Start_year >= 2005\n  AND coach.Gender = 'Male'\n  AND coach.Rank <= 3\n  AND match_result.Points >= 102\n  AND match_result.Rank <= 3\n  AND match_result.Gold <= 12",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.57
+    },
+    {
+      "uid": "6f2117bc-8c71-4f94-bc31-859cfaa69b2a",
+      "question": "Which clubs that started in 2009 have coach Smith Brown and achieved rank 1 with exactly 20 gold medals and at most 9 small silver medals?",
+      "gold_sql": "SELECT club.club_id FROM club\nJOIN coach ON club.club_id = coach.club_id\nJOIN match_result ON club.club_id = match_result.club_id\nWHERE match_result.rank = 1 AND coach.coach_name = 'Smith Brown' AND match_result.gold = 20 AND match_result.small_silver <= 9 AND club.start_year = 2009",
+      "pred_sql": "SELECT club.Club_ID\nFROM club\nJOIN coach ON club.Club_ID = coach.Club_ID\nJOIN match_result ON club.Club_ID = match_result.Club_ID\nWHERE club.Start_year = 2009\n  AND coach.Coach_name = 'Smith Brown'\n  AND match_result.Rank = 1\n  AND match_result.Gold = 20\n  AND match_result.Small_Silver <= 9",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.46
+    },
+    {
+      "uid": "755f483f-cc22-4c44-bdc6-d60beb885478",
+      "question": "Which clubs named Djurg\u00e5rdens IF have male coaches and match results with a rank of exactly 3, exactly 102 points, at most 9 big silver, and at least 4 small silver?",
+      "gold_sql": "SELECT club.club_id FROM club\nJOIN coach ON club.club_id = coach.club_id\nJOIN match_result ON club.club_id = match_result.club_id\nWHERE match_result.rank = 3 AND club.club_name = 'Djurg\u00e5rdens IF' AND match_result.big_silver <= 9 AND match_result.points = 102 AND coach.gender = 'M' AND match_result.small_silver >= 4",
+      "pred_sql": "SELECT club.Club_ID\nFROM club\nJOIN coach ON club.Club_ID = coach.Club_ID\nJOIN match_result ON club.Club_ID = match_result.Club_ID\nWHERE club.Club_name = 'Djurg\u00e5rdens IF'\n  AND coach.Gender = 'male'\n  AND match_result.Rank = 3\n  AND match_result.Points = 102\n  AND match_result.Big_Silver <= 9\n  AND match_result.Small_Silver >= 4",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.4
+    },
+    {
+      "uid": "ce0a6cc0-74ef-4e47-9ba0-4b78bbcaa658",
+      "question": "What clubs in the USA have male coaches ranked at least 1, with match results showing at least 9 small silver medals, no more than 20 gold medals, and at least 168 points?",
+      "gold_sql": "SELECT club.club_id FROM club\nJOIN coach ON club.club_id = coach.club_id\nJOIN match_result ON club.club_id = match_result.club_id\nWHERE match_result.small_silver >= 9 AND coach.gender = 'M' AND club.region = 'USA' AND coach.rank >= 1 AND match_result.gold <= 20 AND match_result.points >= 168",
+      "pred_sql": "SELECT DISTINCT club.Club_ID\nFROM club\nJOIN coach ON club.Club_ID = coach.Club_ID\nJOIN match_result ON club.Club_ID = match_result.Club_ID\nWHERE club.Region = 'USA'\n  AND coach.Gender = 'Male'\n  AND coach.Rank >= 1\n  AND match_result.Small_Silver >= 9\n  AND match_result.Gold <= 20\n  AND match_result.Points >= 168",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.41
+    },
+    {
+      "uid": "d47302e2-ba0e-4dfa-b51f-5534c93e8e10",
+      "question": "Which clubs named 'Djurg\u00e5rdens IF' that started in 2005 or earlier have coaches and have match results with exactly 7 bronze medals, at most 9 big silver medals, and a rank of exactly 3?",
+      "gold_sql": "SELECT club.club_id FROM club\nJOIN coach ON club.club_id = coach.club_id\nJOIN match_result ON club.club_id = match_result.club_id\nWHERE match_result.bronze = 7 AND match_result.big_silver <= 9 AND match_result.rank = 3 AND club.club_name = 'Djurg\u00e5rdens IF' AND club.start_year <= 2005",
+      "pred_sql": "SELECT club.Club_ID\nFROM club\nJOIN coach ON club.Club_ID = coach.Club_ID\nJOIN match_result ON club.Club_ID = match_result.Club_ID\nWHERE club.Club_name = 'Djurg\u00e5rdens IF'\n  AND club.Start_year <= 2005\n  AND match_result.Bronze = 7\n  AND match_result.Big_Silver <= 9\n  AND match_result.Rank = 3",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.44
+    },
+    {
+      "uid": "e7e51a48-4c54-4ada-b632-905f8a08d373",
+      "question": "Which clubs have male coaches and have played matches?",
+      "gold_sql": "SELECT club.club_id FROM club\nJOIN coach ON club.club_id = coach.club_id\nJOIN match_result ON club.club_id = match_result.club_id\nWHERE coach.gender = 'M'",
+      "pred_sql": "SELECT DISTINCT club.Club_ID\nFROM club\nJOIN coach ON club.Club_ID = coach.Club_ID\nJOIN match_result ON club.Club_ID = match_result.Club_ID\nWHERE coach.Gender = 'male'",
+      "strategy": "2iE",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.15
+    },
+    {
+      "uid": "e8b91912-97fe-4e50-bbcd-a4f590156198",
+      "question": "Which clubs that have coaches and have match results with a bronze value at most 7 and a rank value at most 3 are there?",
+      "gold_sql": "SELECT club.club_id FROM club\nJOIN coach ON club.club_id = coach.club_id\nJOIN match_result ON club.club_id = match_result.club_id\nWHERE match_result.bronze <= 7 AND match_result.rank <= 3",
+      "pred_sql": "SELECT DISTINCT club.Club_ID\nFROM club\nJOIN coach ON club.Club_ID = coach.Club_ID\nJOIN match_result ON club.Club_ID = match_result.Club_ID\nWHERE match_result.Bronze <= 7 AND match_result.Rank <= 3",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.18
+    },
+    {
+      "uid": "ecf9ffc4-e56e-412a-9fb2-83201b68baa3",
+      "question": "What clubs coached by James Wong have earned at least 4 small silver medals and no more than 7 bronze medals?",
+      "gold_sql": "SELECT club.club_id FROM club\nJOIN coach ON club.club_id = coach.club_id\nJOIN match_result ON club.club_id = match_result.club_id\nWHERE match_result.small_silver >= 4 AND match_result.bronze <= 7 AND coach.coach_name = 'James Wong'",
+      "pred_sql": "SELECT club.Club_ID\nFROM club\nJOIN coach ON club.Club_ID = coach.Club_ID\nJOIN match_result ON club.Club_ID = match_result.Club_ID\nWHERE coach.Coach_name = 'James Wong'\n  AND match_result.Small_Silver >= 4\n  AND match_result.Bronze <= 7",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.35
+    },
+    {
+      "uid": "f2cbfec8-2f34-451d-a5e6-eccb63266100",
+      "question": "Which clubs in the USA that have at least one coach and at least one match result with small_silver at most 9 are being referred to?",
+      "gold_sql": "SELECT club.club_id FROM club\nJOIN coach ON club.club_id = coach.club_id\nJOIN match_result ON club.club_id = match_result.club_id\nWHERE match_result.small_silver <= 9 AND club.region = 'USA'",
+      "pred_sql": "SELECT DISTINCT club.Club_ID\nFROM club\nJOIN coach ON club.Club_ID = coach.Club_ID\nJOIN match_result ON club.Club_ID = match_result.Club_ID\nWHERE club.Region = 'USA' AND match_result.Small_Silver <= 9",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.42
+    },
+    {
+      "uid": "fd2a07ef-ecdb-4336-9db0-4d6be6ca30e8",
+      "question": "Which clubs named AIK in the USA started in 2009, have Joe Fabbri as coach, earned at least 168 points and 9 or more small silver medals, but at most 8 bronze medals?",
+      "gold_sql": "SELECT club.club_id FROM club\nJOIN coach ON club.club_id = coach.club_id\nJOIN match_result ON club.club_id = match_result.club_id\nWHERE match_result.points >= 168 AND match_result.small_silver >= 9 AND club.start_year = 2009 AND coach.coach_name = 'Joe Fabbri' AND club.region = 'USA' AND match_result.bronze <= 8 AND club.club_name = 'AIK'",
+      "pred_sql": "SELECT club.Club_ID\nFROM club\nJOIN coach ON club.Club_ID = coach.Club_ID\nJOIN match_result ON club.Club_ID = match_result.Club_ID\nWHERE club.Club_name = 'AIK'\n  AND club.Region = 'USA'\n  AND club.Start_year = 2009\n  AND coach.Coach_name = 'Joe Fabbri'\n  AND match_result.Points >= 168\n  AND match_result.Small_Silver >= 9\n  AND match_result.Bronze <= 8",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 4.04
+    }
+  ]
+}

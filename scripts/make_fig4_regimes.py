@@ -1,61 +1,46 @@
-"""S7 figure: regimes disagree about model separation. Direct labels, schema colors, linked pairs."""
+"""Figure: each model traced from its controlled score to its operational score."""
 import json, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 matplotlib.rcParams['pdf.fonttype'] = 42
 
-d = json.load(open('docs/papers/FlexBench/results/regimes_clean_final.json'))
+d = json.load(open('results/regimes_clean_final.json'))
 SHORT = {'gpt-4.1-2025-04-14': 'GPT-4.1', 'claude-sonnet-4-5-20250929': 'Sonnet',
          'gemini-2.5-flash': 'Flash', 'gpt-4.1-mini': '4.1-mini',
          'gpt-4o-mini': '4o-mini', 'claude-haiku-4-5-20251001': 'Haiku'}
-MK = {'wamex': 'o', 'acywa': 's'}
-FC = {'wamex': '#2E6FAC', 'acywa': '#B3261E'}
 
-plt.rcParams.update({"font.family": "Helvetica", "font.size": 7.5, "text.color": "#282C34",
+plt.rcParams.update({"font.family": "Helvetica", "font.size": 7, "text.color": "#282C34",
                      "xtick.color": "#6E747D", "ytick.color": "#6E747D", "axes.edgecolor": "#D6DAE0"})
-fig, ax = plt.subplots(figsize=(3.3, 2.6), dpi=300)
+fig, axes = plt.subplots(1, 2, figsize=(3.3, 1.75), dpi=300, sharey=True)
 
-for m in SHORT:
-    xs = [d[b]['controlled'][m] for b in ['wamex', 'acywa']]
-    ys = [d[b]['operational'][m] for b in ['wamex', 'acywa']]
-    ax.plot(xs, ys, color='#DDDDDD', lw=0.7, zorder=1)
+def spread(vals, gap=0.037):
+    y = [None] * len(vals); prev = -9
+    for i in sorted(range(len(vals)), key=lambda i: vals[i]):
+        prev = max(vals[i], prev + gap); y[i] = prev
+    return y
 
-OFF = {
-    ('wamex', 'gpt-4.1-2025-04-14'): (-0.008, 0.012, 'right'),
-    ('wamex', 'gpt-4.1-mini'): (0.008, 0.010, 'left'),
-    ('wamex', 'claude-sonnet-4-5-20250929'): (-0.008, 0.010, 'right'),
-    ('wamex', 'gpt-4o-mini'): (0.006, -0.030, 'left'),
-    ('wamex', 'claude-haiku-4-5-20251001'): (-0.008, -0.008, 'right'),
-    ('wamex', 'gemini-2.5-flash'): (0.008, -0.016, 'left'),
-    ('acywa', 'gpt-4.1-2025-04-14'): (0.008, 0.010, 'left'),
-    ('acywa', 'gpt-4.1-mini'): (-0.008, 0.010, 'right'),
-    ('acywa', 'gpt-4o-mini'): (0.008, -0.006, 'left'),
-    ('acywa', 'claude-sonnet-4-5-20250929'): (0.008, -0.004, 'left'),
-    ('acywa', 'gemini-2.5-flash'): (-0.008, -0.012, 'right'),
-    ('acywa', 'claude-haiku-4-5-20251001'): (0.008, -0.020, 'left'),
-}
-for bench in ['wamex', 'acywa']:
-    for m, op in d[bench]['operational'].items():
-        ctl = d[bench]['controlled'][m]
-        ax.scatter(ctl, op, s=30, color=FC[bench], marker=MK[bench],
-                   edgecolor='white', linewidth=0.7, zorder=3)
-        dx, dy, ha = OFF[(bench, m)]
-        ax.annotate(SHORT[m], (ctl, op), xytext=(ctl + dx, op + dy), ha=ha,
-                    fontsize=5.3, color='#333', zorder=4)
+for ax, db, title, col in zip(axes, ['wamex', 'acywa'],
+                              ['WAMEX (Star)', 'ACYWA (Snowflake)'], ['#2E6FAC', '#B3261E']):
+    pts = [(d[db]['controlled'][m], d[db]['operational'][m], lab) for m, lab in SHORT.items()]
+    for c, o, _ in pts:
+        ax.plot([0, 1], [c, o], color=col, lw=0.9, alpha=.7, zorder=2)
+        ax.plot([0, 1], [c, o], 'o', ms=2.2, color=col, zorder=3)
+    for (c, o, lab), yr in zip(pts, spread([p[1] for p in pts])):
+        ax.text(1.10, yr, lab, ha='left', va='center', fontsize=5.6, color='#282C34')
+        if abs(yr - o) > 0.005:
+            ax.plot([1.03, 1.08], [o, yr], color='#C9CDD3', lw=0.4, zorder=1)
+    lo, hi = min(p[0] for p in pts), max(p[0] for p in pts)
+    ax.annotate('', xy=(-0.13, lo), xytext=(-0.13, hi), zorder=2,
+                arrowprops=dict(arrowstyle='|-|,widthA=0.22,widthB=0.22', color='#9AA0A8', lw=0.6))
+    ax.text(-0.19, (lo + hi) / 2, f'{hi-lo:.2f}', ha='right', va='center', fontsize=5.6, color='#6E747D')
+    ax.set_title(title, fontsize=6.8, pad=3, color=col)
+    ax.set_xlim(-0.55, 1.95); ax.set_xticks([0, 1])
+    ax.set_xticklabels(['controlled', 'operational'], fontsize=6.2)
+    for sp in ['top', 'right', 'bottom']: ax.spines[sp].set_visible(False)
+    ax.tick_params(axis='x', length=0); ax.tick_params(axis='y', labelsize=6.2, length=2)
 
-ax.plot([0, 1], [0, 1], color="#C9CDD3", lw=0.8, ls="--", zorder=1)
-ax.text(0.79, 0.845, 'y = x', fontsize=5.6, color='#8A8F98', rotation=40)
-ax.set_xlim(0.45, 0.82)
-ax.set_ylim(0.28, 0.95)
-ax.set_xlabel("Controlled regime (row-F1) - per-schema range .06-.15", fontsize=7)
-ax.set_ylabel("Operational (row-F1) - range .30-.35", fontsize=7)
-ax.grid(color="#EDEFF2", lw=0.6)
-ax.set_axisbelow(True)
-for sp in ["top", "right"]:
-    ax.spines[sp].set_visible(False)
-from matplotlib.lines import Line2D
-h = [Line2D([0], [0], marker='o', color='w', markerfacecolor=FC['wamex'], markersize=5, label='WAMEX (Star)'),
-     Line2D([0], [0], marker='s', color='w', markerfacecolor=FC['acywa'], markersize=5, label='ACYWA (Snowflake)')]
-ax.legend(handles=h, fontsize=6.2, frameon=False, loc='upper left', handlelength=1.0)
-plt.savefig("fig4_regimes.pdf", bbox_inches="tight", pad_inches=0.03)
+axes[0].set_ylabel('row-F1', fontsize=6.8)
+axes[0].set_ylim(0.28, 0.93); axes[0].set_yticks([0.3, 0.5, 0.7, 0.9])
+plt.tight_layout(pad=0.15, w_pad=0.9)
+plt.savefig("fig4_regimes.pdf", bbox_inches="tight", pad_inches=0.02)
 print("saved fig4_regimes.pdf")

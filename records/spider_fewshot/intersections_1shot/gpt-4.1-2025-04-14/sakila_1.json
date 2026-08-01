@@ -1,0 +1,113 @@
+{
+  "db_id": "sakila_1",
+  "model": "gpt-4.1-2025-04-14",
+  "provider": "openai",
+  "tag": "gpt-4.1-2025-04-14",
+  "n": 9,
+  "n_correct": 5,
+  "accuracy": 0.5555555555555556,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-05T06:40:29.877845+00:00",
+  "records": [
+    {
+      "uid": "19eb8015-8636-447b-906e-5fdee4c7a14c",
+      "question": "Which addresses at 1884 Shikarpur Avenue with postal code 85548 are in Karnal city updated on or after 2006-02-15 04:45:25, linked to Naomi Jennings whose email is NAOMI.JENNINGS@sakilacustomer.org and created on or before 2006-02-14 22:04:37, with address last updated on or before 2006-02-15 04:45:30?",
+      "gold_sql": "SELECT address.address_id FROM address\nJOIN city ON address.city_id = city.city_id\nJOIN customer ON address.address_id = customer.address_id\nWHERE customer.email = 'NAOMI.JENNINGS@sakilacustomer.org' AND customer.create_date <= '2006-02-14 22:04:37' AND city.city = 'Karnal' AND address.last_update <= '2006-02-15 04:45:30' AND address.postal_code = '85548' AND address.address = '1884 Shikarpur Avenue' AND customer.first_name = 'NAOMI' AND city.last_update >= '2006-02-15 04:45:25'",
+      "pred_sql": "SELECT address.address_id\nFROM address\nJOIN city ON address.city_id = city.city_id\nJOIN customer ON address.address_id = customer.address_id\nWHERE address.address = '1884 Shikarpur Avenue'\n  AND address.postal_code = '85548'\n  AND city.city = 'Karnal'\n  AND address.last_update >= '2006-02-15 04:45:25'\n  AND address.last_update <= '2006-02-15 04:45:30'\n  AND customer.first_name = 'Naomi'\n  AND customer.last_name = 'Jennings'\n  AND customer.email = 'NAOMI.JENNINGS@sakilacustomer.org'\n  AND customer.create_date <= '2006-02-14 22:04:37'",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.6
+    },
+    {
+      "uid": "4ae83c0b-b54d-44f1-aa65-8f21383c31a7",
+      "question": "What addresses exactly at 898 Jining Lane are in Oulu with city updates since 2006-02-15 04:45:25, and have customers named PENA created on or after 2006-02-14 22:04:37 whose last update is exactly 2006-02-15 04:57:20?",
+      "gold_sql": "SELECT address.address_id FROM address\nJOIN city ON address.city_id = city.city_id\nJOIN customer ON address.address_id = customer.address_id\nWHERE address.address = '898 Jining Lane' AND customer.create_date >= '2006-02-14 22:04:37' AND customer.last_name = 'PENA' AND customer.last_update = '2006-02-15 04:57:20' AND city.last_update >= '2006-02-15 04:45:25' AND city.city = 'Oulu'",
+      "pred_sql": "SELECT address.address_id\nFROM address\nJOIN city ON address.city_id = city.city_id\nJOIN customer ON address.address_id = customer.address_id\nWHERE address.address = '898 Jining Lane'\n  AND city.city = 'Oulu'\n  AND city.last_update > '2006-02-15 04:45:25'\n  AND customer.last_name = 'PENA'\n  AND customer.create_date >= '2006-02-14 22:04:37'\n  AND customer.last_update = '2006-02-15 04:57:20'",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.21
+    },
+    {
+      "uid": "54a67ead-6c2f-4b72-aa88-12a29fb1ab0e",
+      "question": "Which addresses at 125 Citt del Vaticano Boulevard in Atlixco belong to active customers named PERRY who created their accounts exactly on 2006-02-14 22:04:36?",
+      "gold_sql": "SELECT address.address_id FROM address\nJOIN city ON address.city_id = city.city_id\nJOIN customer ON address.address_id = customer.address_id\nWHERE customer.create_date = '2006-02-14 22:04:36' AND address.address = '125 Citt del Vaticano Boulevard' AND customer.active = 1 AND customer.last_name = 'PERRY' AND city.city = 'Atlixco'",
+      "pred_sql": "SELECT address.address_id\nFROM address\nJOIN city ON address.city_id = city.city_id\nJOIN customer ON address.address_id = customer.address_id\nWHERE address.address = '125 Citt del Vaticano Boulevard'\n  AND city.city = 'Atlixco'\n  AND customer.active = 1\n  AND customer.last_name = 'PERRY'\n  AND customer.create_date = '2006-02-14 22:04:36'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.01
+    },
+    {
+      "uid": "6d41d202-d2d1-43e7-ab70-51a595d18af9",
+      "question": "Which addresses in Okayama with postal code 87212 and address 1404 Taguig Drive have been updated since 2006-02-15 04:45:30, belong to active customers named ISBELL with email FREDERICK.ISBELL@sakilacustomer.org, and are in cities last updated on 2006-02-15 04:45:25?",
+      "gold_sql": "SELECT address.address_id FROM address\nJOIN city ON address.city_id = city.city_id\nJOIN customer ON address.address_id = customer.address_id\nWHERE customer.active = 1 AND customer.email = 'FREDERICK.ISBELL@sakilacustomer.org' AND city.last_update = '2006-02-15 04:45:25' AND customer.last_name = 'ISBELL' AND address.postal_code = '87212' AND address.address = '1404 Taguig Drive' AND address.last_update >= '2006-02-15 04:45:30' AND address.district = 'Okayama'",
+      "pred_sql": "SELECT address.address_id\nFROM address\nJOIN city ON address.city_id = city.city_id\nJOIN customer ON address.address_id = customer.address_id\nWHERE address.district = 'Okayama'\n  AND address.postal_code = '87212'\n  AND address.address = '1404 Taguig Drive'\n  AND address.last_update > '2006-02-15 04:45:30'\n  AND customer.active = 1\n  AND customer.last_name = 'ISBELL'\n  AND customer.email = 'FREDERICK.ISBELL@sakilacustomer.org'\n  AND city.last_update = '2006-02-15 04:45:25'",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.31
+    },
+    {
+      "uid": "890bb130-a9fe-47ee-9cee-aff5a80a118f",
+      "question": "Where are the addresses in Gauteng with postal code 9668 and phone number 248446668735 that belong to customers named SAUER and are in cities updated on or after 2006-02-15 04:45:25?",
+      "gold_sql": "SELECT address.address_id FROM address\nJOIN city ON address.city_id = city.city_id\nJOIN customer ON address.address_id = customer.address_id\nWHERE customer.last_name = 'SAUER' AND address.postal_code = '9668' AND city.last_update >= '2006-02-15 04:45:25' AND address.district = 'Gauteng' AND address.phone = '248446668735'",
+      "pred_sql": "SELECT address.address_id\nFROM address\nJOIN customer ON address.address_id = customer.address_id\nJOIN city ON address.city_id = city.city_id\nWHERE address.district = 'Gauteng'\n  AND address.postal_code = '9668'\n  AND address.phone = '248446668735'\n  AND customer.last_name = 'SAUER'\n  AND city.last_update >= '2006-02-15 04:45:25'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.02
+    },
+    {
+      "uid": "8c66074c-ba9f-4bae-a8fc-79d83edd545d",
+      "question": "Which addresses are located in the district England within the city Southampton that was last updated on 2006-02-15 04:45:25 and belong to customers with the last name THORN?",
+      "gold_sql": "SELECT address.address_id FROM address\nJOIN city ON address.city_id = city.city_id\nJOIN customer ON address.address_id = customer.address_id\nWHERE city.last_update = '2006-02-15 04:45:25' AND address.district = 'England' AND city.city = 'Southampton' AND customer.last_name = 'THORN'",
+      "pred_sql": "SELECT address.address_id\nFROM address\nJOIN city ON address.city_id = city.city_id\nJOIN customer ON address.address_id = customer.address_id\nWHERE address.district = 'England'\n  AND city.city = 'Southampton'\n  AND address.last_update = '2006-02-15 04:45:25'\n  AND customer.last_name = 'THORN'",
+      "strategy": "2iM",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.96
+    },
+    {
+      "uid": "99846f96-c6df-4515-8b1b-3df7c029ed52",
+      "question": "Which addresses belong to customers named DOROTHY in cities last updated on 2006-02-15 04:45:25?",
+      "gold_sql": "SELECT address.address_id FROM address\nJOIN city ON address.city_id = city.city_id\nJOIN customer ON address.address_id = customer.address_id\nWHERE customer.first_name = 'DOROTHY' AND city.last_update = '2006-02-15 04:45:25'",
+      "pred_sql": "SELECT address.address_id\nFROM customer\nJOIN address ON customer.address_id = address.address_id\nJOIN city ON address.city_id = city.city_id\nWHERE customer.first_name = 'DOROTHY'\n  AND city.last_update = '2006-02-15 04:45:25'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.96
+    },
+    {
+      "uid": "a2344f8d-d8e2-40a9-ad8f-26ea28b6a27a",
+      "question": "Which addresses in the Nyanza district are linked to customers whose last update is exactly on 2006-02-15 04:57:20?",
+      "gold_sql": "SELECT address.address_id FROM address\nJOIN city ON address.city_id = city.city_id\nJOIN customer ON address.address_id = customer.address_id\nWHERE customer.last_update = '2006-02-15 04:57:20' AND address.district = 'Nyanza'",
+      "pred_sql": "SELECT address.address_id\nFROM address\nJOIN customer ON address.address_id = customer.address_id\nWHERE address.district = 'Nyanza'\n  AND customer.last_update = '2006-02-15 04:57:20'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.87
+    },
+    {
+      "uid": "eb4e0a3d-21ea-40a4-b935-e62f720f247c",
+      "question": "Which addresses belong to customers whose last name is exactly GARDNER?",
+      "gold_sql": "SELECT address.address_id FROM address\nJOIN city ON address.city_id = city.city_id\nJOIN customer ON address.address_id = customer.address_id\nWHERE customer.last_name = 'GARDNER'",
+      "pred_sql": "SELECT address.address_id\nFROM address\nJOIN customer ON address.address_id = customer.address_id\nWHERE customer.last_name = 'GARDNER'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.8
+    }
+  ]
+}

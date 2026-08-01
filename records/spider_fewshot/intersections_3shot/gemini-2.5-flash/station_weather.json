@@ -1,0 +1,146 @@
+{
+  "db_id": "station_weather",
+  "model": "gemini-2.5-flash",
+  "provider": "gemini",
+  "tag": "gemini-2.5-flash",
+  "n": 12,
+  "n_correct": 12,
+  "accuracy": 1.0,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-05T06:57:30.436367+00:00",
+  "records": [
+    {
+      "uid": "5283014c-ac67-4047-8d92-314e2d751d9c",
+      "question": "Which stations that have related route and weekly_weather records have services exactly equal to 'Metropolitan line and Chiltern Railways', network_name exactly equal to 'Amersham', weekly_weather wind_speed_mph at least 17, weekly_weather high_temperature at least 55, and weekly_weather precipitation at least 50.0?",
+      "gold_sql": "SELECT station.id FROM station\nJOIN route ON station.id = route.station_id\nJOIN weekly_weather ON station.id = weekly_weather.station_id\nWHERE weekly_weather.wind_speed_mph >= 17 AND station.services = 'Metropolitan line and Chiltern Railways' AND weekly_weather.high_temperature >= 55 AND weekly_weather.precipitation >= 50.0 AND station.network_name = 'Amersham'",
+      "pred_sql": "SELECT DISTINCT T1.id FROM station AS T1 JOIN route AS T2 ON T1.id = T2.station_id JOIN weekly_weather AS T3 ON T1.id = T3.station_id WHERE T1.services = 'Metropolitan line and Chiltern Railways' AND T1.network_name = 'Amersham' AND T3.wind_speed_mph >= 17 AND T3.high_temperature >= 55 AND T3.precipitation >= 50.0",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.92
+    },
+    {
+      "uid": "7d336f93-f750-4363-ab38-9e1cfca6883c",
+      "question": "Which stations that have related routes and weekly weather records have services exactly equal to 'Metropolitan line and Chiltern Railways', a network name exactly equal to 'Amersham', a local authority exactly equal to 'Chiltern', weekly weather records on Sunday with wind speed at least 12 mph, high temperature at most 54, precipitation exactly 50.0, and low temperature exactly 52?",
+      "gold_sql": "SELECT station.id FROM station\nJOIN route ON station.id = route.station_id\nJOIN weekly_weather ON station.id = weekly_weather.station_id\nWHERE station.services = 'Metropolitan line and Chiltern Railways' AND weekly_weather.wind_speed_mph >= 12 AND weekly_weather.high_temperature <= 54 AND station.network_name = 'Amersham' AND weekly_weather.precipitation = 50.0 AND station.local_authority = 'Chiltern' AND weekly_weather.low_temperature = 52 AND weekly_weather.day_of_week = 'Sunday'",
+      "pred_sql": "SELECT T1.id FROM station AS T1 JOIN route AS T2 ON T1.id = T2.station_id JOIN weekly_weather AS T3 ON T1.id = T3.station_id WHERE T1.services = 'Metropolitan line and Chiltern Railways' AND T1.network_name = 'Amersham' AND T1.local_authority = 'Chiltern' AND T3.day_of_week = 'Sunday' AND T3.wind_speed_mph >= 12 AND T3.high_temperature <= 54 AND T3.precipitation = 50.0 AND T3.low_temperature = 52",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 4.56
+    },
+    {
+      "uid": "88f12889-8760-4f58-97af-bbfbbc1a6240",
+      "question": "Which stations that have related routes and weekly_weather records provide the service 'Metropolitan line and Chiltern Railways', have a network name exactly equal to 'Amersham', and have weekly_weather records on Tuesday with precipitation exactly 20.0, high_temperature exactly 66, and low_temperature at least 55?",
+      "gold_sql": "SELECT station.id FROM station\nJOIN route ON station.id = route.station_id\nJOIN weekly_weather ON station.id = weekly_weather.station_id\nWHERE station.services = 'Metropolitan line and Chiltern Railways' AND weekly_weather.precipitation = 20.0 AND weekly_weather.high_temperature = 66 AND station.network_name = 'Amersham' AND weekly_weather.low_temperature >= 55 AND weekly_weather.day_of_week = 'Tuesday'",
+      "pred_sql": "SELECT DISTINCT T1.id FROM station AS T1 JOIN route AS T2 ON T1.id = T2.station_id JOIN weekly_weather AS T3 ON T1.id = T3.station_id WHERE T1.services = 'Metropolitan line and Chiltern Railways' AND T1.network_name = 'Amersham' AND T3.day_of_week = 'Tuesday' AND T3.precipitation = 20.0 AND T3.high_temperature = 66 AND T3.low_temperature >= 55",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 6.79
+    },
+    {
+      "uid": "c103fdb9-867d-429d-9f7a-51e2bcb80594",
+      "question": "Which stations that have related routes and weekly weather records have a weekly weather wind speed of exactly 12 mph, belong to the local authority Chiltern, provide services on the Metropolitan line and Chiltern Railways, have weekly weather recorded on Sunday with a low temperature of at least 52, and precipitation of at most 50.0?",
+      "gold_sql": "SELECT station.id FROM station\nJOIN route ON station.id = route.station_id\nJOIN weekly_weather ON station.id = weekly_weather.station_id\nWHERE weekly_weather.wind_speed_mph = 12 AND station.local_authority = 'Chiltern' AND station.services = 'Metropolitan line and Chiltern Railways' AND weekly_weather.day_of_week = 'Sunday' AND weekly_weather.low_temperature >= 52 AND weekly_weather.precipitation <= 50.0",
+      "pred_sql": "SELECT T1.id FROM station AS T1 JOIN weekly_weather AS T2 ON T1.id = T2.station_id JOIN route AS T3 ON T1.id = T3.station_id WHERE T2.wind_speed_mph = 12 AND T1.local_authority = 'Chiltern' AND T1.services = 'Metropolitan line and Chiltern Railways' AND T2.day_of_week = 'Sunday' AND T2.low_temperature >= 52 AND T2.precipitation <= 50.0",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.64
+    },
+    {
+      "uid": "c527c290-55d3-4b3c-98c1-30a5227ad274",
+      "question": "Which stations have related routes and weekly weather records where the wind speed in miles per hour is exactly 7 and the precipitation is at most 70.0?",
+      "gold_sql": "SELECT station.id FROM station\nJOIN route ON station.id = route.station_id\nJOIN weekly_weather ON station.id = weekly_weather.station_id\nWHERE weekly_weather.wind_speed_mph = 7 AND weekly_weather.precipitation <= 70.0",
+      "pred_sql": "SELECT DISTINCT T1.id FROM station AS T1 JOIN route AS T2 ON T1.id = T2.station_id JOIN weekly_weather AS T3 ON T1.id = T3.station_id WHERE T3.wind_speed_mph = 7 AND T3.precipitation <= 70.0",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.47
+    },
+    {
+      "uid": "d53a135b-1bbc-4413-ad5f-6e37e7d86a71",
+      "question": "Which stations that have related route and weekly_weather records have a service equal to 'Greater Anglia', a local authority equal to 'Brentwood', weekly weather with wind speed at least 9 mph, a low temperature exactly 49, and a high temperature at most 50?",
+      "gold_sql": "SELECT station.id FROM station\nJOIN route ON station.id = route.station_id\nJOIN weekly_weather ON station.id = weekly_weather.station_id\nWHERE weekly_weather.wind_speed_mph >= 9 AND station.services = 'Greater Anglia' AND weekly_weather.low_temperature = 49 AND weekly_weather.high_temperature <= 50 AND station.local_authority = 'Brentwood'",
+      "pred_sql": "SELECT DISTINCT T1.id FROM station AS T1 JOIN route AS T2 ON T1.id = T2.station_id JOIN weekly_weather AS T3 ON T1.id = T3.station_id WHERE T1.services = 'Greater Anglia' AND T1.local_authority = 'Brentwood' AND T3.wind_speed_mph >= 9 AND T3.low_temperature = 49 AND T3.high_temperature <= 50",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.82
+    },
+    {
+      "uid": "d8544178-f874-4dbe-ae83-adb4d390c6b2",
+      "question": "Which stations that have related route and weekly_weather records have a network_name exactly equal to 'Amersham', a local_authority exactly equal to 'Chiltern', services exactly equal to 'Metropolitan line and Chiltern Railways', and for which there exists a weekly_weather record on Wednesday with a low_temperature exactly equal to 52, wind_speed_mph at least 14, and precipitation at most 10.0?",
+      "gold_sql": "SELECT station.id FROM station\nJOIN route ON station.id = route.station_id\nJOIN weekly_weather ON station.id = weekly_weather.station_id\nWHERE weekly_weather.low_temperature = 52 AND weekly_weather.wind_speed_mph >= 14 AND weekly_weather.precipitation <= 10.0 AND station.network_name = 'Amersham' AND station.local_authority = 'Chiltern' AND station.services = 'Metropolitan line and Chiltern Railways' AND weekly_weather.day_of_week = 'Wednesday'",
+      "pred_sql": "SELECT DISTINCT T1.id FROM station AS T1 JOIN route AS T2 ON T1.id = T2.station_id JOIN weekly_weather AS T3 ON T1.id = T3.station_id WHERE T1.network_name = 'Amersham' AND T1.local_authority = 'Chiltern' AND T1.services = 'Metropolitan line and Chiltern Railways' AND T3.day_of_week = 'Wednesday' AND T3.low_temperature = 52 AND T3.wind_speed_mph >= 14 AND T3.precipitation <= 10.0",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.94
+    },
+    {
+      "uid": "d9e94b4b-847d-439a-aeeb-c946f9b73208",
+      "question": "Which stations that have related route and weekly_weather records are in the local authority Chiltern and have a weekly_weather record with a high temperature exactly 66?",
+      "gold_sql": "SELECT station.id FROM station\nJOIN route ON station.id = route.station_id\nJOIN weekly_weather ON station.id = weekly_weather.station_id\nWHERE station.local_authority = 'Chiltern' AND weekly_weather.high_temperature = 66",
+      "pred_sql": "SELECT DISTINCT T1.id FROM station AS T1 JOIN route AS T2 ON T1.id = T2.station_id JOIN weekly_weather AS T3 ON T1.id = T3.station_id WHERE T1.local_authority = 'Chiltern' AND T3.high_temperature = 66",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.37
+    },
+    {
+      "uid": "e1e65b65-fb38-426d-a812-59d8d537dfc6",
+      "question": "Which stations that have related routes and weekly weather records have a network name exactly equal to 'Brentwood', provide the service 'Greater Anglia', have a weekly weather low temperature exactly equal to 54, and have a weekly weather wind speed of at least 8 miles per hour?",
+      "gold_sql": "SELECT station.id FROM station\nJOIN route ON station.id = route.station_id\nJOIN weekly_weather ON station.id = weekly_weather.station_id\nWHERE weekly_weather.wind_speed_mph >= 8 AND station.network_name = 'Brentwood' AND station.services = 'Greater Anglia' AND weekly_weather.low_temperature = 54",
+      "pred_sql": "SELECT T1.id FROM station AS T1 JOIN route AS T2 ON T1.id = T2.station_id JOIN weekly_weather AS T3 ON T1.id = T3.station_id WHERE T1.network_name = 'Brentwood' AND T1.services = 'Greater Anglia' AND T3.low_temperature = 54 AND T3.wind_speed_mph >= 8",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.98
+    },
+    {
+      "uid": "e52710f8-b983-4bc3-b2fd-e69e80eee7ce",
+      "question": "Which stations that have related route and weekly_weather records have weekly_weather precipitation at least 30.0?",
+      "gold_sql": "SELECT station.id FROM station\nJOIN route ON station.id = route.station_id\nJOIN weekly_weather ON station.id = weekly_weather.station_id\nWHERE weekly_weather.precipitation >= 30.0",
+      "pred_sql": "SELECT DISTINCT T1.id FROM station AS T1 JOIN route AS T2 ON T1.id = T2.station_id JOIN weekly_weather AS T3 ON T1.id = T3.station_id WHERE T3.precipitation >= 30.0",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.37
+    },
+    {
+      "uid": "ece5a2fa-81ed-4b3b-ac13-3e6b9745190c",
+      "question": "Which stations that have associated routes and recorded weekly weather have a high temperature exactly 59 and a low temperature at least 55?",
+      "gold_sql": "SELECT station.id FROM station\nJOIN route ON station.id = route.station_id\nJOIN weekly_weather ON station.id = weekly_weather.station_id\nWHERE weekly_weather.high_temperature = 59 AND weekly_weather.low_temperature >= 55",
+      "pred_sql": "SELECT DISTINCT T1.id FROM station AS T1 JOIN route AS T2 ON T1.id = T2.station_id JOIN weekly_weather AS T3 ON T1.id = T3.station_id WHERE T3.high_temperature = 59 AND T3.low_temperature >= 55",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.47
+    },
+    {
+      "uid": "fb87a01a-0145-4295-90b1-784e256d47d0",
+      "question": "Which stations that have related route and weekly_weather records have a local authority equal to 'Broxbourne', provide services equal to 'Greater Anglia', and have a weekly_weather record where the day_of_week is exactly 'Monday'?",
+      "gold_sql": "SELECT station.id FROM station\nJOIN route ON station.id = route.station_id\nJOIN weekly_weather ON station.id = weekly_weather.station_id\nWHERE weekly_weather.day_of_week = 'Monday' AND station.local_authority = 'Broxbourne' AND station.services = 'Greater Anglia'",
+      "pred_sql": "SELECT DISTINCT T1.id FROM station AS T1 JOIN route AS T2 ON T1.id = T2.station_id JOIN weekly_weather AS T3 ON T1.id = T3.station_id WHERE T1.local_authority = 'Broxbourne' AND T1.services = 'Greater Anglia' AND T3.day_of_week = 'Monday'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.04
+    }
+  ]
+}

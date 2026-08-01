@@ -1,0 +1,124 @@
+{
+  "db_id": "store_product",
+  "model": "gemini-2.5-flash",
+  "provider": "gemini",
+  "tag": "gemini-2.5-flash",
+  "n": 10,
+  "n_correct": 9,
+  "accuracy": 0.9,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-05T06:57:43.523548+00:00",
+  "records": [
+    {
+      "uid": "3ab786ab-e8dc-4e5f-9d84-ed39ab60068a",
+      "question": "Which Village Stores have a ranking of exactly 3, an area size of at least 26.69, and offer at least 1678 product categories?",
+      "gold_sql": "SELECT store.store_id FROM store\nJOIN store_product ON store.store_id = store_product.store_id\nJOIN store_district ON store.store_id = store_district.store_id\nWHERE store.number_of_product_category >= 1678.0 AND store.area_size >= 26.69 AND store.ranking = 3 AND store.type = 'Village Store'",
+      "pred_sql": "SELECT Store_ID FROM store WHERE Type = 'Village Store' AND Ranking = 3 AND Area_size >= 26.69 AND Number_of_product_category >= 1678",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.84
+    },
+    {
+      "uid": "6aac5bba-e030-4b65-8eef-618d4eff45c8",
+      "question": "Which stores named Miramichi are City Malls with a ranking exactly equal to 2?",
+      "gold_sql": "SELECT store.store_id FROM store\nJOIN store_product ON store.store_id = store_product.store_id\nJOIN store_district ON store.store_id = store_district.store_id\nWHERE store.ranking = 2 AND store.store_name = 'Miramichi' AND store.type = 'City Mall'",
+      "pred_sql": "SELECT Store_ID FROM store WHERE Store_Name = 'Miramichi' AND Type = 'City Mall' AND Ranking = 2",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.22
+    },
+    {
+      "uid": "8f543147-3c82-44b3-96ca-f68c6c26174e",
+      "question": "Which stores with a type of City Mall have a ranking of at most 2?",
+      "gold_sql": "SELECT store.store_id FROM store\nJOIN store_product ON store.store_id = store_product.store_id\nJOIN store_district ON store.store_id = store_district.store_id\nWHERE store.type = 'City Mall' AND store.ranking <= 2",
+      "pred_sql": "SELECT Store_ID FROM store WHERE Type = 'City Mall' AND Ranking <= 2",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.64
+    },
+    {
+      "uid": "9a6d5b26-d6f7-4fee-9d7f-093c95c39a0a",
+      "question": "What stores named Neguac have a ranking of at least 3 and an area size of at most 26.69?",
+      "gold_sql": "SELECT store.store_id FROM store\nJOIN store_product ON store.store_id = store_product.store_id\nJOIN store_district ON store.store_id = store_district.store_id\nWHERE store.ranking >= 3 AND store.store_name = 'Neguac' AND store.area_size <= 26.69",
+      "pred_sql": "SELECT Store_ID FROM store WHERE Store_Name = 'Neguac' AND Ranking >= 3 AND Area_size <= 26.69",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.74
+    },
+    {
+      "uid": "a3a0d32d-64e8-491c-a030-7ba0f14076d0",
+      "question": "Which stores named Rogersville have at most 1170 product categories?",
+      "gold_sql": "SELECT store.store_id FROM store\nJOIN store_product ON store.store_id = store_product.store_id\nJOIN store_district ON store.store_id = store_district.store_id\nWHERE store.store_name = 'Rogersville' AND store.number_of_product_category <= 1170.0",
+      "pred_sql": "SELECT Store_ID FROM store WHERE Store_Name = 'Rogersville' AND Number_of_product_category <= 1170",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.74
+    },
+    {
+      "uid": "ab9b9c22-abc8-4b8c-8d8c-0d89423b20ab",
+      "question": "Which stores are City Malls with exactly 793 product categories?",
+      "gold_sql": "SELECT store.store_id FROM store\nJOIN store_product ON store.store_id = store_product.store_id\nJOIN store_district ON store.store_id = store_district.store_id\nWHERE store.type = 'City Mall' AND store.number_of_product_category = 793.0",
+      "pred_sql": "SELECT Store_ID FROM store WHERE Type = 'City Mall' AND Number_of_product_category = 793",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.54
+    },
+    {
+      "uid": "ac3c4e42-c703-47b6-820a-b649c029df44",
+      "question": "Which Village Store named Neguac has an area size of 26.69, a ranking of at most 3, and offers no more than 1678 product categories?",
+      "gold_sql": "SELECT store.store_id FROM store\nJOIN store_product ON store.store_id = store_product.store_id\nJOIN store_district ON store.store_id = store_district.store_id\nWHERE store.number_of_product_category <= 1678.0 AND store.store_name = 'Neguac' AND store.area_size = 26.69 AND store.type = 'Village Store' AND store.ranking <= 3",
+      "pred_sql": "SELECT Store_ID FROM store WHERE Type = 'Village Store' AND Store_Name = 'Neguac' AND Area_size = 26.69 AND Ranking <= 3 AND Number_of_product_category <= 1678",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.26
+    },
+    {
+      "uid": "ca8c2fd0-0ac2-4e09-bc62-d386e2df8385",
+      "question": "Which stores named Doaktown are City Malls with an area size of 28.74, a ranking of at least 9, and at most 793 product categories?",
+      "gold_sql": "SELECT store.store_id FROM store\nJOIN store_product ON store.store_id = store_product.store_id\nJOIN store_district ON store.store_id = store_district.store_id\nWHERE store.number_of_product_category <= 793.0 AND store.type = 'City Mall' AND store.store_name = 'Doaktown' AND store.ranking >= 9 AND store.area_size = 28.74",
+      "pred_sql": "SELECT Store_ID FROM store WHERE Store_Name = 'Doaktown' AND Type = 'City Mall' AND Area_size = 28.74 AND Ranking >= 9 AND Number_of_product_category <= 793",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.77
+    },
+    {
+      "uid": "dfbe8ef1-aad9-493f-b2e5-2af70521b50c",
+      "question": "Which stores have a ranking of at least 3 and an area size of at most 26.69?",
+      "gold_sql": "SELECT store.store_id FROM store\nJOIN store_product ON store.store_id = store_product.store_id\nJOIN store_district ON store.store_id = store_district.store_id\nWHERE store.ranking >= 3 AND store.area_size <= 26.69",
+      "pred_sql": "SELECT Store_ID FROM store WHERE Ranking >= 3 AND Area_size <= 26.69",
+      "strategy": "2iE",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.74
+    },
+    {
+      "uid": "ec5fce10-4cf6-405b-aecc-25fa44984789",
+      "question": "What stores are exactly ranked 9 and have a type of City Mall?",
+      "gold_sql": "SELECT store.store_id FROM store\nJOIN store_product ON store.store_id = store_product.store_id\nJOIN store_district ON store.store_id = store_district.store_id\nWHERE store.type = 'City Mall' AND store.ranking = 9",
+      "pred_sql": "SELECT Store_ID FROM store WHERE Ranking = 9 AND Type = 'City Mall'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.54
+    }
+  ]
+}

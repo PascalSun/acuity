@@ -10,7 +10,7 @@ Acuity turns any relational schema into an annotation-free, coverage-calibrated 
 |---|---|
 | `generator/` | Full generator + evaluation-harness source (`talk2metadata` Python package) |
 | `benchmarks/` | The released dual-form benchmarks: Spider (6,599 pairs, 158 DBs), BIRD (3,000 pairs, 72 DBs), WAMEX (500), ACYWA (500) — every pair carries `question` (natural), `canonical_question`, `sql`, `answer_row_ids`, strategy/tier labels, and provenance |
-| `records/` | All >103,000 per-question model evaluations: `spider_natural/` (6 closed models), `spider_canonical/` (5 models), `spider_openweight/` (OmniSQL-7B + Qwen2.5-Coder-7B, natural + canonical), `bird_natural/`, `bird_canonical/`, `wamex_controlled/`, `acywa_controlled/`, `{wamex,acywa}_operational/` |
+| `records/` | All >156,597 per-question model evaluations: `spider_standard/` and `bird_standard/` (the human Spider/BIRD sets behind Table 3), `spider_natural/` (6 closed models), `spider_canonical/` (5 models), `spider_openweight/` (OmniSQL-7B + Qwen2.5-Coder-7B, natural + canonical), `bird_natural/`, `bird_canonical/`, `wamex_controlled/`, `acywa_controlled/`, `{wamex,acywa}_operational/` |
 | `results/` | Every aggregated analysis JSON behind every number printed in the paper |
 | `scripts/` | Analysis + figure scripts (offline; run against `records/` and `results/`) |
 | `prompts/` | The three prompts, verbatim: evaluation, paraphraser, faithfulness judge |
@@ -36,6 +36,12 @@ python -m talk2metadata.cli analysis wamex generate-qa --db wamex.sqlite --mode 
 | Figure 7 (per-class sawtooth) | `results/e2_FINAL_spider.json` | `scripts/make_fig3_lockstep.py` |
 | Figure 8 (dual-form dumbbell) | `results/dualform_certified_permodel.json`, `results/dualform_paired_table.json`, `results/openweight_gap_analysis.json` | `scripts/make_fig_dumbbell.py`, `scripts/dualform_certified_permodel.py` |
 | Figure 9 (failure-mode taxonomy) | `results/error_taxonomy.json` | `scripts/error_taxonomy.py`, `scripts/make_fig_errors.py` |
+| Human-set evaluations (Table 3, human rows) | `records/spider_standard/`, `records/bird_standard/`, `results/e2_setsem_spider_std.json`, `results/e2_std_bird_rescored_full.json` | `scripts/e2_analyze.py` |
+| Prompting remedies (Result 3) | `results/prompting_remedies_spider.json`, `records/spider_fewshot/` | `scripts/prompting_remedies.py` |
+| Difficulty surface (Result 2) | `results/surface_cells.json`, `results/difficulty_surface_fit.json` | `scripts/build_surface_cells.py`, `scripts/fit_difficulty_surface.py` |
+| Benchmark coverage (Table 2, Figure 1) | `results/benchmark_coverage.json`, `fig1_data.json` | `scripts/build_fig1_data.py` |
+| SynSQL coverage (Related Work) | `results/synsql_coverage.json` | `scripts/build_synsql_coverage.py` |
+| Two regimes by predicate count (Table 5) | `results/regimes_by_predicate_count.json` | `scripts/regimes_by_predicate_count.py` |
 | Register control (Result 3) | `records/spider_openweight/../e2_rewrite*` inputs | `scripts/rewrite_htier_set.py` |
 | Open-weight pair (Result 3) | `results/openweight_gap_analysis.json` | `scripts/openweight_gap_analysis.py` |
 | Table 4/5 (real schemas) | `results/regimes_clean_final.json`, `results/tab_difficulty_operational.json`, `results/e2_realdb_*.json` | `scripts/tab_difficulty_operational.py` |

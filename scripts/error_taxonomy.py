@@ -143,6 +143,6 @@ print(f"hard/intersection share: {hard_share:.0%} (set-wide {hard_share_all:.0%}
 print("dominant category:", dict(res_profile))
 print(f"all-6-same-category: {consensus_cat} ({consensus_cat/len(residue):.0%}); all-6-same-wrong-tables: {consensus_tables} ({consensus_tables/len(residue):.0%})")
 
-dst = "docs/papers/FlexBench/results/error_taxonomy.json"
+dst = "results/error_taxonomy.json"
 json.dump(out, open(dst, "w"), indent=1)
 print("wrote", dst)

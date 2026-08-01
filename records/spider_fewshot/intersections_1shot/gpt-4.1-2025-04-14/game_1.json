@@ -1,0 +1,146 @@
+{
+  "db_id": "game_1",
+  "model": "gpt-4.1-2025-04-14",
+  "provider": "openai",
+  "tag": "gpt-4.1-2025-04-14",
+  "n": 12,
+  "n_correct": 9,
+  "accuracy": 0.75,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-05T06:39:42.313920+00:00",
+  "records": [
+    {
+      "uid": "478e8d84-2b96-4e4b-bf3d-6649fe1872a2",
+      "question": "Which students have the first name Linda and also have recorded plays_games and sportsinfo entries?",
+      "gold_sql": "SELECT student.stuid FROM student\nJOIN plays_games ON student.stuid = plays_games.stuid\nJOIN sportsinfo ON student.stuid = sportsinfo.stuid\nWHERE student.fname = 'Linda'",
+      "pred_sql": "SELECT Student.StuID\nFROM Student\nJOIN Plays_Games ON Student.StuID = Plays_Games.StuID\nJOIN SportsInfo ON Student.StuID = SportsInfo.StuID\nWHERE Student.Fname = 'Linda'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.86
+    },
+    {
+      "uid": "54337d4e-a0e3-4f67-a050-c698716efc53",
+      "question": "Which female students named Linda advised by 1121 play Athletics without a scholarship, spend exactly 2 hours per week on it, have played at most 5 games, and have spent at least 15 hours playing games overall?",
+      "gold_sql": "SELECT student.stuid FROM student\nJOIN plays_games ON student.stuid = plays_games.stuid\nJOIN sportsinfo ON student.stuid = sportsinfo.stuid\nWHERE plays_games.hours_played >= 15 AND student.fname = 'Linda' AND sportsinfo.gamesplayed <= 5 AND sportsinfo.sportname = 'Athletics' AND student.sex = 'F' AND sportsinfo.onscholarship = 'N' AND sportsinfo.hoursperweek = 2 AND student.advisor = 1121",
+      "pred_sql": "SELECT Student.StuID\nFROM Student\nJOIN SportsInfo ON Student.StuID = SportsInfo.StuID\nWHERE Student.Fname = 'Linda'\n  AND Student.Sex = 'F'\n  AND Student.Advisor = 1121\n  AND SportsInfo.SportName = 'Athletics'\n  AND SportsInfo.OnScholarship = 'N'\n  AND SportsInfo.HoursPerWeek = 2\n  AND SportsInfo.GamesPlayed <= 5\n  AND (\n    SELECT COALESCE(SUM(Plays_Games.Hours_Played), 0)\n    FROM Plays_Games\n    WHERE Plays_Games.StuID = Student.StuID\n  ) >= 15",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.57
+    },
+    {
+      "uid": "58d8525b-a8de-4c86-a3bf-1167f4b63ac1",
+      "question": "Which female students named Linda, who also have recorded plays_games and sportsinfo entries, are there?",
+      "gold_sql": "SELECT student.stuid FROM student\nJOIN plays_games ON student.stuid = plays_games.stuid\nJOIN sportsinfo ON student.stuid = sportsinfo.stuid\nWHERE student.sex = 'F' AND student.fname = 'Linda'",
+      "pred_sql": "SELECT Student.StuID\nFROM Student\nJOIN Plays_Games ON Student.StuID = Plays_Games.StuID\nJOIN SportsInfo ON Student.StuID = SportsInfo.StuID\nWHERE Student.Sex = 'F' AND Student.Fname = 'Linda'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.89
+    },
+    {
+      "uid": "61af3cc3-0c37-404c-95fa-aa3040982752",
+      "question": "Which female students named Linda, age 18 with an advisor number at least 1121, play games at least 1 hour and have played exactly 5 games with at least 2 hours per week, and are not on a sports scholarship?",
+      "gold_sql": "SELECT student.stuid FROM student\nJOIN plays_games ON student.stuid = plays_games.stuid\nJOIN sportsinfo ON student.stuid = sportsinfo.stuid\nWHERE student.sex = 'F' AND sportsinfo.gamesplayed = 5 AND student.fname = 'Linda' AND sportsinfo.hoursperweek >= 2 AND plays_games.hours_played >= 1 AND student.age = 18 AND sportsinfo.onscholarship = 'N' AND student.advisor >= 1121",
+      "pred_sql": "SELECT Student.StuID\nFROM Student\nJOIN Plays_Games ON Student.StuID = Plays_Games.StuID\nJOIN SportsInfo ON Student.StuID = SportsInfo.StuID\nWHERE Student.Fname = 'Linda'\n  AND Student.Sex = 'F'\n  AND Student.Age = 18\n  AND Student.Advisor >= 1121\n  AND Plays_Games.Hours_Played >= 1\n  AND SportsInfo.GamesPlayed = 5\n  AND SportsInfo.HoursPerWeek >= 2\n  AND SportsInfo.OnScholarship = 'N'",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.14
+    },
+    {
+      "uid": "9407906f-7141-46b6-b6ed-0244b3748162",
+      "question": "Who are the students named Linda Smith majoring in 600 or more, playing Athletics without a scholarship, who play at least 35 hours and spend at most 2 hours per week on that sport?",
+      "gold_sql": "SELECT student.stuid FROM student\nJOIN plays_games ON student.stuid = plays_games.stuid\nJOIN sportsinfo ON student.stuid = sportsinfo.stuid\nWHERE plays_games.hours_played >= 35 AND sportsinfo.onscholarship = 'N' AND sportsinfo.sportname = 'Athletics' AND sportsinfo.hoursperweek <= 2 AND student.lname = 'Smith' AND student.fname = 'Linda' AND student.major >= 600",
+      "pred_sql": "SELECT Student.StuID\nFROM Student\nJOIN SportsInfo ON Student.StuID = SportsInfo.StuID\nWHERE Student.Fname = 'Linda'\n  AND Student.LName = 'Smith'\n  AND Student.Major >= 600\n  AND SportsInfo.SportName = 'Athletics'\n  AND SportsInfo.OnScholarship = 'N'\n  AND SportsInfo.GamesPlayed >= 35\n  AND SportsInfo.HoursPerWeek <= 2",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.23
+    },
+    {
+      "uid": "98acb98c-6532-4ad6-9420-dda7e3f617fa",
+      "question": "Which female students with the last name Smith, aged at least 18, advised by 1121, have played games for exactly 35 hours?",
+      "gold_sql": "SELECT student.stuid FROM student\nJOIN plays_games ON student.stuid = plays_games.stuid\nJOIN sportsinfo ON student.stuid = sportsinfo.stuid\nWHERE student.sex = 'F' AND student.advisor = 1121 AND plays_games.hours_played = 35 AND student.lname = 'Smith' AND student.age >= 18",
+      "pred_sql": "SELECT Student.StuID\nFROM Student\nJOIN Plays_Games ON Student.StuID = Plays_Games.StuID\nWHERE Student.Sex = 'F'\n  AND Student.LName = 'Smith'\n  AND Student.Age >= 18\n  AND Student.Advisor = 1121\n  AND Plays_Games.Hours_Played = 35",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.2
+    },
+    {
+      "uid": "9bc9ce08-c799-4951-a0a9-1a3db034a361",
+      "question": "Which students have played no more than 15 hours of games but have participated in at least 5 games overall?",
+      "gold_sql": "SELECT student.stuid FROM student\nJOIN plays_games ON student.stuid = plays_games.stuid\nJOIN sportsinfo ON student.stuid = sportsinfo.stuid\nWHERE plays_games.hours_played <= 15 AND sportsinfo.gamesplayed >= 5",
+      "pred_sql": "SELECT Student.StuID\nFROM Student\nLEFT JOIN Plays_Games ON Student.StuID = Plays_Games.StuID\nLEFT JOIN SportsInfo ON Student.StuID = SportsInfo.StuID\nGROUP BY Student.StuID\nHAVING (IFNULL(SUM(Plays_Games.Hours_Played), 0) <= 15)\n   AND (IFNULL(SUM(SportsInfo.GamesPlayed), 0) >= 5)",
+      "strategy": "2iE",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.97
+    },
+    {
+      "uid": "d8127e8c-d59a-4909-9894-33953502f8bb",
+      "question": "Which students have the first name Linda, are 18 years old, are female, have an advisor number at least 1121, have a major number at least 600, and also have related records in both plays_games and sportsinfo?",
+      "gold_sql": "SELECT student.stuid FROM student\nJOIN plays_games ON student.stuid = plays_games.stuid\nJOIN sportsinfo ON student.stuid = sportsinfo.stuid\nWHERE student.fname = 'Linda' AND student.age = 18 AND student.sex = 'F' AND student.advisor >= 1121 AND student.major >= 600",
+      "pred_sql": "SELECT Student.StuID\nFROM Student\nJOIN Plays_Games ON Student.StuID = Plays_Games.StuID\nJOIN SportsInfo ON Student.StuID = SportsInfo.StuID\nWHERE Student.Fname = 'Linda'\n  AND Student.Age = 18\n  AND Student.Sex = 'F'\n  AND Student.Advisor >= 1121\n  AND Student.Major >= 600",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.31
+    },
+    {
+      "uid": "e3402afd-89dc-4db7-9c68-6bf07c6ca10e",
+      "question": "What students named Linda, advised by 1121, live in BAL, have a major of at most 600, and play Athletics without a scholarship?",
+      "gold_sql": "SELECT student.stuid FROM student\nJOIN plays_games ON student.stuid = plays_games.stuid\nJOIN sportsinfo ON student.stuid = sportsinfo.stuid\nWHERE student.city_code = 'BAL' AND student.fname = 'Linda' AND student.major <= 600 AND sportsinfo.sportname = 'Athletics' AND sportsinfo.onscholarship = 'N' AND student.advisor = 1121",
+      "pred_sql": "SELECT Student.StuID\nFROM Student\nJOIN SportsInfo ON Student.StuID = SportsInfo.StuID\nWHERE Student.Fname = 'Linda'\n  AND Student.Advisor = 1121\n  AND Student.city_code = 'BAL'\n  AND Student.Major <= 600\n  AND SportsInfo.SportName = 'Athletics'\n  AND SportsInfo.OnScholarship = 'N'",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.99
+    },
+    {
+      "uid": "f06ba9d3-c30f-4814-be22-b3daf72507a4",
+      "question": "Which students who live in city code BAL, have the last name Smith, are at least 18 years old, have advisor 1121, have related plays_games records, and have related sportsinfo records where onscholarship is exactly N?",
+      "gold_sql": "SELECT student.stuid FROM student\nJOIN plays_games ON student.stuid = plays_games.stuid\nJOIN sportsinfo ON student.stuid = sportsinfo.stuid\nWHERE student.city_code = 'BAL' AND student.lname = 'Smith' AND sportsinfo.onscholarship = 'N' AND student.age >= 18 AND student.advisor = 1121",
+      "pred_sql": "SELECT Student.StuID\nFROM Student\nJOIN Plays_Games ON Student.StuID = Plays_Games.StuID\nJOIN SportsInfo ON Student.StuID = SportsInfo.StuID\nWHERE Student.city_code = 'BAL'\n  AND Student.LName = 'Smith'\n  AND Student.Age >= 18\n  AND Student.Advisor = 1121\n  AND SportsInfo.OnScholarship = 'N'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.14
+    },
+    {
+      "uid": "f484cfc3-4639-4394-bb86-0a6632eb1421",
+      "question": "What students from BAL city have an advisor number at least 1121, play Athletics without a scholarship, and spend at most 35 hours playing games?",
+      "gold_sql": "SELECT student.stuid FROM student\nJOIN plays_games ON student.stuid = plays_games.stuid\nJOIN sportsinfo ON student.stuid = sportsinfo.stuid\nWHERE sportsinfo.sportname = 'Athletics' AND sportsinfo.onscholarship = 'N' AND student.advisor >= 1121 AND plays_games.hours_played <= 35 AND student.city_code = 'BAL'",
+      "pred_sql": "SELECT Student.StuID\nFROM Student\nJOIN SportsInfo ON Student.StuID = SportsInfo.StuID\nWHERE Student.city_code = 'BAL'\n  AND Student.Advisor >= 1121\n  AND SportsInfo.SportName = 'Athletics'\n  AND SportsInfo.OnScholarship = 'N'\n  AND (\n    SELECT IFNULL(SUM(Hours_Played), 0)\n    FROM Plays_Games\n    WHERE Plays_Games.StuID = Student.StuID\n  ) <= 35",
+      "strategy": "2iM",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.25
+    },
+    {
+      "uid": "f95881a4-66aa-4261-a73d-c5a12d70d239",
+      "question": "Which students have an advisor number at least 1121, have played games for at most 15 hours, and also have related records in both plays_games and sportsinfo?",
+      "gold_sql": "SELECT student.stuid FROM student\nJOIN plays_games ON student.stuid = plays_games.stuid\nJOIN sportsinfo ON student.stuid = sportsinfo.stuid\nWHERE student.advisor >= 1121 AND plays_games.hours_played <= 15",
+      "pred_sql": "SELECT Student.StuID\nFROM Student\nJOIN Plays_Games ON Student.StuID = Plays_Games.StuID\nJOIN SportsInfo ON Student.StuID = SportsInfo.StuID\nWHERE Student.Advisor >= 1121\nAND Plays_Games.Hours_Played <= 15",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 0.98
+    }
+  ]
+}

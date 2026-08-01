@@ -1,0 +1,540 @@
+{
+  "taxonomy": {
+    "classes": [
+      "0E",
+      "0M",
+      "0H",
+      "1pE",
+      "1pM",
+      "1pH",
+      "2pE",
+      "2pM",
+      "2pH",
+      "2iE",
+      "2iM",
+      "2iH",
+      "3pE",
+      "3pM",
+      "3pH",
+      "3iE",
+      "3iM",
+      "3iH",
+      "4iE",
+      "4iM",
+      "4iH"
+    ],
+    "n_classes": 21
+  },
+  "notes": "Recompute the human-benchmark structural-coverage numbers (Table 2 / Figure 1).\n\nRegenerates, from the source datasets, the per-benchmark realized distribution\nover the 21-class taxonomy (7 join patterns x 3 filter tiers), the normalized\nShannon-entropy coverage, the class support, the single-table-easy (0E) share\nand the intersection (2i/3i/4i) share, for Spider, SParC, WikiSQL and BIRD.\n\nThis replaces the missing `fig1_data.json` / `fig1_private.json` inputs of\nscripts/make_fig1.py and scripts/make_fig3_lockstep.py for the *benchmark*\nblock (the model-accuracy block comes from the e2_* result files, not here).\n\nClassifier: talk2metadata.analysis.spider.schema_aware_query_analyzer\n            .SchemaAwareQueryAnalyzer (falls back to SpiderQueryAnalyzer when a\n            benchmark has no FK schemas, i.e. WikiSQL).\n\nThree predicate-counting variants are reported for every benchmark:\n\n  as_is         the classifier exactly as used for the paper: predicate count =\n                (# AND tokens in the WHERE body) + 1, and 0 when there is no\n                WHERE clause at all.  Zero-predicate queries are KEPT.\n  no_zero_pred  same counting, but queries with no WHERE clause are dropped,\n                as Eq. 1 requires a conjunction of at least one comparison.\n  fixed_pred    top-level AND splitting, `BETWEEN a AND b` counted as ONE\n                predicate, and equi-join conditions written in the WHERE clause\n                not counted as filters; zero-predicate queries dropped.\n\nDeterministic: no sampling, no RNG, whole datasets.\n\nUsage:\n    python scripts/build_fig1_data.py [--out results/benchmark_coverage.json]\n\nData sources (all local / HF cache, offline-safe):\n    Spider   $T2M/data/spider/train_spider.json + dev.json   (8,034 queries)\n             schemas: $T2M/data/spider/tables.json\n    SParC    HF  AayushShah/SQL_SparC_Dataset_With_Schema  split=train (3,456)\n             schemas: Spider tables.json (same databases)\n    WikiSQL  HF  kaxap/pg-wikiSQL-sql-instructions-80k  train+validation+test\n             (80,594); no schemas -- single-table by construction\n    BIRD     HF  micpst/bird  split=dev  (1,534)\n             schemas: $T2M/data/bird/tables.json\nwhere $T2M = /Users/pascal/DrSun/KAIA/Talk2Metadata",
+  "benchmarks": {
+    "spider": {
+      "sources": [
+        "/Users/pascal/DrSun/KAIA/Talk2Metadata/data/spider/train_spider.json",
+        "/Users/pascal/DrSun/KAIA/Talk2Metadata/data/spider/dev.json",
+        "/Users/pascal/DrSun/KAIA/Talk2Metadata/data/spider/tables.json"
+      ],
+      "n_queries_total": 8034,
+      "n_cejsq_classifier": 3273,
+      "n_unresolved_pattern": 0,
+      "exclusions": {
+        "aggregate": 3821,
+        "group_by": 5,
+        "set_op": 546,
+        "subquery": 208,
+        "or_condition": 181,
+        "cross_join": 0
+      },
+      "variants": {
+        "as_is": {
+          "n_cejsq": 3273,
+          "coverage": 0.3496,
+          "support": 11,
+          "share_0E": 0.593,
+          "share_intersection": 0.0174,
+          "distribution": {
+            "0E": 1941,
+            "0M": 13,
+            "1pE": 898,
+            "1pM": 16,
+            "2pE": 320,
+            "2pM": 1,
+            "2iE": 49,
+            "2iM": 2,
+            "3pE": 23,
+            "3pM": 4,
+            "3iE": 6
+          },
+          "share": {
+            "0E": 0.593034,
+            "0M": 0.003972,
+            "1pE": 0.274366,
+            "1pM": 0.004888,
+            "2pE": 0.09777,
+            "2pM": 0.000306,
+            "2iE": 0.014971,
+            "2iM": 0.000611,
+            "3pE": 0.007027,
+            "3pM": 0.001222,
+            "3iE": 0.001833
+          }
+        },
+        "no_zero_pred": {
+          "n_cejsq": 1847,
+          "coverage": 0.3992,
+          "support": 11,
+          "share_0E": 0.4878,
+          "share_intersection": 0.0222,
+          "distribution": {
+            "0E": 901,
+            "0M": 13,
+            "1pE": 611,
+            "1pM": 16,
+            "2pE": 243,
+            "2pM": 1,
+            "2iE": 35,
+            "2iM": 2,
+            "3pE": 17,
+            "3pM": 4,
+            "3iE": 4
+          },
+          "share": {
+            "0E": 0.487818,
+            "0M": 0.007038,
+            "1pE": 0.330807,
+            "1pM": 0.008663,
+            "2pE": 0.131565,
+            "2pM": 0.000541,
+            "2iE": 0.01895,
+            "2iM": 0.001083,
+            "3pE": 0.009204,
+            "3pM": 0.002166,
+            "3iE": 0.002166
+          }
+        },
+        "fixed_pred": {
+          "n_cejsq": 1842,
+          "coverage": 0.3974,
+          "support": 11,
+          "share_0E": 0.4902,
+          "share_intersection": 0.0223,
+          "distribution": {
+            "0E": 903,
+            "0M": 11,
+            "1pE": 608,
+            "1pM": 16,
+            "2pE": 241,
+            "2pM": 1,
+            "2iE": 35,
+            "2iM": 2,
+            "3pE": 17,
+            "3pM": 4,
+            "3iE": 4
+          },
+          "share": {
+            "0E": 0.490228,
+            "0M": 0.005972,
+            "1pE": 0.330076,
+            "1pM": 0.008686,
+            "2pE": 0.130836,
+            "2pM": 0.000543,
+            "2iE": 0.019001,
+            "2iM": 0.001086,
+            "3pE": 0.009229,
+            "3pM": 0.002172,
+            "3iE": 0.002172
+          }
+        }
+      },
+      "issue_i_zero_predicate": {
+        "n_zero_predicate_cejsq": 1426,
+        "frac_of_cejsq": 0.4357
+      },
+      "issue_ii_predicate_counting": {
+        "n_with_between": 55,
+        "n_with_join_predicate_in_where": 5,
+        "n_class_changed_by_fix": 2,
+        "frac_class_changed": 0.0006
+      },
+      "predicate_count_hist_as_is": {
+        "0": 1426,
+        "1": 1508,
+        "2": 303,
+        "3": 34,
+        "4": 2
+      },
+      "predicate_count_hist_fixed": {
+        "0": 1431,
+        "1": 1554,
+        "2": 254,
+        "3": 34
+      }
+    },
+    "sparc": {
+      "sources": [
+        "hf:AayushShah/SQL_SparC_Dataset_With_Schema[train]",
+        "/Users/pascal/DrSun/KAIA/Talk2Metadata/data/spider/tables.json"
+      ],
+      "n_queries_total": 3456,
+      "n_cejsq_classifier": 1304,
+      "n_unresolved_pattern": 0,
+      "exclusions": {
+        "aggregate": 1670,
+        "group_by": 3,
+        "set_op": 269,
+        "subquery": 107,
+        "or_condition": 103,
+        "cross_join": 0
+      },
+      "variants": {
+        "as_is": {
+          "n_cejsq": 1304,
+          "coverage": 0.3936,
+          "support": 11,
+          "share_0E": 0.4877,
+          "share_intersection": 0.0215,
+          "distribution": {
+            "0E": 636,
+            "0M": 6,
+            "1pE": 433,
+            "1pM": 10,
+            "2pE": 177,
+            "2pM": 1,
+            "2iE": 24,
+            "2iM": 1,
+            "3pE": 11,
+            "3pM": 2,
+            "3iE": 3
+          },
+          "share": {
+            "0E": 0.48773,
+            "0M": 0.004601,
+            "1pE": 0.332055,
+            "1pM": 0.007669,
+            "2pE": 0.135736,
+            "2pM": 0.000767,
+            "2iE": 0.018405,
+            "2iM": 0.000767,
+            "3pE": 0.008436,
+            "3pM": 0.001534,
+            "3iE": 0.002301
+          }
+        },
+        "no_zero_pred": {
+          "n_cejsq": 802,
+          "coverage": 0.4253,
+          "support": 11,
+          "share_0E": 0.3678,
+          "share_intersection": 0.0249,
+          "distribution": {
+            "0E": 295,
+            "0M": 6,
+            "1pE": 329,
+            "1pM": 10,
+            "2pE": 131,
+            "2pM": 1,
+            "2iE": 17,
+            "2iM": 1,
+            "3pE": 8,
+            "3pM": 2,
+            "3iE": 2
+          },
+          "share": {
+            "0E": 0.36783,
+            "0M": 0.007481,
+            "1pE": 0.410224,
+            "1pM": 0.012469,
+            "2pE": 0.163342,
+            "2pM": 0.001247,
+            "2iE": 0.021197,
+            "2iM": 0.001247,
+            "3pE": 0.009975,
+            "3pM": 0.002494,
+            "3iE": 0.002494
+          }
+        },
+        "fixed_pred": {
+          "n_cejsq": 798,
+          "coverage": 0.424,
+          "support": 11,
+          "share_0E": 0.3709,
+          "share_intersection": 0.0251,
+          "distribution": {
+            "0E": 296,
+            "0M": 5,
+            "1pE": 326,
+            "1pM": 10,
+            "2pE": 130,
+            "2pM": 1,
+            "2iE": 17,
+            "2iM": 1,
+            "3pE": 8,
+            "3pM": 2,
+            "3iE": 2
+          },
+          "share": {
+            "0E": 0.370927,
+            "0M": 0.006266,
+            "1pE": 0.408521,
+            "1pM": 0.012531,
+            "2pE": 0.162907,
+            "2pM": 0.001253,
+            "2iE": 0.021303,
+            "2iM": 0.001253,
+            "3pE": 0.010025,
+            "3pM": 0.002506,
+            "3iE": 0.002506
+          }
+        }
+      },
+      "issue_i_zero_predicate": {
+        "n_zero_predicate_cejsq": 502,
+        "frac_of_cejsq": 0.385
+      },
+      "issue_ii_predicate_counting": {
+        "n_with_between": 16,
+        "n_with_join_predicate_in_where": 4,
+        "n_class_changed_by_fix": 1,
+        "frac_class_changed": 0.0008
+      },
+      "predicate_count_hist_as_is": {
+        "0": 502,
+        "1": 626,
+        "2": 156,
+        "3": 20
+      },
+      "predicate_count_hist_fixed": {
+        "0": 506,
+        "1": 637,
+        "2": 142,
+        "3": 19
+      }
+    },
+    "wikisql": {
+      "sources": [
+        "hf:kaxap/pg-wikiSQL-sql-instructions-80k[train+validation+test]"
+      ],
+      "n_queries_total": 80594,
+      "n_cejsq_classifier": 57817,
+      "n_unresolved_pattern": 0,
+      "exclusions": {
+        "aggregate": 22696,
+        "group_by": 0,
+        "set_op": 36,
+        "subquery": 0,
+        "or_condition": 45,
+        "cross_join": 0
+      },
+      "variants": {
+        "as_is": {
+          "n_cejsq": 57817,
+          "coverage": 0.0593,
+          "support": 2,
+          "share_0E": 0.956,
+          "share_intersection": 0.0,
+          "distribution": {
+            "0E": 55274,
+            "0M": 2543
+          },
+          "share": {
+            "0E": 0.956016,
+            "0M": 0.043984
+          }
+        },
+        "no_zero_pred": {
+          "n_cejsq": 57809,
+          "coverage": 0.0593,
+          "support": 2,
+          "share_0E": 0.956,
+          "share_intersection": 0.0,
+          "distribution": {
+            "0E": 55266,
+            "0M": 2543
+          },
+          "share": {
+            "0E": 0.95601,
+            "0M": 0.04399
+          }
+        },
+        "fixed_pred": {
+          "n_cejsq": 57809,
+          "coverage": 0.0592,
+          "support": 2,
+          "share_0E": 0.956,
+          "share_intersection": 0.0,
+          "distribution": {
+            "0E": 55267,
+            "0M": 2542
+          },
+          "share": {
+            "0E": 0.956028,
+            "0M": 0.043972
+          }
+        }
+      },
+      "issue_i_zero_predicate": {
+        "n_zero_predicate_cejsq": 8,
+        "frac_of_cejsq": 0.0001
+      },
+      "issue_ii_predicate_counting": {
+        "n_with_between": 3,
+        "n_with_join_predicate_in_where": 0,
+        "n_class_changed_by_fix": 1,
+        "frac_class_changed": 0.0
+      },
+      "predicate_count_hist_as_is": {
+        "0": 8,
+        "1": 43272,
+        "2": 11994,
+        "3": 2195,
+        "4": 345,
+        "5": 3
+      },
+      "predicate_count_hist_fixed": {
+        "0": 8,
+        "1": 43275,
+        "2": 11992,
+        "3": 2194,
+        "4": 345,
+        "5": 3
+      },
+      "coverage_own_feasible_3classes": 0.1642
+    },
+    "bird": {
+      "sources": [
+        "hf:micpst/bird[dev]",
+        "/Users/pascal/DrSun/KAIA/Talk2Metadata/data/bird/tables.json"
+      ],
+      "n_queries_total": 1534,
+      "n_cejsq_classifier": 795,
+      "n_unresolved_pattern": 0,
+      "exclusions": {
+        "aggregate": 664,
+        "group_by": 11,
+        "set_op": 0,
+        "subquery": 37,
+        "or_condition": 18,
+        "cross_join": 0
+      },
+      "variants": {
+        "as_is": {
+          "n_cejsq": 795,
+          "coverage": 0.4452,
+          "support": 10,
+          "share_0E": 0.1862,
+          "share_intersection": 0.0365,
+          "distribution": {
+            "0E": 148,
+            "0M": 11,
+            "1pE": 455,
+            "1pM": 45,
+            "1pH": 1,
+            "2pE": 84,
+            "2pM": 13,
+            "2iE": 24,
+            "2iM": 5,
+            "3pE": 9
+          },
+          "share": {
+            "0E": 0.186164,
+            "0M": 0.013836,
+            "1pE": 0.572327,
+            "1pM": 0.056604,
+            "1pH": 0.001258,
+            "2pE": 0.10566,
+            "2pM": 0.016352,
+            "2iE": 0.030189,
+            "2iM": 0.006289,
+            "3pE": 0.011321
+          }
+        },
+        "no_zero_pred": {
+          "n_cejsq": 731,
+          "coverage": 0.4528,
+          "support": 10,
+          "share_0E": 0.1792,
+          "share_intersection": 0.0383,
+          "distribution": {
+            "0E": 131,
+            "0M": 11,
+            "1pE": 416,
+            "1pM": 45,
+            "1pH": 1,
+            "2pE": 77,
+            "2pM": 13,
+            "2iE": 23,
+            "2iM": 5,
+            "3pE": 9
+          },
+          "share": {
+            "0E": 0.179207,
+            "0M": 0.015048,
+            "1pE": 0.569083,
+            "1pM": 0.06156,
+            "1pH": 0.001368,
+            "2pE": 0.105335,
+            "2pM": 0.017784,
+            "2iE": 0.031464,
+            "2iM": 0.00684,
+            "3pE": 0.012312
+          }
+        },
+        "fixed_pred": {
+          "n_cejsq": 730,
+          "coverage": 0.4332,
+          "support": 9,
+          "share_0E": 0.1849,
+          "share_intersection": 0.0384,
+          "distribution": {
+            "0E": 135,
+            "0M": 7,
+            "1pE": 425,
+            "1pM": 36,
+            "2pE": 78,
+            "2pM": 12,
+            "2iE": 25,
+            "2iM": 3,
+            "3pE": 9
+          },
+          "share": {
+            "0E": 0.184932,
+            "0M": 0.009589,
+            "1pE": 0.582192,
+            "1pM": 0.049315,
+            "2pE": 0.106849,
+            "2pM": 0.016438,
+            "2iE": 0.034247,
+            "2iM": 0.00411,
+            "3pE": 0.012329
+          }
+        }
+      },
+      "issue_i_zero_predicate": {
+        "n_zero_predicate_cejsq": 64,
+        "frac_of_cejsq": 0.0805
+      },
+      "issue_ii_predicate_counting": {
+        "n_with_between": 28,
+        "n_with_join_predicate_in_where": 7,
+        "n_class_changed_by_fix": 18,
+        "frac_class_changed": 0.0226
+      },
+      "predicate_count_hist_as_is": {
+        "0": 64,
+        "1": 448,
+        "2": 208,
+        "3": 63,
+        "4": 10,
+        "5": 1,
+        "6": 1
+      },
+      "predicate_count_hist_fixed": {
+        "0": 65,
+        "1": 459,
+        "2": 213,
+        "3": 51,
+        "4": 5,
+        "5": 2
+      }
+    }
+  }
+}

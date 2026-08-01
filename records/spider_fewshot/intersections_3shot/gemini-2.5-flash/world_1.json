@@ -1,0 +1,168 @@
+{
+  "db_id": "world_1",
+  "model": "gemini-2.5-flash",
+  "provider": "gemini",
+  "tag": "gemini-2.5-flash",
+  "n": 14,
+  "n_correct": 13,
+  "accuracy": 0.9285714285714286,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-05T06:59:14.391708+00:00",
+  "records": [
+    {
+      "uid": "02bef097-60fa-444d-bcce-659d22f73695",
+      "question": "Which countries with a life expectancy of 67.2 and a GNP old value of at most 442989.0 have a city in the Moskova district and a language spoken by at most 0.4 percent of the population, where the country code2 is exactly RU?",
+      "gold_sql": "SELECT country.code FROM country\nJOIN city ON country.code = city.countrycode\nJOIN countrylanguage ON country.code = countrylanguage.countrycode\nWHERE country.code2 = 'RU' AND country.gnpold <= 442989.0 AND city.district = 'Moskova' AND country.lifeexpectancy = 67.2 AND countrylanguage.percentage <= 0.4",
+      "pred_sql": "SELECT T1.Code FROM country AS T1 JOIN city AS T2 ON T1.Code = T2.CountryCode JOIN countrylanguage AS T3 ON T1.Code = T3.CountryCode WHERE T1.LifeExpectancy = 67.2 AND T1.GNPOld <= 442989.0 AND T2.District = 'Moskova' AND T3.Percentage <= 0.4 AND T1.Code2 = 'RU'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.32
+    },
+    {
+      "uid": "18ac0a55-b510-4d98-ac5c-eaa088077a2e",
+      "question": "Which countries are located in the Southern Europe region and have at least one city and at least one language recorded?",
+      "gold_sql": "SELECT country.code FROM country\nJOIN city ON country.code = city.countrycode\nJOIN countrylanguage ON country.code = countrylanguage.countrycode\nWHERE country.region = 'Southern Europe'",
+      "pred_sql": "SELECT T1.Code FROM country AS T1 JOIN city AS T2 ON T1.Code = T2.CountryCode JOIN countrylanguage AS T3 ON T1.Code = T3.CountryCode WHERE T1.Region = 'Southern Europe' GROUP BY T1.Code",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.5
+    },
+    {
+      "uid": "27394271-d9eb-4fbf-8130-6091cf22bd52",
+      "question": "Which countries named 'France' that have related city and countrylanguage records have an official language marked as false and a GNP of at least 1424285.0?",
+      "gold_sql": "SELECT country.code FROM country\nJOIN city ON country.code = city.countrycode\nJOIN countrylanguage ON country.code = countrylanguage.countrycode\nWHERE countrylanguage.isofficial = 'F' AND country.gnp >= 1424285.0 AND country.name = 'France'",
+      "pred_sql": "SELECT DISTINCT T1.Code FROM country AS T1 JOIN city AS T2 ON T1.Code = T2.CountryCode JOIN countrylanguage AS T3 ON T1.Code = T3.CountryCode WHERE T1.Name = 'France' AND T3.IsOfficial = 'F' AND T1.GNP >= 1424285.0",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 4.84
+    },
+    {
+      "uid": "49214163-f427-44f5-a367-b436dc13e7fb",
+      "question": "Which countries in Eastern Europe have the code2 exactly HU, an old GNP of 45914.0, an official language, and contain a city in the Gy\u00f6r-Moson-Sopron district with a population of at most 127119?",
+      "gold_sql": "SELECT country.code FROM country\nJOIN city ON country.code = city.countrycode\nJOIN countrylanguage ON country.code = countrylanguage.countrycode\nWHERE country.code2 = 'HU' AND country.region = 'Eastern Europe' AND countrylanguage.isofficial = 'T' AND city.district = 'Gy\u00f6r-Moson-Sopron' AND city.population <= 127119 AND country.gnpold = 45914.0",
+      "pred_sql": "SELECT T1.Code FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode JOIN city AS T3 ON T1.Code = T3.CountryCode WHERE T1.Region = 'Eastern Europe' AND T1.Code2 = 'HU' AND T1.GNPOld = 45914.0 AND T2.IsOfficial = 'T' AND T3.District = 'Gy\u00f6r-Moson-Sopron' AND T3.Population <= 127119",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.76
+    },
+    {
+      "uid": "6a1df2ad-c7dc-46ef-a1d4-6d583af0a69f",
+      "question": "Which countries have a capital with the exact numeric value 766.0 and also have related city and countrylanguage records?",
+      "gold_sql": "SELECT country.code FROM country\nJOIN city ON country.code = city.countrycode\nJOIN countrylanguage ON country.code = countrylanguage.countrycode\nWHERE country.capital = 766.0",
+      "pred_sql": "SELECT T1.Code FROM country AS T1 JOIN city AS T2 ON T1.Code = T2.CountryCode JOIN countrylanguage AS T3 ON T1.Code = T3.CountryCode WHERE T1.Capital = 766",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.54
+    },
+    {
+      "uid": "7e0f55ff-d974-4ae4-8e71-e1a6051e47da",
+      "question": "Which countries named Philippines have Gloria Macapagal-Arroyo as head of state, a life expectancy of at least 67.5, include the city Marikina with a population of 391170, and have Ilocano as a non-official language?",
+      "gold_sql": "SELECT country.code FROM country\nJOIN city ON country.code = city.countrycode\nJOIN countrylanguage ON country.code = countrylanguage.countrycode\nWHERE countrylanguage.isofficial = 'F' AND countrylanguage.language = 'Ilocano' AND country.lifeexpectancy >= 67.5 AND country.headofstate = 'Gloria Macapagal-Arroyo' AND country.name = 'Philippines' AND city.population = 391170 AND city.name = 'Marikina'",
+      "pred_sql": "SELECT T1.Code FROM country AS T1 JOIN city AS T2 ON T1.Code = T2.CountryCode JOIN countrylanguage AS T3 ON T1.Code = T3.CountryCode WHERE T1.Name = 'Philippines' AND T1.HeadOfState = 'Gloria Macapagal-Arroyo' AND T1.LifeExpectancy >= 67.5 AND T2.Name = 'Marikina' AND T2.Population = 391170 AND T3.Language = 'Ilocano' AND T3.IsOfficial = 'F'",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.7
+    },
+    {
+      "uid": "94af7af9-fa06-447b-b5b5-f43667c1b8a1",
+      "question": "Which countries that have at least one city and at least one country language recorded have an independence year at most 1947.0, a country language with exactly 3.6 percent that is not official, a GNP old value at least 430572.0, and a government form equal to 'Federal Republic'?",
+      "gold_sql": "SELECT country.code FROM country\nJOIN city ON country.code = city.countrycode\nJOIN countrylanguage ON country.code = countrylanguage.countrycode\nWHERE country.indepyear <= 1947.0 AND countrylanguage.percentage = 3.6 AND country.gnpold >= 430572.0 AND country.governmentform = 'Federal Republic' AND countrylanguage.isofficial = 'F'",
+      "pred_sql": "SELECT T1.Code FROM country AS T1 JOIN city AS T2 ON T1.Code = T2.CountryCode JOIN countrylanguage AS T3 ON T1.Code = T3.CountryCode WHERE T1.IndepYear <= 1947.0 AND T3.Percentage = 3.6 AND T3.IsOfficial = 'F' AND T1.GNPOld >= 430572.0 AND T1.GovernmentForm = 'Federal Republic' GROUP BY T1.Code",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 11.38
+    },
+    {
+      "uid": "9a795f35-7ee7-4393-9243-9e7eea783ae0",
+      "question": "Which countries named United States in North America have a Federal Republic government, a population of exactly 278357000, a capital city with ID 3813, independence year at least 1776, and at least one non-official language spoken with cities of population at most 149473?",
+      "gold_sql": "SELECT country.code FROM country\nJOIN city ON country.code = city.countrycode\nJOIN countrylanguage ON country.code = countrylanguage.countrycode\nWHERE countrylanguage.isofficial = 'F' AND city.population <= 149473 AND country.population = 278357000 AND country.indepyear >= 1776.0 AND country.capital = 3813.0 AND country.governmentform = 'Federal Republic' AND country.continent = 'North America' AND country.name = 'United States'",
+      "pred_sql": "SELECT DISTINCT T1.Code FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode JOIN city AS T3 ON T1.Code = T3.CountryCode WHERE T1.Name = 'United States' AND T1.Continent = 'North America' AND T1.GovernmentForm = 'Federal Republic' AND T1.Population = 278357000 AND T1.Capital = 3813 AND T1.IndepYear >= 1776 AND T2.IsOfficial = 'F' AND T3.Population <= 149473",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 9.97
+    },
+    {
+      "uid": "b5296492-de00-4421-a651-8c6aa7ed1349",
+      "question": "Which countries located in the region of North America and on the continent of North America have at least one associated city and at least one associated language that is not official?",
+      "gold_sql": "SELECT country.code FROM country\nJOIN city ON country.code = city.countrycode\nJOIN countrylanguage ON country.code = countrylanguage.countrycode\nWHERE country.region = 'North America' AND countrylanguage.isofficial = 'F' AND country.continent = 'North America'",
+      "pred_sql": "SELECT DISTINCT T1.Code FROM country AS T1 INNER JOIN city AS T2 ON T1.Code = T2.CountryCode INNER JOIN countrylanguage AS T3 ON T1.Code = T3.CountryCode WHERE T1.Region = 'North America' AND T1.Continent = 'North America' AND T3.IsOfficial = 'F'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.19
+    },
+    {
+      "uid": "b7553e77-4b5c-452d-a85a-e1d9dd5fd791",
+      "question": "Which countries in Asia have a surface area of exactly 9572900.0, a head of state named Jiang Zemin, a GNP old value of at least 917719.0, where Chinese is spoken by exactly 92.0% of the population, and include a city in the Hubei district with a population of exactly 117264?",
+      "gold_sql": "SELECT country.code FROM country\nJOIN city ON country.code = city.countrycode\nJOIN countrylanguage ON country.code = countrylanguage.countrycode\nWHERE country.surfacearea = 9572900.0 AND countrylanguage.language = 'Chinese' AND city.district = 'Hubei' AND countrylanguage.percentage = 92.0 AND city.population = 117264 AND country.continent = 'Asia' AND country.gnpold >= 917719.0 AND country.headofstate = 'Jiang Zemin'",
+      "pred_sql": "SELECT T1.Code FROM country AS T1 JOIN city AS T2 ON T1.Code = T2.CountryCode JOIN countrylanguage AS T3 ON T1.Code = T3.CountryCode WHERE T1.Continent = 'Asia' AND T1.SurfaceArea = 9572900.0 AND T1.HeadOfState = 'Jiang Zemin' AND T1.GNPOld >= 917719.0 AND T3.Language = 'Chinese' AND T3.Percentage = 92.0 AND T2.District = 'Hubei' AND T2.Population = 117264",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.86
+    },
+    {
+      "uid": "cd803be8-af93-4383-ab44-59264945d3dc",
+      "question": "Which countries have a surface area of at least 9572900.0 and also have related city and countrylanguage records?",
+      "gold_sql": "SELECT country.code FROM country\nJOIN city ON country.code = city.countrycode\nJOIN countrylanguage ON country.code = countrylanguage.countrycode\nWHERE country.surfacearea >= 9572900.0",
+      "pred_sql": "SELECT T1.Code FROM country AS T1 JOIN city AS T2 ON T1.Code = T2.CountryCode JOIN countrylanguage AS T3 ON T1.Code = T3.CountryCode WHERE T1.SurfaceArea >= 9572900.0",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.52
+    },
+    {
+      "uid": "d79f10c7-453e-41fe-8281-f911478bdb87",
+      "question": "Which countries that have cities named 'Taizhou' with a population of at least 152442, and that have associated countrylanguage records, have a name exactly equal to 'China', a GNP old value at most 917719.0, a life expectancy at least 71.4, and an independence year at most -1523.0?",
+      "gold_sql": "SELECT country.code FROM country\nJOIN city ON country.code = city.countrycode\nJOIN countrylanguage ON country.code = countrylanguage.countrycode\nWHERE country.gnpold <= 917719.0 AND country.name = 'China' AND country.lifeexpectancy >= 71.4 AND country.indepyear <= -1523.0 AND city.name = 'Taizhou' AND city.population >= 152442",
+      "pred_sql": "SELECT T1.Code FROM country AS T1 JOIN city AS T2 ON T1.Code = T2.CountryCode JOIN countrylanguage AS T3 ON T1.Code = T3.CountryCode WHERE T1.Name = 'China' AND T1.GNPOld <= 917719.0 AND T1.LifeExpectancy >= 71.4 AND T1.IndepYear <= -1523.0 AND T2.Name = 'Taizhou' AND T2.Population >= 152442",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.95
+    },
+    {
+      "uid": "ee17565d-e5b5-4d51-bb3a-afe77eac9d40",
+      "question": "Which countries are located in the region 'Eastern Asia' and have at least one city as well as at least one countrylanguage associated with them?",
+      "gold_sql": "SELECT country.code FROM country\nJOIN city ON country.code = city.countrycode\nJOIN countrylanguage ON country.code = countrylanguage.countrycode\nWHERE country.region = 'Eastern Asia'",
+      "pred_sql": "SELECT DISTINCT T1.Code FROM country AS T1 JOIN city AS T2 ON T1.Code = T2.CountryCode JOIN countrylanguage AS T3 ON T1.Code = T3.CountryCode WHERE T1.Region = 'Eastern Asia'",
+      "strategy": "2iE",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.3
+    },
+    {
+      "uid": "fd290c25-693f-48ce-9507-1b0a07d50802",
+      "question": "Which countries have at most 78.3 life expectancy, exactly 371362.0 GNP, a government form of Constitutional Monarchy, have at least one city, and have at least one countrylanguage where isofficial is 'F'?",
+      "gold_sql": "SELECT country.code FROM country\nJOIN city ON country.code = city.countrycode\nJOIN countrylanguage ON country.code = countrylanguage.countrycode\nWHERE countrylanguage.isofficial = 'F' AND country.lifeexpectancy <= 78.3 AND country.gnp = 371362.0 AND country.governmentform = 'Constitutional Monarchy'",
+      "pred_sql": "SELECT DISTINCT T1.Code FROM country AS T1 JOIN city AS T2 ON T1.Code = T2.CountryCode JOIN countrylanguage AS T3 ON T1.Code = T3.CountryCode WHERE T1.LifeExpectancy <= 78.3 AND T1.GNP = 371362.0 AND T1.GovernmentForm = 'Constitutional Monarchy' AND T3.IsOfficial = 'F'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 4.41
+    }
+  ]
+}

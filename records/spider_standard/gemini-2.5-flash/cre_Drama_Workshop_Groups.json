@@ -1,0 +1,92 @@
+{
+  "db_id": "cre_Drama_Workshop_Groups",
+  "model": "gemini-2.5-flash",
+  "provider": "gemini",
+  "tag": "gemini-2.5-flash",
+  "n": 6,
+  "n_correct": 6,
+  "accuracy": 1.0,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-04T11:04:11.853557+00:00",
+  "records": [
+    {
+      "uid": "00080ec189ae648b",
+      "question": "Tell me the name of the most pricy product.",
+      "gold_sql": "SELECT Product_Name FROM PRODUCTS ORDER BY Product_Price DESC LIMIT 1",
+      "pred_sql": "SELECT Product_Name FROM Products ORDER BY Product_Price DESC LIMIT 1",
+      "strategy": null,
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.55,
+      "row_f1": 1.0,
+      "correct_multiset": true
+    },
+    {
+      "uid": "0dd88ebf6db49b5d",
+      "question": "What are the order details of the products with price higher than 2000?",
+      "gold_sql": "SELECT T1.Other_Item_Details FROM ORDER_ITEMS AS T1 JOIN Products AS T2 ON T1.Product_ID  =  T2.Product_ID WHERE T2.Product_price  >  2000",
+      "pred_sql": "SELECT T1.Other_Item_Details FROM Order_Items AS T1 INNER JOIN Products AS T2 ON T1.Product_ID = T2.Product_ID WHERE T2.Product_Price > 2000",
+      "strategy": null,
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.63,
+      "row_f1": 1.0,
+      "correct_multiset": true
+    },
+    {
+      "uid": "8373ca83096340f0",
+      "question": "Sort the names of products in ascending order of their price.",
+      "gold_sql": "SELECT Product_Name FROM Products ORDER BY Product_Price ASC",
+      "pred_sql": "SELECT Product_Name FROM Products ORDER BY Product_Price ASC",
+      "strategy": null,
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.19,
+      "row_f1": 1.0,
+      "correct_multiset": true
+    },
+    {
+      "uid": "88eb4f26159f0c9b",
+      "question": "List all product names in ascending order of price.",
+      "gold_sql": "SELECT Product_Name FROM Products ORDER BY Product_Price ASC",
+      "pred_sql": "SELECT Product_Name FROM Products ORDER BY Product_Price ASC",
+      "strategy": null,
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.35,
+      "row_f1": 1.0,
+      "correct_multiset": true
+    },
+    {
+      "uid": "ace2abd185800b33",
+      "question": "What are the names of the workshop groups that have bookings with status code \"stop\"?",
+      "gold_sql": "SELECT T2.Store_Name FROM Bookings AS T1 JOIN Drama_Workshop_Groups AS T2 ON T1.Workshop_Group_ID  =  T2.Workshop_Group_ID WHERE T1.Status_Code  =  \"stop\"",
+      "pred_sql": "SELECT T2.Store_Name FROM Bookings AS T1 INNER JOIN Drama_Workshop_Groups AS T2 ON T1.Workshop_Group_ID = T2.Workshop_Group_ID WHERE T1.Status_Code = 'stop'",
+      "strategy": null,
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.28,
+      "row_f1": 1.0,
+      "correct_multiset": true
+    },
+    {
+      "uid": "dd4f2bfc72f5d9ae",
+      "question": "Show all the Store_Name of drama workshop groups.",
+      "gold_sql": "SELECT Store_Name FROM Drama_Workshop_Groups",
+      "pred_sql": "SELECT Store_Name FROM Drama_Workshop_Groups",
+      "strategy": null,
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.45,
+      "row_f1": 1.0,
+      "correct_multiset": true
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "db_id": "department_store",
+  "model": "gemini-2.5-flash",
+  "provider": "gemini",
+  "tag": "gemini-2.5-flash",
+  "n": 12,
+  "n_correct": 10,
+  "accuracy": 0.8333333333333334,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-05T06:29:49.269896+00:00",
+  "records": [
+    {
+      "uid": "1c2ba49a-4ebb-4c1b-93e1-10f98f310abd",
+      "question": "Which suppliers have supplied products since 2017-10-14 19:15:37 where the total amount purchased is exactly 15752.45?",
+      "gold_sql": "SELECT suppliers.supplier_id FROM suppliers\nJOIN supplier_addresses ON suppliers.supplier_id = supplier_addresses.supplier_id\nJOIN product_suppliers ON suppliers.supplier_id = product_suppliers.supplier_id\nWHERE product_suppliers.date_supplied_from >= '2017-10-14 19:15:37' AND product_suppliers.total_amount_purchased = '15752.45'",
+      "pred_sql": "SELECT T1.supplier_id FROM Suppliers AS T1 INNER JOIN Product_Suppliers AS T2 ON T1.supplier_id = T2.supplier_id WHERE T2.date_supplied_from >= '2017-10-14 19:15:37' AND T2.total_amount_purchased = '15752.45'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.98
+    },
+    {
+      "uid": "21cd46a0-572a-4053-8b74-573cfb30edad",
+      "question": "What suppliers named Tesco have the phone number 287-071-1153x254, with addresses effective on or after 2008-11-22 12:01:25 and valid at least until 2018-03-02 19:50:22, and who supplied products from at most 2017-07-13 15:02:24 to exactly 2018-03-24 23:01:03 with total amounts purchased exactly 31862.59 and total value purchased at least 76992.42?",
+      "gold_sql": "SELECT suppliers.supplier_id FROM suppliers\nJOIN supplier_addresses ON suppliers.supplier_id = supplier_addresses.supplier_id\nJOIN product_suppliers ON suppliers.supplier_id = product_suppliers.supplier_id\nWHERE supplier_addresses.date_from >= '2008-11-22 12:01:25' AND supplier_addresses.date_to >= '2018-03-02 19:50:22' AND suppliers.supplier_phone = '287-071-1153x254' AND product_suppliers.date_supplied_to = '2018-03-24 23:01:03' AND product_suppliers.total_amount_purchased = '31862.59' AND suppliers.supplier_name = 'Tesco' AND product_suppliers.total_value_purchased >= 76992.42 AND product_suppliers.date_supplied_from <= '2017-07-13 15:02:24'",
+      "pred_sql": "SELECT T1.supplier_id FROM Suppliers AS T1 JOIN Supplier_Addresses AS T2 ON T1.supplier_id = T2.supplier_id JOIN Product_Suppliers AS T3 ON T1.supplier_id = T3.supplier_id WHERE T1.supplier_name = 'Tesco' AND T1.supplier_phone = '287-071-1153x254' AND T2.date_from >= '2008-11-22 12:01:25' AND T2.date_to <= '2018-03-02 19:50:22' AND T3.date_supplied_from <= '2017-07-13 15:02:24' AND T3.date_supplied_to = '2018-03-24 23:01:03' AND T3.total_amount_purchased = '31862.59' AND T3.total_value_purchased >= 76992.42",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.87
+    },
+    {
+      "uid": "2be68591-2202-4c34-baa8-d9dd16c4aab9",
+      "question": "Which suppliers named AB Store supplied products on or before 2017-06-25 14:59:40?",
+      "gold_sql": "SELECT suppliers.supplier_id FROM suppliers\nJOIN supplier_addresses ON suppliers.supplier_id = supplier_addresses.supplier_id\nJOIN product_suppliers ON suppliers.supplier_id = product_suppliers.supplier_id\nWHERE suppliers.supplier_name = 'AB Store' AND product_suppliers.date_supplied_from <= '2017-06-25 14:59:40'",
+      "pred_sql": "SELECT T1.supplier_id FROM Suppliers AS T1 INNER JOIN Product_Suppliers AS T2 ON T1.supplier_id = T2.supplier_id WHERE T1.supplier_name = 'AB Store' AND T2.date_supplied_from <= '2017-06-25 14:59:40'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.8
+    },
+    {
+      "uid": "3878670e-8e99-4f44-a32f-c4a0352b62b9",
+      "question": "Who are the suppliers named Audi with phone number 1-432-960-2402x1734, whose address dates from exactly 2016-09-22 16:41:31 to 2018-03-14 20:06:37 and total value purchased is exactly 29836.26?",
+      "gold_sql": "SELECT suppliers.supplier_id FROM suppliers\nJOIN supplier_addresses ON suppliers.supplier_id = supplier_addresses.supplier_id\nJOIN product_suppliers ON suppliers.supplier_id = product_suppliers.supplier_id\nWHERE supplier_addresses.date_from = '2016-09-22 16:41:31' AND suppliers.supplier_phone = '1-432-960-2402x1734' AND suppliers.supplier_name = 'Audi' AND product_suppliers.total_value_purchased = 29836.26 AND supplier_addresses.date_to = '2018-03-14 20:06:37'",
+      "pred_sql": "SELECT T1.supplier_id FROM Suppliers AS T1 JOIN Supplier_Addresses AS T2 ON T1.supplier_id = T2.supplier_id JOIN Product_Suppliers AS T3 ON T1.supplier_id = T3.supplier_id WHERE T1.supplier_name = 'Audi' AND T1.supplier_phone = '1-432-960-2402x1734' AND T2.date_from = '2016-09-22 16:41:31' AND T2.date_to = '2018-03-14 20:06:37' AND T3.total_value_purchased = 29836.26",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.89
+    },
+    {
+      "uid": "49461f1c-54b2-4daa-9e55-b337c79c0cd7",
+      "question": "Which suppliers have the phone number 287-071-1153x254 and have purchased products valued at least 76992.42?",
+      "gold_sql": "SELECT suppliers.supplier_id FROM suppliers\nJOIN supplier_addresses ON suppliers.supplier_id = supplier_addresses.supplier_id\nJOIN product_suppliers ON suppliers.supplier_id = product_suppliers.supplier_id\nWHERE suppliers.supplier_phone = '287-071-1153x254' AND product_suppliers.total_value_purchased >= 76992.42",
+      "pred_sql": "SELECT T1.supplier_id FROM Suppliers AS T1 INNER JOIN Product_Suppliers AS T2 ON T1.supplier_id = T2.supplier_id WHERE T1.supplier_phone = '287-071-1153x254' AND T2.total_value_purchased >= 76992.42",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.45
+    },
+    {
+      "uid": "4d8eef3e-5d54-4b87-be49-b19f68cc0c3e",
+      "question": "Which suppliers named Tesco have the phone number 287-071-1153x254 and started supplying products on or after 2017-06-19 00:49:05?",
+      "gold_sql": "SELECT suppliers.supplier_id FROM suppliers\nJOIN supplier_addresses ON suppliers.supplier_id = supplier_addresses.supplier_id\nJOIN product_suppliers ON suppliers.supplier_id = product_suppliers.supplier_id\nWHERE suppliers.supplier_phone = '287-071-1153x254' AND product_suppliers.date_supplied_from >= '2017-06-19 00:49:05' AND suppliers.supplier_name = 'Tesco'",
+      "pred_sql": "SELECT T1.supplier_id FROM Suppliers AS T1 JOIN Product_Suppliers AS T2 ON T1.supplier_id = T2.supplier_id WHERE T1.supplier_name = 'Tesco' AND T1.supplier_phone = '287-071-1153x254' AND T2.date_supplied_from >= '2017-06-19 00:49:05'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.07
+    },
+    {
+      "uid": "5dab6f35-651f-4c10-bbd0-3d4a2954b9e0",
+      "question": "Which suppliers named Tesco with phone number 287-071-1153x254 have purchased a total amount of exactly 89366.05, supplied products on or after 2017-06-19 00:49:05, and have addresses dated exactly 2008-11-22 12:01:25 with total value purchased at most 36014.6?",
+      "gold_sql": "SELECT suppliers.supplier_id FROM suppliers\nJOIN supplier_addresses ON suppliers.supplier_id = supplier_addresses.supplier_id\nJOIN product_suppliers ON suppliers.supplier_id = product_suppliers.supplier_id\nWHERE product_suppliers.total_value_purchased <= 36014.6 AND supplier_addresses.date_from = '2008-11-22 12:01:25' AND product_suppliers.total_amount_purchased = '89366.05' AND suppliers.supplier_name = 'Tesco' AND suppliers.supplier_phone = '287-071-1153x254' AND product_suppliers.date_supplied_from >= '2017-06-19 00:49:05'",
+      "pred_sql": "SELECT T1.supplier_id FROM Suppliers AS T1 JOIN Product_Suppliers AS T2 ON T1.supplier_id = T2.supplier_id JOIN Supplier_Addresses AS T3 ON T1.supplier_id = T3.supplier_id WHERE T1.supplier_name = 'Tesco' AND T1.supplier_phone = '287-071-1153x254' AND T2.total_amount_purchased = '89366.05' AND T2.date_supplied_from >= '2017-06-19 00:49:05' AND T3.date_from = '2008-11-22 12:01:25' AND T2.total_value_purchased <= 36014.6",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.95
+    },
+    {
+      "uid": "9e1cdf2f-977d-4e9b-9fab-80c735d7be1b",
+      "question": "Which suppliers have purchased products valued at least 7273.74 and have associated addresses?",
+      "gold_sql": "SELECT suppliers.supplier_id FROM suppliers\nJOIN supplier_addresses ON suppliers.supplier_id = supplier_addresses.supplier_id\nJOIN product_suppliers ON suppliers.supplier_id = product_suppliers.supplier_id\nWHERE product_suppliers.total_value_purchased >= 7273.74",
+      "pred_sql": "SELECT DISTINCT T1.supplier_id FROM Suppliers AS T1 JOIN Product_Suppliers AS T2 ON T1.supplier_id = T2.supplier_id JOIN Supplier_Addresses AS T3 ON T1.supplier_id = T3.supplier_id WHERE T2.total_value_purchased >= 7273.74",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.63
+    },
+    {
+      "uid": "bbe6fae7-80ae-491c-947c-a765760ed962",
+      "question": "Which suppliers named AB Store with phone number 1-483-283-4742 have purchased products worth at most 48100.23, with addresses since 2015-03-16 19:30:29 and supplies since 2018-03-23 19:21:12?",
+      "gold_sql": "SELECT suppliers.supplier_id FROM suppliers\nJOIN supplier_addresses ON suppliers.supplier_id = supplier_addresses.supplier_id\nJOIN product_suppliers ON suppliers.supplier_id = product_suppliers.supplier_id\nWHERE product_suppliers.total_value_purchased <= 48100.23 AND suppliers.supplier_name = 'AB Store' AND supplier_addresses.date_from >= '2015-03-16 19:30:29' AND product_suppliers.date_supplied_to >= '2018-03-23 19:21:12' AND suppliers.supplier_phone = '1-483-283-4742'",
+      "pred_sql": "SELECT DISTINCT T1.supplier_id FROM Suppliers AS T1 JOIN Product_Suppliers AS T2 ON T1.supplier_id = T2.supplier_id JOIN Supplier_Addresses AS T3 ON T1.supplier_id = T3.supplier_id WHERE T1.supplier_name = 'AB Store' AND T1.supplier_phone = '1-483-283-4742' AND T2.total_value_purchased <= 48100.23 AND T3.date_from >= '2015-03-16 19:30:29' AND T2.date_supplied_from >= '2018-03-23 19:21:12'",
+      "strategy": "2iM",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 6.75
+    },
+    {
+      "uid": "d0890fb9-134f-49fe-a0d3-ea87a85b647f",
+      "question": "Which suppliers have a phone number exactly 287-071-1153x254, supplier addresses starting exactly on 2008-11-22 12:01:25 and ending at most on 2018-03-02 19:50:22, and supplied products from exactly 2017-06-19 00:49:05 to 2018-03-24 19:29:18 with a total amount purchased of 89366.05 and a total value purchased of at least 36014.6?",
+      "gold_sql": "SELECT suppliers.supplier_id FROM suppliers\nJOIN supplier_addresses ON suppliers.supplier_id = supplier_addresses.supplier_id\nJOIN product_suppliers ON suppliers.supplier_id = product_suppliers.supplier_id\nWHERE supplier_addresses.date_to <= '2018-03-02 19:50:22' AND supplier_addresses.date_from = '2008-11-22 12:01:25' AND suppliers.supplier_phone = '287-071-1153x254' AND product_suppliers.date_supplied_from = '2017-06-19 00:49:05' AND product_suppliers.date_supplied_to = '2018-03-24 19:29:18' AND product_suppliers.total_amount_purchased = '89366.05' AND product_suppliers.total_value_purchased >= 36014.6",
+      "pred_sql": "SELECT T1.supplier_id FROM Suppliers AS T1 JOIN Supplier_Addresses AS T2 ON T1.supplier_id = T2.supplier_id JOIN Product_Suppliers AS T3 ON T1.supplier_id = T3.supplier_id WHERE T1.supplier_phone = '287-071-1153x254' AND T2.date_from = '2008-11-22 12:01:25' AND T2.date_to <= '2018-03-02 19:50:22' AND T3.date_supplied_from = '2017-06-19 00:49:05' AND T3.date_supplied_to = '2018-03-24 19:29:18' AND T3.total_amount_purchased = '89366.05' AND T3.total_value_purchased >= 36014.6",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 4.69
+    },
+    {
+      "uid": "d90e07c1-f137-4ffd-a8bd-166e08c804f2",
+      "question": "Who are the suppliers named AB Store with addresses starting exactly on 2015-03-16 19:30:29 and ending no less than 2018-03-24 00:14:45, who supplied products from exactly 2017-06-25 14:59:40 to exactly 2018-03-24 12:27:13 with a total amount purchased of exactly 83873.58 and total value purchased at most 99049.01?",
+      "gold_sql": "SELECT suppliers.supplier_id FROM suppliers\nJOIN supplier_addresses ON suppliers.supplier_id = supplier_addresses.supplier_id\nJOIN product_suppliers ON suppliers.supplier_id = product_suppliers.supplier_id\nWHERE supplier_addresses.date_from = '2015-03-16 19:30:29' AND product_suppliers.date_supplied_to = '2018-03-24 12:27:13' AND product_suppliers.total_value_purchased <= 99049.01 AND product_suppliers.total_amount_purchased = '83873.58' AND supplier_addresses.date_to >= '2018-03-24 00:14:45' AND product_suppliers.date_supplied_from = '2017-06-25 14:59:40' AND suppliers.supplier_name = 'AB Store'",
+      "pred_sql": "SELECT T1.supplier_id FROM Suppliers AS T1 JOIN Supplier_Addresses AS T2 ON T1.supplier_id = T2.supplier_id JOIN Product_Suppliers AS T3 ON T1.supplier_id = T3.supplier_id WHERE T1.supplier_name = 'AB Store' AND T2.date_from = '2015-03-16 19:30:29' AND T2.date_to >= '2018-03-24 00:14:45' AND T3.date_supplied_from = '2017-06-25 14:59:40' AND T3.date_supplied_to = '2018-03-24 12:27:13' AND T3.total_amount_purchased = '83873.58' AND T3.total_value_purchased <= 99049.01",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.7
+    },
+    {
+      "uid": "e9ed0eb0-8f0a-4c78-a16d-955ade9c46e7",
+      "question": "What suppliers named AB Store have the phone number 1-483-283-4742, purchased exactly 85922.86 in products, and whose address was valid on or before 2015-03-16 19:30:29 until exactly 2018-03-24 00:14:45?",
+      "gold_sql": "SELECT suppliers.supplier_id FROM suppliers\nJOIN supplier_addresses ON suppliers.supplier_id = supplier_addresses.supplier_id\nJOIN product_suppliers ON suppliers.supplier_id = product_suppliers.supplier_id\nWHERE suppliers.supplier_name = 'AB Store' AND supplier_addresses.date_from <= '2015-03-16 19:30:29' AND product_suppliers.total_amount_purchased = '85922.86' AND supplier_addresses.date_to = '2018-03-24 00:14:45' AND suppliers.supplier_phone = '1-483-283-4742'",
+      "pred_sql": "SELECT T1.supplier_id FROM Suppliers AS T1 JOIN Product_Suppliers AS T2 ON T1.supplier_id = T2.supplier_id JOIN Supplier_Addresses AS T3 ON T1.supplier_id = T3.supplier_id WHERE T1.supplier_name = 'AB Store' AND T1.supplier_phone = '1-483-283-4742' AND T2.total_value_purchased = 85922.86 AND T3.date_from <= '2015-03-16 19:30:29' AND T3.date_to = '2018-03-24 00:14:45'",
+      "strategy": "2iM",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.24
+    }
+  ]
+}

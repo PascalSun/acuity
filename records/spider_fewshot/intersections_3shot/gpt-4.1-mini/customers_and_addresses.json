@@ -1,0 +1,212 @@
+{
+  "db_id": "customers_and_addresses",
+  "model": "gpt-4.1-mini",
+  "provider": "openai",
+  "tag": "gpt-4.1-mini",
+  "n": 18,
+  "n_correct": 11,
+  "accuracy": 0.6111111111111112,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-05T06:43:04.887506+00:00",
+  "records": [
+    {
+      "uid": "16379fb2-4ae4-4b63-a274-ada5d688abd6",
+      "question": "Who are the customers who pay with Cash, have a Residential address, became customers on or before 2018-03-22 18:09:09, and have an active Cell contact number exactly 495-168-9662 since at least 2018-03-19 06:34:34?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_contact_channels ON customers.customer_id = customer_contact_channels.customer_id\nWHERE customer_contact_channels.contact_number = '495-168-9662' AND customers.date_became_customer <= '2018-03-22 18:09:09' AND customer_addresses.address_type = 'Residential' AND customer_contact_channels.active_to_date >= '2018-03-19 06:34:34' AND customers.payment_method = 'Cash' AND customer_contact_channels.channel_code = 'Cell'",
+      "pred_sql": "SELECT Customers.customer_id\nFROM Customers\nJOIN Customer_Addresses ON Customers.customer_id = Customer_Addresses.customer_id\nJOIN Customer_Contact_Channels ON Customers.customer_id = Customer_Contact_Channels.customer_id\nWHERE Customers.payment_method = 'Cash'\n  AND Customer_Addresses.address_type = 'Residential'\n  AND Customers.date_became_customer <= '2018-03-22 18:09:09'\n  AND Customer_Contact_Channels.channel_code = 'Cell'\n  AND Customer_Contact_Channels.contact_number = '495-168-9662'\n  AND Customer_Contact_Channels.active_from_date <= '2018-03-19 06:34:34'",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.21
+    },
+    {
+      "uid": "1a2b5835-2194-4152-89b0-45735e303680",
+      "question": "Which customers have contact channels active on or after 2018-03-19 06:34:34 and also have addresses and orders associated with them?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_contact_channels ON customers.customer_id = customer_contact_channels.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nWHERE customer_contact_channels.active_to_date >= '2018-03-19 06:34:34'",
+      "pred_sql": "SELECT DISTINCT Customers.customer_id\nFROM Customers\nJOIN Customer_Contact_Channels ON Customers.customer_id = Customer_Contact_Channels.customer_id\nJOIN Customer_Addresses ON Customers.customer_id = Customer_Addresses.customer_id\nJOIN Customer_Orders ON Customers.customer_id = Customer_Orders.customer_id\nWHERE Customer_Contact_Channels.active_to_date IS NULL OR Customer_Contact_Channels.active_to_date >= '2018-03-19 06:34:34'\nAND Customer_Contact_Channels.active_from_date <= '2018-03-19 06:34:34' OR Customer_Contact_Channels.active_from_date >= '2018-03-19 06:34:34'",
+      "strategy": "3iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.91
+    },
+    {
+      "uid": "286853f8-fdee-4ba1-8b4a-89b76136544c",
+      "question": "Which customers had an address that ended exactly on 1977-12-07 13:55:11?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_contact_channels ON customers.customer_id = customer_contact_channels.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nWHERE customer_addresses.date_address_to = '1977-12-07 13:55:11'",
+      "pred_sql": "SELECT DISTINCT Customers.customer_id FROM Customers\nJOIN Customer_Addresses ON Customers.customer_id = Customer_Addresses.customer_id\nWHERE Customer_Addresses.date_address_to = '1977-12-07 13:55:11'",
+      "strategy": "3iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.04
+    },
+    {
+      "uid": "28847e6b-abd0-43ed-a758-26b66b0575bd",
+      "question": "Which customers became customers on or after 2018-03-22 18:09:09, have an address starting exactly on 1986-09-12 22:07:06 that lasted at least until 2003-11-08 12:14:09, and use Cell as their contact channel?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_contact_channels ON customers.customer_id = customer_contact_channels.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nWHERE customers.date_became_customer >= '2018-03-22 18:09:09' AND customer_addresses.date_address_from = '1986-09-12 22:07:06' AND customer_contact_channels.channel_code = 'Cell' AND customer_addresses.date_address_to >= '2003-11-08 12:14:09'",
+      "pred_sql": "SELECT DISTINCT Customers.customer_id FROM Customers\nJOIN Customer_Addresses ON Customers.customer_id = Customer_Addresses.customer_id\nJOIN Customer_Contact_Channels ON Customers.customer_id = Customer_Contact_Channels.customer_id\nWHERE Customers.date_became_customer >= '2018-03-22 18:09:09'\nAND Customer_Addresses.date_address_from = '1986-09-12 22:07:06'\nAND (Customer_Addresses.date_address_to IS NULL OR Customer_Addresses.date_address_to >= '2003-11-08 12:14:09')\nAND Customer_Contact_Channels.channel_code = 'Cell'",
+      "strategy": "3iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.96
+    },
+    {
+      "uid": "3975d7dc-357e-4950-8187-46c53de5df86",
+      "question": "Which customers named Kitty Padberg III became customers on 2018-03-22 18:09:09, have a Residential address valid from at most 1986-09-12 22:07:06 to at least 2003-11-08 12:14:09, placed orders on or before 2018-03-16 03:16:57, and had contact channels active exactly between 2017-12-06 15:25:33 and 2018-03-19 06:34:34?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_contact_channels ON customers.customer_id = customer_contact_channels.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nWHERE customer_addresses.date_address_to >= '2003-11-08 12:14:09' AND customer_addresses.date_address_from <= '1986-09-12 22:07:06' AND customer_addresses.address_type = 'Residential' AND customer_orders.order_date <= '2018-03-16 03:16:57' AND customer_contact_channels.active_to_date = '2018-03-19 06:34:34' AND customer_contact_channels.active_from_date = '2017-12-06 15:25:33' AND customers.customer_name = 'Kitty Padberg III' AND customers.date_became_customer = '2018-03-22 18:09:09'",
+      "pred_sql": "SELECT Customers.customer_id FROM Customers\nJOIN Customer_Addresses ON Customers.customer_id = Customer_Addresses.customer_id\nJOIN Customer_Orders ON Customers.customer_id = Customer_Orders.customer_id\nJOIN Customer_Contact_Channels ON Customers.customer_id = Customer_Contact_Channels.customer_id\nWHERE Customers.customer_name = 'Kitty Padberg III'\nAND Customers.date_became_customer = '2018-03-22 18:09:09'\nAND Customer_Addresses.address_type = 'Residential'\nAND Customer_Addresses.date_address_from <= '1986-09-12 22:07:06'\nAND (Customer_Addresses.date_address_to IS NULL OR Customer_Addresses.date_address_to >= '2003-11-08 12:14:09')\nAND Customer_Orders.order_date <= '2018-03-16 03:16:57'\nAND Customer_Contact_Channels.active_from_date = '2017-12-06 15:25:33'\nAND Customer_Contact_Channels.active_to_date = '2018-03-19 06:34:34'",
+      "strategy": "3iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.35
+    },
+    {
+      "uid": "3ca1f092-c441-46b3-b02c-c2e9271b570b",
+      "question": "Which customers named Kitty Padberg III paid with Cash and placed an order with the details exactly Second time?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nWHERE customers.customer_name = 'Kitty Padberg III' AND customer_orders.order_details = 'Second time' AND customers.payment_method = 'Cash'",
+      "pred_sql": "SELECT Customers.customer_id FROM Customers\nJOIN Customer_Orders ON Customers.customer_id = Customer_Orders.customer_id\nWHERE Customers.customer_name = 'Kitty Padberg III' AND Customers.payment_method = 'Cash' AND Customer_Orders.order_details = 'Second time'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.23
+    },
+    {
+      "uid": "4b1741a8-6c8b-4610-b2af-9d65afb32a1d",
+      "question": "Which customers became customers on or after 2018-03-22 18:09:09, have an address dated exactly 1979-01-26 17:55:38, use Cell as their contact channel, and placed orders with status Delivered on or after 2018-03-06 12:31:35?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_contact_channels ON customers.customer_id = customer_contact_channels.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nWHERE customer_addresses.date_address_from = '1979-01-26 17:55:38' AND customer_orders.order_status = 'Delivered' AND customer_contact_channels.channel_code = 'Cell' AND customers.date_became_customer >= '2018-03-22 18:09:09' AND customer_orders.order_date >= '2018-03-06 12:31:35'",
+      "pred_sql": "SELECT DISTINCT Customers.customer_id FROM Customers\nJOIN Customer_Addresses ON Customers.customer_id = Customer_Addresses.customer_id\nJOIN Customer_Contact_Channels ON Customers.customer_id = Customer_Contact_Channels.customer_id\nJOIN Customer_Orders ON Customers.customer_id = Customer_Orders.customer_id\nWHERE Customers.date_became_customer >= '2018-03-22 18:09:09'\nAND Customer_Addresses.date_address_from = '1979-01-26 17:55:38'\nAND Customer_Contact_Channels.channel_code = 'Cell'\nAND Customer_Orders.order_status = 'Delivered'\nAND Customer_Orders.order_date >= '2018-03-06 12:31:35'",
+      "strategy": "3iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.77
+    },
+    {
+      "uid": "4d2e1f33-9972-441d-93b6-ea60c2a37583",
+      "question": "Which customers named Kitty Padberg III, who pay with Cash and became customers exactly on 2018-03-22 18:09:09, have a residential address valid from at most 1986-09-12 22:07:06 to exactly 2003-11-08 12:14:09, and have contact channels active on or before 2017-06-21 06:41:19 until exactly 2018-03-15 06:00:34?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_contact_channels ON customers.customer_id = customer_contact_channels.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nWHERE customer_contact_channels.active_from_date <= '2017-06-21 06:41:19' AND customer_contact_channels.active_to_date = '2018-03-15 06:00:34' AND customers.date_became_customer = '2018-03-22 18:09:09' AND customer_addresses.date_address_from <= '1986-09-12 22:07:06' AND customers.customer_name = 'Kitty Padberg III' AND customers.payment_method = 'Cash' AND customer_addresses.date_address_to = '2003-11-08 12:14:09' AND customer_addresses.address_type = 'Residential'",
+      "pred_sql": "SELECT Customers.customer_id FROM Customers\nJOIN Customer_Addresses ON Customers.customer_id = Customer_Addresses.customer_id\nJOIN Customer_Contact_Channels ON Customers.customer_id = Customer_Contact_Channels.customer_id\nWHERE Customers.customer_name = 'Kitty Padberg III'\n  AND Customers.payment_method = 'Cash'\n  AND Customers.date_became_customer = '2018-03-22 18:09:09'\n  AND Customer_Addresses.address_type = 'residential'\n  AND Customer_Addresses.date_address_from <= '1986-09-12 22:07:06'\n  AND Customer_Addresses.date_address_to = '2003-11-08 12:14:09'\n  AND Customer_Contact_Channels.active_from_date <= '2017-06-21 06:41:19'\n  AND Customer_Contact_Channels.active_to_date = '2018-03-15 06:00:34'",
+      "strategy": "3iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.04
+    },
+    {
+      "uid": "68bfb891-4b81-43c2-9d8a-0861e2f7fd39",
+      "question": "Who are the customers named Kitty Padberg III that pay with Cash, have the contact number 495-168-9662 active on 2017-12-06 15:25:33, and placed cancelled orders on or before 2018-03-23 04:39:50?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_contact_channels ON customers.customer_id = customer_contact_channels.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nWHERE customer_contact_channels.contact_number = '495-168-9662' AND customer_contact_channels.active_from_date = '2017-12-06 15:25:33' AND customer_orders.order_date <= '2018-03-23 04:39:50' AND customers.customer_name = 'Kitty Padberg III' AND customer_orders.order_status = 'Cancelled' AND customers.payment_method = 'Cash'",
+      "pred_sql": "SELECT DISTINCT Customers.customer_id\nFROM Customers\nJOIN Customer_Contact_Channels ON Customers.customer_id = Customer_Contact_Channels.customer_id\nJOIN Customer_Orders ON Customers.customer_id = Customer_Orders.customer_id\nWHERE Customers.customer_name = 'Kitty Padberg III'\n  AND Customers.payment_method = 'Cash'\n  AND Customer_Contact_Channels.contact_number = '495-168-9662'\n  AND Customer_Contact_Channels.active_from_date <= '2017-12-06 15:25:33'\n  AND (Customer_Contact_Channels.active_to_date IS NULL OR Customer_Contact_Channels.active_to_date >= '2017-12-06 15:25:33')\n  AND Customer_Orders.order_status = 'cancelled'\n  AND Customer_Orders.order_date <= '2018-03-23 04:39:50'",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.6
+    },
+    {
+      "uid": "70662ccc-36c0-4a9e-9e43-ed41431d6988",
+      "question": "Which customers became customers on or before 2018-03-08 01:17:31, have a residential address that ended exactly on 2010-05-08 10:00:17, and have a contact number 542.983.0224 active at most until 2018-03-15 02:34:01?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_contact_channels ON customers.customer_id = customer_contact_channels.customer_id\nWHERE customer_addresses.date_address_to = '2010-05-08 10:00:17' AND customer_addresses.address_type = 'Residential' AND customer_contact_channels.active_to_date <= '2018-03-15 02:34:01' AND customer_contact_channels.contact_number = '542.983.0224' AND customers.date_became_customer <= '2018-03-08 01:17:31'",
+      "pred_sql": "SELECT Customers.customer_id FROM Customers\nJOIN Customer_Addresses ON Customers.customer_id = Customer_Addresses.customer_id\nJOIN Customer_Contact_Channels ON Customers.customer_id = Customer_Contact_Channels.customer_id\nWHERE Customers.date_became_customer <= '2018-03-08 01:17:31'\nAND Customer_Addresses.address_type = 'residential'\nAND Customer_Addresses.date_address_to = '2010-05-08 10:00:17'\nAND Customer_Contact_Channels.contact_number = '542.983.0224'\nAND Customer_Contact_Channels.active_to_date <= '2018-03-15 02:34:01'",
+      "strategy": "2iM",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.89
+    },
+    {
+      "uid": "7767a4fa-1670-40c0-98f9-29966833b282",
+      "question": "Which customers named Kitty Padberg III, who became customers on or before 2018-03-22 18:09:09, use Cash as their payment method and have a Cell contact number exactly 495-168-9662?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_contact_channels ON customers.customer_id = customer_contact_channels.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nWHERE customers.payment_method = 'Cash' AND customer_contact_channels.contact_number = '495-168-9662' AND customers.date_became_customer <= '2018-03-22 18:09:09' AND customers.customer_name = 'Kitty Padberg III' AND customer_contact_channels.channel_code = 'Cell'",
+      "pred_sql": "SELECT Customers.customer_id FROM Customers\nJOIN Customer_Contact_Channels ON Customers.customer_id = Customer_Contact_Channels.customer_id\nWHERE Customers.customer_name = 'Kitty Padberg III'\nAND Customers.date_became_customer <= '2018-03-22 18:09:09'\nAND Customers.payment_method = 'Cash'\nAND Customer_Contact_Channels.channel_code = 'Cell'\nAND Customer_Contact_Channels.contact_number = '495-168-9662'",
+      "strategy": "3iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.44
+    },
+    {
+      "uid": "90ce6e18-7dfc-4daf-ac5e-195084999a23",
+      "question": "Who are the customers named Prof. Ibrahim Bashirian who pay with Cash, became customers on or before 2018-03-15 02:54:27, have a Billing address, and use a Handheld contact channel with number 1-687-190-8968x63811 active on or before 2018-03-04 13:35:57?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_contact_channels ON customers.customer_id = customer_contact_channels.customer_id\nWHERE customers.payment_method = 'Cash' AND customer_contact_channels.channel_code = 'Handheld' AND customer_contact_channels.contact_number = '1-687-190-8968x63811' AND customers.date_became_customer <= '2018-03-15 02:54:27' AND customer_contact_channels.active_to_date <= '2018-03-04 13:35:57' AND customer_addresses.address_type = 'Billing' AND customers.customer_name = 'Prof. Ibrahim Bashirian'",
+      "pred_sql": "SELECT c.customer_id FROM Customers c\nJOIN Customer_Addresses ca ON c.customer_id = ca.customer_id\nJOIN Customer_Contact_Channels cc ON c.customer_id = cc.customer_id\nWHERE c.customer_name = 'Prof. Ibrahim Bashirian'\n  AND c.payment_method = 'Cash'\n  AND c.date_became_customer <= '2018-03-15 02:54:27'\n  AND ca.address_type = 'Billing'\n  AND cc.channel_code = 'Handheld'\n  AND cc.contact_number = '1-687-190-8968x63811'\n  AND cc.active_from_date <= '2018-03-04 13:35:57'",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.29
+    },
+    {
+      "uid": "abcde4fa-73af-4083-b2cf-c0de631bcafd",
+      "question": "Which customers have the contact number exactly 496-074-8589x5477?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_contact_channels ON customers.customer_id = customer_contact_channels.customer_id\nWHERE customer_contact_channels.contact_number = '496-074-8589x5477'",
+      "pred_sql": "SELECT Customers.customer_id FROM Customers\nJOIN Customer_Contact_Channels ON Customers.customer_id = Customer_Contact_Channels.customer_id\nWHERE Customer_Contact_Channels.contact_number = '496-074-8589x5477'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.1
+    },
+    {
+      "uid": "ba5cc19b-6b1b-49ed-a986-703a10959202",
+      "question": "Who are the customers with addresses dated on or after 2013-01-29 23:14:00 and who placed orders on or before 2018-03-08 15:30:24?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nWHERE customer_orders.order_date <= '2018-03-08 15:30:24' AND customer_addresses.date_address_from >= '2013-01-29 23:14:00'",
+      "pred_sql": "SELECT DISTINCT Customers.customer_id\nFROM Customers\nJOIN Customer_Addresses ON Customers.customer_id = Customer_Addresses.customer_id\nJOIN Customer_Orders ON Customers.customer_id = Customer_Orders.customer_id\nWHERE Customer_Addresses.date_address_from >= '2013-01-29 23:14:00'\n  AND Customer_Orders.order_date <= '2018-03-08 15:30:24'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.44
+    },
+    {
+      "uid": "c698dbfe-10e0-4f69-a37f-ad425530ae4f",
+      "question": "Who are the customers that have placed an order where the order details are exactly Second time?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_contact_channels ON customers.customer_id = customer_contact_channels.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nWHERE customer_orders.order_details = 'Second time'",
+      "pred_sql": "SELECT Customers.customer_id FROM Customers\nJOIN Customer_Orders ON Customers.customer_id = Customer_Orders.customer_id\nWHERE Customer_Orders.order_details = 'Second time'",
+      "strategy": "2iE",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.01
+    },
+    {
+      "uid": "cf96d6c7-b3b4-40fd-9510-ef0951f2798c",
+      "question": "Which customers named Prof. Alexzander Hamill have a billing address from 2005-06-22 09:38:54 or earlier, an active contact channel on 2017-08-07 08:07:10, and delivered orders dated on or before 2018-03-22 14:57:30?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_contact_channels ON customers.customer_id = customer_contact_channels.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nWHERE customers.customer_name = 'Prof. Alexzander Hamill' AND customer_contact_channels.active_from_date = '2017-08-07 08:07:10' AND customer_orders.order_status = 'Delivered' AND customer_addresses.address_type = 'Billing' AND customer_addresses.date_address_from <= '2005-06-22 09:38:54' AND customer_orders.order_date <= '2018-03-22 14:57:30'",
+      "pred_sql": "SELECT Customers.customer_id FROM Customers\nJOIN Customer_Addresses ON Customers.customer_id = Customer_Addresses.customer_id\nJOIN Customer_Contact_Channels ON Customers.customer_id = Customer_Contact_Channels.customer_id\nJOIN Customer_Orders ON Customers.customer_id = Customer_Orders.customer_id\nWHERE Customers.customer_name = 'Prof. Alexzander Hamill'\nAND Customer_Addresses.address_type = 'billing'\nAND Customer_Addresses.date_address_from <= '2005-06-22 09:38:54'\nAND Customer_Contact_Channels.active_from_date <= '2017-08-07 08:07:10'\nAND (Customer_Contact_Channels.active_to_date IS NULL OR Customer_Contact_Channels.active_to_date >= '2017-08-07 08:07:10')\nAND Customer_Orders.order_status = 'delivered'\nAND Customer_Orders.order_date <= '2018-03-22 14:57:30'",
+      "strategy": "3iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 9.86
+    },
+    {
+      "uid": "e3e9e051-51b5-4931-96e1-c0276086a3d7",
+      "question": "Which customers named Kitty Padberg III have a residential address, pay by cash, and have an order marked as Second time?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nWHERE customer_addresses.address_type = 'Residential' AND customers.payment_method = 'Cash' AND customer_orders.order_details = 'Second time' AND customers.customer_name = 'Kitty Padberg III'",
+      "pred_sql": "SELECT Customers.customer_id FROM Customers\nJOIN Customer_Addresses ON Customers.customer_id = Customer_Addresses.customer_id\nJOIN Customer_Orders ON Customers.customer_id = Customer_Orders.customer_id\nWHERE Customers.customer_name = 'Kitty Padberg III'\nAND Customer_Addresses.address_type = 'residential'\nAND Customers.payment_method = 'cash'\nAND Customer_Orders.order_status = 'Second time'",
+      "strategy": "2iM",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.56
+    },
+    {
+      "uid": "e7532b2d-f42f-47e9-b158-aa965c213320",
+      "question": "Which customers have had addresses active on or after 1986-09-12 22:07:06 and at most until 2003-11-08 12:14:09?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_contact_channels ON customers.customer_id = customer_contact_channels.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nWHERE customer_addresses.date_address_to <= '2003-11-08 12:14:09' AND customer_addresses.date_address_from >= '1986-09-12 22:07:06'",
+      "pred_sql": "SELECT DISTINCT Customers.customer_id FROM Customers\nJOIN Customer_Addresses ON Customers.customer_id = Customer_Addresses.customer_id\nWHERE Customer_Addresses.date_address_from <= '2003-11-08 12:14:09'\nAND (Customer_Addresses.date_address_to IS NULL OR Customer_Addresses.date_address_to >= '1986-09-12 22:07:06')",
+      "strategy": "3iE",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.44
+    }
+  ]
+}

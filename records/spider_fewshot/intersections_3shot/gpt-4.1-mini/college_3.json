@@ -1,0 +1,201 @@
+{
+  "db_id": "college_3",
+  "model": "gpt-4.1-mini",
+  "provider": "openai",
+  "tag": "gpt-4.1-mini",
+  "n": 17,
+  "n_correct": 17,
+  "accuracy": 1.0,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-05T06:42:14.212946+00:00",
+  "records": [
+    {
+      "uid": "00f53c58-9cef-4b66-b0bd-89a2adac38b2",
+      "question": "Which departments that have member_of records, course records, and minor_in records have the division exactly equal to 'EN', the department name exactly equal to 'Mathematical Sciences', and offer a course exactly named 'DISCRETE MATHEMATICS' with hours equal to 11?",
+      "gold_sql": "SELECT department.dno FROM department\nJOIN member_of ON department.dno = member_of.dno\nJOIN course ON department.dno = course.dno\nJOIN minor_in ON department.dno = minor_in.dno\nWHERE course.hours = '11' AND department.dname = 'Mathematical Sciences' AND course.cname = 'DISCRETE MATHEMATICS' AND department.division = 'EN'",
+      "pred_sql": "SELECT Department.DNO FROM Department\nJOIN Member_of ON Department.DNO = Member_of.DNO\nJOIN Course ON Department.DNO = Course.DNO\nJOIN Minor_in ON Department.DNO = Minor_in.DNO\nWHERE Department.Division = 'EN'\n  AND Department.DName = 'Mathematical Sciences'\n  AND Course.CName = 'DISCRETE MATHEMATICS'\n  AND Course.Hours = '11'",
+      "strategy": "3iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.47
+    },
+    {
+      "uid": "1fe81b99-de97-43f9-a182-f83d2a139777",
+      "question": "Which departments have the name 'ECE' and division 'EN' and also have courses held on 'W' days and have minor_in records?",
+      "gold_sql": "SELECT department.dno FROM department\nJOIN course ON department.dno = course.dno\nJOIN minor_in ON department.dno = minor_in.dno\nWHERE department.dname = 'ECE' AND department.division = 'EN' AND course.days = 'W'",
+      "pred_sql": "SELECT Department.DNO\nFROM Department\nJOIN Course ON Department.DNO = Course.DNO\nJOIN Minor_in ON Department.DNO = Minor_in.DNO\nWHERE Department.DName = 'ECE' AND Department.Division = 'EN' AND Course.Days LIKE '%W%'\nGROUP BY Department.DNO",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.3
+    },
+    {
+      "uid": "38ac5777-836c-45e3-84b6-e65e897e7cfc",
+      "question": "Which departments named Cognitive Science are in the AS division, located in the Krieger building, have courses on Tuesdays with at least 3 credits, and include members with a Primary appointment type?",
+      "gold_sql": "SELECT department.dno FROM department\nJOIN member_of ON department.dno = member_of.dno\nJOIN course ON department.dno = course.dno\nJOIN minor_in ON department.dno = minor_in.dno\nWHERE course.credits >= 3 AND department.building = 'Krieger' AND member_of.appt_type = 'Primary' AND course.days = 'T' AND department.division = 'AS' AND department.dname = 'Cognitive Science'",
+      "pred_sql": "SELECT DISTINCT Department.DNO\nFROM Department\nJOIN Course ON Department.DNO = Course.DNO\nJOIN Member_of ON Department.DNO = Member_of.DNO\nWHERE Department.DName = 'Cognitive Science'\n  AND Department.Division = 'AS'\n  AND Department.Building = 'Krieger'\n  AND Course.Days LIKE '%T%'\n  AND Course.Credits >= 3\n  AND Member_of.Appt_Type = 'Primary'",
+      "strategy": "3iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.34
+    },
+    {
+      "uid": "5e2ffdf2-b081-41d7-8f15-18ff988567b9",
+      "question": "Which departments have member_of records and course records with hours exactly '2'?",
+      "gold_sql": "SELECT department.dno FROM department\nJOIN member_of ON department.dno = member_of.dno\nJOIN course ON department.dno = course.dno\nWHERE course.hours = '2'",
+      "pred_sql": "SELECT DISTINCT Department.DNO\nFROM Department\nJOIN Member_of ON Department.DNO = Member_of.DNO\nJOIN Course ON Department.DNO = Course.DNO\nWHERE Course.Hours = '2'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.02
+    },
+    {
+      "uid": "66f5591b-6e14-4043-ab97-83d60a6309d4",
+      "question": "Which departments have courses worth at most 3 credits and also have members and minors associated with them?",
+      "gold_sql": "SELECT department.dno FROM department\nJOIN member_of ON department.dno = member_of.dno\nJOIN course ON department.dno = course.dno\nJOIN minor_in ON department.dno = minor_in.dno\nWHERE course.credits <= 3",
+      "pred_sql": "SELECT DISTINCT Department.DNO\nFROM Department\nJOIN Course ON Department.DNO = Course.DNO\nJOIN Member_of ON Department.DNO = Member_of.DNO\nJOIN Minor_in ON Department.DNO = Minor_in.DNO\nWHERE Course.Credits <= 3",
+      "strategy": "3iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.07
+    },
+    {
+      "uid": "7eb0fa90-97d7-4cdf-ab1b-fe585e99c2be",
+      "question": "Which departments are located in the Barton building and have both members and minors associated with them?",
+      "gold_sql": "SELECT department.dno FROM department\nJOIN member_of ON department.dno = member_of.dno\nJOIN minor_in ON department.dno = minor_in.dno\nWHERE department.building = 'Barton'",
+      "pred_sql": "SELECT Department.DNO\nFROM Department\nJOIN Member_of ON Department.DNO = Member_of.DNO\nJOIN Minor_in ON Department.DNO = Minor_in.DNO\nWHERE Department.Building = 'Barton'\nGROUP BY Department.DNO",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.1
+    },
+    {
+      "uid": "885aa2f4-1816-449e-9963-d9c87fa37952",
+      "question": "Which departments named ECE in division EN have room 105, a phone number of at least 7033, offer courses exactly 2 hours long on MTW, and include members with a Primary appointment type?",
+      "gold_sql": "SELECT department.dno FROM department\nJOIN member_of ON department.dno = member_of.dno\nJOIN course ON department.dno = course.dno\nWHERE department.dphone >= 7033 AND course.hours = '2' AND department.division = 'EN' AND department.room = '105' AND department.dname = 'ECE' AND member_of.appt_type = 'Primary' AND course.days = 'MTW'",
+      "pred_sql": "SELECT Department.DNO\nFROM Department\nJOIN Course ON Department.DNO = Course.DNO\nJOIN Member_of ON Department.DNO = Member_of.DNO\nWHERE Department.DName = 'ECE'\n  AND Department.Division = 'EN'\n  AND Department.Room = '105'\n  AND Department.DPhone >= 7033\n  AND Course.Hours = '2'\n  AND Course.Days = 'MTW'\n  AND Member_of.Appt_Type = 'Primary'",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.55
+    },
+    {
+      "uid": "96a2e1ca-a957-4230-83e9-637f4a98b4ae",
+      "question": "Which departments have members with a Primary appointment type, offer courses with at least 3 credits including the course named BUSINESS LAW I, have minors recorded, have the exact phone number 7195, and belong to the EN division?",
+      "gold_sql": "SELECT department.dno FROM department\nJOIN member_of ON department.dno = member_of.dno\nJOIN course ON department.dno = course.dno\nJOIN minor_in ON department.dno = minor_in.dno\nWHERE course.cname = 'BUSINESS LAW I' AND department.dphone = 7195 AND department.division = 'EN' AND member_of.appt_type = 'Primary' AND course.credits >= 3",
+      "pred_sql": "SELECT DISTINCT Department.DNO\nFROM Department\nJOIN Member_of ON Department.DNO = Member_of.DNO\nJOIN Course ON Department.DNO = Course.DNO\nJOIN Minor_in ON Department.DNO = Minor_in.DNO\nWHERE Member_of.Appt_Type = 'Primary'\n  AND Course.Credits >= 3\n  AND Department.DPhone = 7195\n  AND Department.Division = 'EN'\n  AND EXISTS (\n    SELECT 1 FROM Course c2\n    WHERE c2.DNO = Department.DNO AND c2.CName = 'BUSINESS LAW I'\n  )",
+      "strategy": "3iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.64
+    },
+    {
+      "uid": "b2ec443d-df05-45be-b1c3-e9102c50cbd1",
+      "question": "Which departments have a division equal to 'EN' and have related member_of records and related course records with days equal to 'MTW' and hours equal to '12'?",
+      "gold_sql": "SELECT department.dno FROM department\nJOIN member_of ON department.dno = member_of.dno\nJOIN course ON department.dno = course.dno\nWHERE department.division = 'EN' AND course.days = 'MTW' AND course.hours = '12'",
+      "pred_sql": "SELECT Department.DNO\nFROM Department\nJOIN Member_of ON Department.DNO = Member_of.DNO\nJOIN Course ON Department.DNO = Course.DNO\nWHERE Department.Division = 'EN' AND Course.Days = 'MTW' AND Course.Hours = '12'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.18
+    },
+    {
+      "uid": "bc8d70a8-f73f-45b8-abd4-1c9af08db833",
+      "question": "Which departments that have members, offer courses, and have minors also have a course named 'CIRCUITS' with exactly 2 hours and are located in room '105'?",
+      "gold_sql": "SELECT department.dno FROM department\nJOIN member_of ON department.dno = member_of.dno\nJOIN course ON department.dno = course.dno\nJOIN minor_in ON department.dno = minor_in.dno\nWHERE course.cname = 'CIRCUITS' AND department.room = '105' AND course.hours = '2'",
+      "pred_sql": "SELECT Department.DNO\nFROM Department\nJOIN Member_of ON Department.DNO = Member_of.DNO\nJOIN Course ON Department.DNO = Course.DNO\nJOIN Minor_in ON Department.DNO = Minor_in.DNO\nWHERE Course.CName = 'CIRCUITS' AND Course.Hours = '2' AND Department.Room = '105'",
+      "strategy": "3iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.38
+    },
+    {
+      "uid": "c2376dfc-b091-4824-b9f9-53b31f87656e",
+      "question": "What departments in division AS have a phone number of at least 7119 and are associated with both courses and minors?",
+      "gold_sql": "SELECT department.dno FROM department\nJOIN course ON department.dno = course.dno\nJOIN minor_in ON department.dno = minor_in.dno\nWHERE department.division = 'AS' AND department.dphone >= 7119",
+      "pred_sql": "SELECT Department.DNO\nFROM Department\nJOIN Course ON Department.DNO = Course.DNO\nJOIN Minor_in ON Department.DNO = Minor_in.DNO\nWHERE Department.Division = 'AS' AND Department.DPhone >= 7119\nGROUP BY Department.DNO",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.18
+    },
+    {
+      "uid": "cd012798-a0e7-4ef6-b424-3159aad23d2a",
+      "question": "Which departments located in building NEB with the name Computer Science and phone number 8577 have related member_of records and offer courses named INTRO TO PROGRAMMING IN C/C++ held on MTW at hour 12?",
+      "gold_sql": "SELECT department.dno FROM department\nJOIN member_of ON department.dno = member_of.dno\nJOIN course ON department.dno = course.dno\nWHERE department.building = 'NEB' AND department.dname = 'Computer Science' AND course.cname = 'INTRO TO PROGRAMMING IN C/C++' AND department.dphone = 8577 AND course.days = 'MTW' AND course.hours = '12'",
+      "pred_sql": "SELECT Department.DNO\nFROM Department\nJOIN Member_of ON Department.DNO = Member_of.DNO\nJOIN Course ON Department.DNO = Course.DNO\nWHERE Department.Building = 'NEB'\n  AND Department.DName = 'Computer Science'\n  AND Department.DPhone = 8577\n  AND Course.CName = 'INTRO TO PROGRAMMING IN C/C++'\n  AND Course.Days = 'MTW'\n  AND Course.Hours = '12'",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.6
+    },
+    {
+      "uid": "d6e69c9a-7a47-4851-a724-0fb57c5bbecc",
+      "question": "Which departments in the EN division have members with a Primary appointment and also offer courses and minors?",
+      "gold_sql": "SELECT department.dno FROM department\nJOIN member_of ON department.dno = member_of.dno\nJOIN course ON department.dno = course.dno\nJOIN minor_in ON department.dno = minor_in.dno\nWHERE member_of.appt_type = 'Primary' AND department.division = 'EN'",
+      "pred_sql": "SELECT Department.DNO\nFROM Department\nJOIN Member_of ON Department.DNO = Member_of.DNO\nJOIN Course ON Department.DNO = Course.DNO\nJOIN Minor_in ON Department.DNO = Minor_in.DNO\nWHERE Department.Division = 'EN' AND Member_of.Appt_Type = 'Primary'\nGROUP BY Department.DNO",
+      "strategy": "3iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.14
+    },
+    {
+      "uid": "e608b99d-45be-44c1-a82b-d789b5c08c75",
+      "question": "Which departments offer the course named FIELDS, MATTER AND WAVES and also have members and minor programs associated with them?",
+      "gold_sql": "SELECT department.dno FROM department\nJOIN member_of ON department.dno = member_of.dno\nJOIN course ON department.dno = course.dno\nJOIN minor_in ON department.dno = minor_in.dno\nWHERE course.cname = 'FIELDS, MATTER AND WAVES'",
+      "pred_sql": "SELECT Department.DNO\nFROM Department\nJOIN Course ON Department.DNO = Course.DNO\nJOIN Member_of ON Department.DNO = Member_of.DNO\nJOIN Minor_in ON Department.DNO = Minor_in.DNO\nWHERE Course.CName = 'FIELDS, MATTER AND WAVES'",
+      "strategy": "3iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.09
+    },
+    {
+      "uid": "ec637285-cb27-4efd-a7cf-54ce7a10dfe9",
+      "question": "Which departments that have related member_of records and related course records have room exactly '224', have division exactly 'EN', and have courses held on days exactly 'Th'?",
+      "gold_sql": "SELECT department.dno FROM department\nJOIN member_of ON department.dno = member_of.dno\nJOIN course ON department.dno = course.dno\nWHERE department.room = '224' AND course.days = 'Th' AND department.division = 'EN'",
+      "pred_sql": "SELECT Department.DNO\nFROM Department\nJOIN Member_of ON Department.DNO = Member_of.DNO\nJOIN Course ON Department.DNO = Course.DNO\nWHERE Department.Room = '224' AND Department.Division = 'EN' AND Course.Days = 'Th'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.23
+    },
+    {
+      "uid": "f6ed9598-9fc9-45cd-b953-fedd9cf35147",
+      "question": "Which departments that have related member_of and course records have the division exactly equal to 'EN', a phone number at least 7195, are located in the building 'Maryland', have the name exactly 'Mathematical Sciences', and also have courses with the name exactly 'COMBINATORIAL ANALYSIS' held on 'MTW' days and with at most 3 credits?",
+      "gold_sql": "SELECT department.dno FROM department\nJOIN member_of ON department.dno = member_of.dno\nJOIN course ON department.dno = course.dno\nWHERE course.days = 'MTW' AND course.credits <= 3 AND department.division = 'EN' AND department.dphone >= 7195 AND department.building = 'Maryland' AND course.cname = 'COMBINATORIAL ANALYSIS' AND department.dname = 'Mathematical Sciences'",
+      "pred_sql": "SELECT Department.DNO\nFROM Department\nJOIN Member_of ON Department.DNO = Member_of.DNO\nJOIN Course ON Department.DNO = Course.DNO\nWHERE Department.Division = 'EN'\n  AND Department.DPhone >= 7195\n  AND Department.Building = 'Maryland'\n  AND Department.DName = 'Mathematical Sciences'\n  AND Course.CName = 'COMBINATORIAL ANALYSIS'\n  AND Course.Days = 'MTW'\n  AND Course.Credits <= 3",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.5
+    },
+    {
+      "uid": "ff3fa90b-6714-43a5-86d0-5007dbe106d1",
+      "question": "Which departments have the name 'ECE', are located in the building 'Barton', have the phone number 7033, and also have related member_of records, course records with the name 'ITERATIVE ALGORITHMS' held on 'MT' from '4-5:15', and minor_in records?",
+      "gold_sql": "SELECT department.dno FROM department\nJOIN member_of ON department.dno = member_of.dno\nJOIN course ON department.dno = course.dno\nJOIN minor_in ON department.dno = minor_in.dno\nWHERE department.dname = 'ECE' AND course.cname = 'ITERATIVE ALGORITHMS' AND course.days = 'MT' AND course.hours = '4-5:15' AND department.building = 'Barton' AND department.dphone = 7033",
+      "pred_sql": "SELECT Department.DNO FROM Department\nJOIN Member_of ON Department.DNO = Member_of.DNO\nJOIN Course ON Department.DNO = Course.DNO\nJOIN Minor_in ON Department.DNO = Minor_in.DNO\nWHERE Department.DName = 'ECE' AND Department.Building = 'Barton' AND Department.DPhone = 7033\nAND Course.CName = 'ITERATIVE ALGORITHMS' AND Course.Days = 'MT' AND Course.Hours = '4-5:15'",
+      "strategy": "3iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.45
+    }
+  ]
+}

@@ -10,7 +10,7 @@ import matplotlib as _mpl
 _mpl.rcParams['pdf.fonttype'] = 42
 
 
-s = json.load(open("docs/papers/FlexBench/results/spider_fullscale/generation_report_summary.json"))
+s = json.load(open("results/spider_fullscale/generation_report_summary.json"))
 order = ['0E','0M','0H','1pE','1pM','1pH','2pE','2pM','2pH','2iE','2iM','2iH',
          '3pE','3pM','3pH','3iE','3iM','3iH','4iE','4iM','4iH']
 per = {r["strategy"]: r for r in s["per_strategy"]}

@@ -87,6 +87,6 @@ for pool_name, pool in [("matched4", sorted(MATCHED)), ("six", models6)]:
           f"spread {p['spread_mean']:.4f} [{p['spread_range'][0]:.4f},{p['spread_range'][1]:.4f}]  "
           f"ceiling {p['ceiling_mean']:.0%}  sep {p['sep_mean']:.0%} [{p['sep_range'][0]:.0%},{p['sep_range'][1]:.0%}]")
 
-dst = "docs/papers/FlexBench/results/quota_matched_ablation_spider.json"
+dst = "results/quota_matched_ablation_spider.json"
 json.dump(results, open(dst, "w"), indent=1)
 print("wrote", dst)

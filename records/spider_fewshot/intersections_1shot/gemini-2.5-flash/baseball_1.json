@@ -1,0 +1,212 @@
+{
+  "db_id": "baseball_1",
+  "model": "gemini-2.5-flash",
+  "provider": "gemini",
+  "tag": "gemini-2.5-flash",
+  "n": 18,
+  "n_correct": 12,
+  "accuracy": 0.6666666666666666,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-05T06:24:10.175674+00:00",
+  "records": [
+    {
+      "uid": "0c43b3af-b132-4922-9fdf-194f1899ba14",
+      "question": "Which players have a height of at least 73 and also have recorded all_star appearances, recorded appearances, received manager_awards, and received player_awards?",
+      "gold_sql": "SELECT player.player_id FROM player\nJOIN all_star ON player.player_id = all_star.player_id\nJOIN appearances ON player.player_id = appearances.player_id\nJOIN manager_award ON player.player_id = manager_award.player_id\nJOIN player_award ON player.player_id = player_award.player_id\nWHERE player.height >= 73",
+      "pred_sql": "SELECT DISTINCT T1.player_id FROM player AS T1 JOIN all_star AS T2 ON T1.player_id = T2.player_id JOIN appearances AS T3 ON T1.player_id = T3.player_id JOIN manager_award AS T4 ON T1.player_id = T4.player_id JOIN player_award AS T5 ON T1.player_id = T5.player_id WHERE T1.height >= 73",
+      "strategy": "4iE",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.77
+    },
+    {
+      "uid": "124f14f9-be7e-4b8c-b909-78b4e72731aa",
+      "question": "Which players named Lawrence Robert Bowa, born on day 6, weighing exactly 155, that have recorded all_star, appearances, manager_award, and player_college entries, have appearances with at least 0 games as catcher, at least 0 games played overall, and at most 0 games as second baseman?",
+      "gold_sql": "SELECT player.player_id FROM player\nJOIN all_star ON player.player_id = all_star.player_id\nJOIN appearances ON player.player_id = appearances.player_id\nJOIN manager_award ON player.player_id = manager_award.player_id\nJOIN player_college ON player.player_id = player_college.player_id\nWHERE appearances.g_p >= 0 AND player.weight = 155 AND player.birth_day = 6 AND player.name_given = 'Lawrence Robert' AND appearances.g_2b <= 0 AND player.name_last = 'Bowa' AND appearances.g_c >= 0",
+      "pred_sql": "SELECT DISTINCT T1.player_id FROM player AS T1 JOIN all_star AS T2 ON T1.player_id = T2.player_id JOIN appearances AS T3 ON T1.player_id = T3.player_id JOIN manager_award AS T4 ON T1.player_id = T4.player_id JOIN player_college AS T5 ON T1.player_id = T5.player_id WHERE T1.name_first = 'Lawrence' AND T1.name_last = 'Bowa' AND T1.birth_day = 6 AND T1.weight = 155 AND T3.g_c >= 0 AND T3.g_all >= 0 AND T3.g_2b <= 0",
+      "strategy": "4iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 8.61
+    },
+    {
+      "uid": "1a0189e8-e3c5-4084-8b94-d6d163ef6771",
+      "question": "Which players who have recorded all_star appearances and player_award records were born in 1960, died in Poway, USA, throw left-handed, weigh exactly 185, and have a player_award note of 'OF' in the year 1990?",
+      "gold_sql": "SELECT player.player_id FROM player\nJOIN all_star ON player.player_id = all_star.player_id\nJOIN player_award ON player.player_id = player_award.player_id\nWHERE player.death_city = 'Poway' AND player_award.notes = 'OF' AND player.throws = 'L' AND player.death_country = 'USA' AND player.weight = 185 AND player.birth_year = 1960 AND player_award.year = 1990",
+      "pred_sql": "SELECT DISTINCT T1.player_id FROM player AS T1 INNER JOIN all_star AS T2 ON T1.player_id = T2.player_id INNER JOIN player_award AS T3 ON T1.player_id = T3.player_id WHERE T1.birth_year = 1960 AND T1.death_city = 'Poway' AND T1.death_country = 'USA' AND T1.throws = 'L' AND T1.weight = 185 AND T3.notes = 'OF' AND T3.year = 1990",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 4.38
+    },
+    {
+      "uid": "233ec0ac-5042-40e3-a709-73003abda997",
+      "question": "Which players have recorded all_star, appearances, manager_award, and batting_postseason records, with appearances showing exactly 138 games started, zero games as right fielder, at most 140 games as shortstop, and at most 142 games overall; batting_postseason showing at least 3 strikeouts and at most 1 stolen base?",
+      "gold_sql": "SELECT player.player_id FROM player\nJOIN all_star ON player.player_id = all_star.player_id\nJOIN appearances ON player.player_id = appearances.player_id\nJOIN manager_award ON player.player_id = manager_award.player_id\nJOIN batting_postseason ON player.player_id = batting_postseason.player_id\nWHERE appearances.g_rf = 0 AND appearances.g_ss <= 140 AND appearances.gs = 138 AND batting_postseason.so >= 3 AND batting_postseason.sb <= 1 AND appearances.g_all <= 142",
+      "pred_sql": "SELECT DISTINCT T1.player_id FROM player AS T1 JOIN all_star AS T2 ON T1.player_id = T2.player_id JOIN appearances AS T3 ON T1.player_id = T3.player_id JOIN manager_award AS T4 ON T1.player_id = T4.player_id JOIN batting_postseason AS T5 ON T1.player_id = T5.player_id WHERE T3.gs = 138 AND T3.g_rf = 0 AND T3.g_ss <= 140 AND T3.g_all <= 142 AND T5.so >= 3 AND T5.sb <= 1",
+      "strategy": "4iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 4.51
+    },
+    {
+      "uid": "49058254-ec17-4d3e-a6a9-9f93ab261607",
+      "question": "Which players born in Beaumont exactly in month 8 have been selected as all-stars and have also won a manager award?",
+      "gold_sql": "SELECT player.player_id FROM player\nJOIN all_star ON player.player_id = all_star.player_id\nJOIN manager_award ON player.player_id = manager_award.player_id\nWHERE player.birth_city = 'Beaumont' AND player.birth_month = 8",
+      "pred_sql": "SELECT DISTINCT T1.player_id FROM player AS T1 INNER JOIN all_star AS T2 ON T1.player_id = T2.player_id INNER JOIN manager_award AS T3 ON T1.player_id = T3.player_id WHERE T1.birth_city = 'Beaumont' AND T1.birth_month = 8",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 4.2
+    },
+    {
+      "uid": "8378d832-55fd-451d-80f9-d202ca3c6785",
+      "question": "Which players named exactly 'Robert Abial' with a birth month at most 10 have recorded all_star entries with a game number exactly 0, and also have recorded appearances and recorded player_college affiliations?",
+      "gold_sql": "SELECT player.player_id FROM player\nJOIN all_star ON player.player_id = all_star.player_id\nJOIN appearances ON player.player_id = appearances.player_id\nJOIN player_college ON player.player_id = player_college.player_id\nWHERE all_star.game_num = 0 AND player.name_given = 'Robert Abial' AND player.birth_month <= 10",
+      "pred_sql": "SELECT T1.player_id FROM player AS T1 JOIN all_star AS T2 ON T1.player_id = T2.player_id JOIN appearances AS T3 ON T1.player_id = T3.player_id JOIN player_college AS T4 ON T1.player_id = T4.player_id WHERE T1.name_first = 'Robert' AND T1.name_last = 'Abial' AND T1.birth_month <= 10 AND T2.game_num = 0",
+      "strategy": "3iM",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.2
+    },
+    {
+      "uid": "8d0edbe8-4134-4796-8cdc-cb95e09cd3bc",
+      "question": "Which players have a final game date at most '1977-06-17', a height exactly 74, throw right-handed, have a birth day at least 18, have won exactly 85.0 points in player award votes, and also have recorded all_star appearances, appearances, and manager_award records?",
+      "gold_sql": "SELECT player.player_id FROM player\nJOIN all_star ON player.player_id = all_star.player_id\nJOIN appearances ON player.player_id = appearances.player_id\nJOIN manager_award ON player.player_id = manager_award.player_id\nJOIN player_award_vote ON player.player_id = player_award_vote.player_id\nWHERE player.final_game <= '1977-06-17' AND player_award_vote.points_won = 85.0 AND player.height = 74 AND player.throws = 'R' AND player.birth_day >= 18",
+      "pred_sql": "SELECT DISTINCT T1.player_id FROM player AS T1 JOIN player_award_vote AS T2 ON T1.player_id = T2.player_id JOIN all_star AS T3 ON T1.player_id = T3.player_id JOIN appearances AS T4 ON T1.player_id = T4.player_id JOIN manager_award AS T5 ON T1.player_id = T5.player_id WHERE T1.final_game <= '1977-06-17' AND T1.height = 74 AND T1.throws = 'Right' AND T1.birth_day >= 18 AND T2.points_won = 85.0",
+      "strategy": "4iM",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 6.02
+    },
+    {
+      "uid": "9381eb39-b5fa-4c7f-83c9-668794529515",
+      "question": "Who are the players named Curt from Anchorage who debuted on 1988-09-07, are at most 77 inches tall, born in 1966 or later, and have both all-star appearances and player awards?",
+      "gold_sql": "SELECT player.player_id FROM player\nJOIN all_star ON player.player_id = all_star.player_id\nJOIN player_award ON player.player_id = player_award.player_id\nWHERE player.name_first = 'Curt' AND player.height <= 77 AND player.birth_city = 'Anchorage' AND player.birth_year >= 1966 AND player.debut = '1988-09-07'",
+      "pred_sql": "SELECT T1.player_id FROM player AS T1 JOIN all_star AS T2 ON T1.player_id = T2.player_id JOIN player_award AS T3 ON T1.player_id = T3.player_id WHERE T1.name_first = 'Curt' AND T1.birth_city = 'Anchorage' AND T1.debut = '1988-09-07' AND T1.height <= 77 AND T1.birth_year >= 1966",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.79
+    },
+    {
+      "uid": "a5a84916-6d03-4d49-98c2-5f47ff6bd061",
+      "question": "Which players born in Penacook, NH who bat left-handed, are at most 71 inches tall, have a birth day of 17, died in 1969, and were All-Stars in 1939 or later with a manager award?",
+      "gold_sql": "SELECT player.player_id FROM player\nJOIN all_star ON player.player_id = all_star.player_id\nJOIN manager_award ON player.player_id = manager_award.player_id\nWHERE all_star.year >= 1939 AND player.birth_state = 'NH' AND player.bats = 'L' AND player.height <= 71 AND player.birth_day = 17 AND player.death_year = 1969 AND player.birth_city = 'Penacook'",
+      "pred_sql": "SELECT DISTINCT T1.player_id FROM player AS T1 JOIN all_star AS T2 ON T1.player_id = T2.player_id JOIN manager_award AS T3 ON T1.player_id = T3.player_id WHERE T1.birth_city = 'Penacook' AND T1.birth_state = 'NH' AND T1.bats = 'L' AND T1.height <= 71 AND T1.birth_day = 17 AND T1.death_year = 1969 AND T2.year >= 1939",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.85
+    },
+    {
+      "uid": "b71448ad-49e4-4e4f-8ef3-c25db2a17b1e",
+      "question": "Which players with the first name exactly 'Hank' have recorded all_star appearances, have at least 0 games left field appearances, and have player awards with notes exactly equal to 'OF'?",
+      "gold_sql": "SELECT player.player_id FROM player\nJOIN all_star ON player.player_id = all_star.player_id\nJOIN appearances ON player.player_id = appearances.player_id\nJOIN player_award ON player.player_id = player_award.player_id\nWHERE player_award.notes = 'OF' AND appearances.g_lf >= 0 AND player.name_first = 'Hank'",
+      "pred_sql": "SELECT DISTINCT T1.player_id FROM player AS T1 JOIN all_star AS T2 ON T1.player_id = T2.player_id JOIN appearances AS T3 ON T1.player_id = T3.player_id JOIN player_award AS T4 ON T1.player_id = T4.player_id WHERE T1.name_first = 'Hank' AND T3.g_lf >= 0 AND T4.notes = 'OF'",
+      "strategy": "3iM",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 4.12
+    },
+    {
+      "uid": "bab2289b-cef6-41f6-8227-781f51781c9c",
+      "question": "Which players have the given name exactly 'James Kevin' and also have recorded all-star appearances, game appearances, and player award votes?",
+      "gold_sql": "SELECT player.player_id FROM player\nJOIN all_star ON player.player_id = all_star.player_id\nJOIN appearances ON player.player_id = appearances.player_id\nJOIN player_award_vote ON player.player_id = player_award_vote.player_id\nWHERE player.name_given = 'James Kevin'",
+      "pred_sql": "SELECT DISTINCT T1.player_id FROM player AS T1 JOIN all_star AS T2 ON T1.player_id = T2.player_id JOIN appearances AS T3 ON T1.player_id = T3.player_id JOIN player_award_vote AS T4 ON T1.player_id = T4.player_id WHERE T1.name_given = 'James Kevin'",
+      "strategy": "3iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.86
+    },
+    {
+      "uid": "c61acaff-f453-4b31-9203-c0957d940d25",
+      "question": "What players named Baker who are at least 74 inches tall, born in month 6 or earlier, and received player award votes in 1980 or later also have all-star appearances and manager awards?",
+      "gold_sql": "SELECT player.player_id FROM player\nJOIN all_star ON player.player_id = all_star.player_id\nJOIN appearances ON player.player_id = appearances.player_id\nJOIN manager_award ON player.player_id = manager_award.player_id\nJOIN player_award_vote ON player.player_id = player_award_vote.player_id\nWHERE player_award_vote.year >= 1980 AND player.height >= 74 AND player.birth_month <= 6 AND player.name_last = 'Baker'",
+      "pred_sql": "SELECT DISTINCT T1.player_id FROM player AS T1 JOIN player_award_vote AS T2 ON T1.player_id = T2.player_id JOIN all_star AS T3 ON T1.player_id = T3.player_id JOIN manager_award AS T4 ON T1.player_id = T4.player_id WHERE T1.name_last = 'Baker' AND T1.height >= 74 AND T1.birth_month <= 6 AND T2.year >= 1980",
+      "strategy": "4iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 7.26
+    },
+    {
+      "uid": "cd3684bb-052f-4f73-b828-6def6d44eac0",
+      "question": "Which players who bat L and are at least 77 inches tall were born in month 8 or earlier, have at least 149 outfield games, have at least 0 pitching and pinch running appearances, and earned at least 448 maximum award vote points?",
+      "gold_sql": "SELECT player.player_id FROM player\nJOIN all_star ON player.player_id = all_star.player_id\nJOIN appearances ON player.player_id = appearances.player_id\nJOIN player_award_vote ON player.player_id = player_award_vote.player_id\nWHERE appearances.g_of >= 149 AND player.birth_month <= 8 AND appearances.g_p >= 0 AND player_award_vote.points_max >= 448 AND player.bats = 'L' AND player.height >= 77 AND appearances.g_pr >= 0",
+      "pred_sql": "SELECT DISTINCT T1.player_id FROM player AS T1 INNER JOIN appearances AS T2 ON T1.player_id = T2.player_id INNER JOIN player_award_vote AS T3 ON T1.player_id = T3.player_id WHERE T1.bats = 'L' AND T1.height >= 77 AND T1.birth_month <= 8 AND T2.g_of >= 149 AND T2.g_p >= 0 AND T2.g_pr >= 0 AND T3.points_max >= 448",
+      "strategy": "3iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 6.47
+    },
+    {
+      "uid": "d3fbea5a-bbad-488d-973b-60e0fe77f467",
+      "question": "Which players who throw right-handed participated in at least 0 games as all-stars with exactly 1 game played and received a manager award in 1989?",
+      "gold_sql": "SELECT player.player_id FROM player\nJOIN all_star ON player.player_id = all_star.player_id\nJOIN manager_award ON player.player_id = manager_award.player_id\nWHERE all_star.gp = 1 AND player.throws = 'R' AND all_star.game_num >= 0 AND manager_award.year = 1989",
+      "pred_sql": "SELECT T1.player_id FROM player AS T1 JOIN all_star AS T2 ON T1.player_id = T2.player_id JOIN manager_award AS T3 ON T1.player_id = T3.player_id WHERE T1.throws = 'R' AND T3.year = 1989 GROUP BY T1.player_id HAVING COUNT(T2.game_num) = 1",
+      "strategy": "2iM",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 5.86
+    },
+    {
+      "uid": "eb527ed8-5c1c-44fb-b4b0-b30e5c78f7fa",
+      "question": "Which players exactly 72 inches tall have been selected as all-stars in 2014 or later and also have college and appearance records?",
+      "gold_sql": "SELECT player.player_id FROM player\nJOIN all_star ON player.player_id = all_star.player_id\nJOIN appearances ON player.player_id = appearances.player_id\nJOIN player_college ON player.player_id = player_college.player_id\nWHERE all_star.year >= 2014 AND player.height = 72",
+      "pred_sql": "SELECT DISTINCT T1.player_id FROM player AS T1 JOIN all_star AS T2 ON T1.player_id = T2.player_id JOIN player_college AS T3 ON T1.player_id = T3.player_id JOIN appearances AS T4 ON T1.player_id = T4.player_id WHERE T1.height = 72 AND T2.year >= 2014",
+      "strategy": "3iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 4.11
+    },
+    {
+      "uid": "ee0c61bc-3cd3-4374-970b-1668de8b839f",
+      "question": "Which players with the last name 'Baker' have recorded all-star appearances, game appearances, manager awards, and player award votes?",
+      "gold_sql": "SELECT player.player_id FROM player\nJOIN all_star ON player.player_id = all_star.player_id\nJOIN appearances ON player.player_id = appearances.player_id\nJOIN manager_award ON player.player_id = manager_award.player_id\nJOIN player_award_vote ON player.player_id = player_award_vote.player_id\nWHERE player.name_last = 'Baker'",
+      "pred_sql": "SELECT T1.player_id FROM player AS T1 JOIN all_star AS T2 ON T1.player_id = T2.player_id JOIN appearances AS T3 ON T1.player_id = T3.player_id JOIN manager_award AS T4 ON T1.player_id = T4.player_id JOIN player_award_vote AS T5 ON T1.player_id = T5.player_id WHERE T1.name_last = 'Baker'",
+      "strategy": "4iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.55
+    },
+    {
+      "uid": "fc53f4c7-85ad-4503-8fd8-5e4e7b12b3b5",
+      "question": "What players who debuted on or after 1965-04-13 and are at least 73 inches tall have been selected as all-stars and also received a manager award?",
+      "gold_sql": "SELECT player.player_id FROM player\nJOIN all_star ON player.player_id = all_star.player_id\nJOIN manager_award ON player.player_id = manager_award.player_id\nWHERE player.debut >= '1965-04-13' AND player.height >= 73",
+      "pred_sql": "SELECT DISTINCT T1.player_id FROM player AS T1 JOIN all_star AS T2 ON T1.player_id = T2.player_id JOIN manager_award AS T3 ON T1.player_id = T3.player_id WHERE T1.debut >= '1965-04-13' AND T1.height >= 73",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 5.4
+    },
+    {
+      "uid": "ff506c7d-3c77-4af1-9a4a-4126e872524b",
+      "question": "Which players that have recorded all_star, appearances, and fielding_outfield entries have a final game date exactly equal to '1972-10-03', appearances with games played in left field at least 0, a death month at least 12, appearances with games played in right field at least 94, a birth month at most 8, and fielding_outfield records with year at most 1955?",
+      "gold_sql": "SELECT player.player_id FROM player\nJOIN all_star ON player.player_id = all_star.player_id\nJOIN appearances ON player.player_id = appearances.player_id\nJOIN fielding_outfield ON player.player_id = fielding_outfield.player_id\nWHERE player.final_game = '1972-10-03' AND appearances.g_lf >= 0 AND player.death_month >= 12 AND appearances.g_rf >= 94 AND player.birth_month <= 8 AND fielding_outfield.year <= 1955",
+      "pred_sql": "SELECT DISTINCT T1.player_id FROM player AS T1 JOIN all_star AS T2 ON T1.player_id = T2.player_id JOIN appearances AS T3 ON T1.player_id = T3.player_id JOIN fielding_outfield AS T4 ON T1.player_id = T4.player_id WHERE T1.final_game = '1972-10-03' AND T3.g_lf >= 0 AND T1.death_month >= 12 AND T3.g_rf >= 94 AND T1.birth_month <= 8 AND T4.year <= 1955",
+      "strategy": "3iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 6.61
+    }
+  ]
+}

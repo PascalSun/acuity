@@ -37,6 +37,6 @@ for bench, runs in RUNS.items():
         cells = " ".join(f"{t[:2].upper()}={row['tiers'][t]:.2f}" for t in ORDER if t in row["tiers"])
         print(f"{bench} {mode:28s} All={row['all']:.2f} {cells}  ({row['run']})")
 
-dst = "docs/papers/FlexBench/results/tab_difficulty_operational.json"
+dst = "results/tab_difficulty_operational.json"
 json.dump(out, open(dst, "w"), indent=1)
 print("wrote", dst)

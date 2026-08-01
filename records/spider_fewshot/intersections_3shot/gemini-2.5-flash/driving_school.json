@@ -1,0 +1,212 @@
+{
+  "db_id": "driving_school",
+  "model": "gemini-2.5-flash",
+  "provider": "gemini",
+  "tag": "gemini-2.5-flash",
+  "n": 18,
+  "n_correct": 15,
+  "accuracy": 0.8333333333333334,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-05T06:53:33.800263+00:00",
+  "records": [
+    {
+      "uid": "08cb1f08-7d22-4b1a-a5d5-1b0a7aa4858e",
+      "question": "Which addresses are linked to both staff and customers who became customers exactly on 2016-02-17 08:26:23?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN staff ON addresses.address_id = staff.staff_address_id\nJOIN customers ON addresses.address_id = customers.customer_address_id\nWHERE customers.date_became_customer = '2016-02-17 08:26:23'",
+      "pred_sql": "SELECT T1.address_id FROM Addresses AS T1 JOIN Staff AS T2 ON T1.address_id = T2.staff_address_id JOIN Customers AS T3 ON T1.address_id = T3.customer_address_id WHERE T3.date_became_customer = '2016-02-17 08:26:23'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.74
+    },
+    {
+      "uid": "261177ce-d8b4-4df2-a04b-f5002456ef30",
+      "question": "Where are the addresses linked to customers named Koelpin who were born on 1996-11-07 05:30:55, have email mayert.judy@example.com, owe at most 8144.0, and are served by staff whose middle name is Clarabelle?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN staff ON addresses.address_id = staff.staff_address_id\nJOIN customers ON addresses.address_id = customers.customer_address_id\nWHERE customers.date_of_birth = '1996-11-07 05:30:55' AND staff.middle_name = 'Clarabelle' AND customers.last_name = 'Koelpin' AND customers.amount_outstanding <= 8144.0 AND customers.email_address = 'mayert.judy@example.com'",
+      "pred_sql": "SELECT T1.address_id FROM Addresses AS T1 INNER JOIN Customers AS T2 ON T1.address_id = T2.customer_address_id INNER JOIN Lessons AS T3 ON T2.customer_id = T3.customer_id INNER JOIN Staff AS T4 ON T3.staff_id = T4.staff_id WHERE T2.last_name = 'Koelpin' AND T2.date_of_birth = '1996-11-07 05:30:55' AND T2.email_address = 'mayert.judy@example.com' AND T2.amount_outstanding <= 8144.0 AND T4.middle_name = 'Clarabelle'",
+      "strategy": "2iM",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.18
+    },
+    {
+      "uid": "447f8439-5101-4654-ba2a-44e8c5010c99",
+      "question": "Which addresses are linked to staff who joined exactly on 2017-10-21 17:20:57 and left on or after 2018-03-04 17:13:53 with nickname lsenger, and customers named Rylan Goodwin with phone number 1-387-884-0656, customer status Bad Customer, and who became customers on or after 2017-11-25 01:42:26?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN staff ON addresses.address_id = staff.staff_address_id\nJOIN customers ON addresses.address_id = customers.customer_address_id\nWHERE staff.date_joined_staff = '2017-10-21 17:20:57' AND customers.first_name = 'Rylan' AND customers.phone_number = '1-387-884-0656' AND customers.date_became_customer >= '2017-11-25 01:42:26' AND staff.date_left_staff >= '2018-03-04 17:13:53' AND customers.customer_status_code = 'Bad Customer' AND staff.nickname = 'lsenger' AND customers.last_name = 'Goodwin'",
+      "pred_sql": "SELECT Addresses.address_id FROM Addresses JOIN Staff ON Addresses.address_id = Staff.staff_address_id JOIN Customers ON Addresses.address_id = Customers.customer_address_id WHERE Staff.date_joined_staff = '2017-10-21 17:20:57' AND Staff.date_left_staff >= '2018-03-04 17:13:53' AND Staff.nickname = 'lsenger' AND Customers.first_name = 'Rylan' AND Customers.last_name = 'Goodwin' AND Customers.phone_number = '1-387-884-0656' AND Customers.customer_status_code = 'Bad Customer' AND Customers.date_became_customer >= '2017-11-25 01:42:26'",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 13.67
+    },
+    {
+      "uid": "49e6b022-ecd3-42fe-9971-f87f08e7699e",
+      "question": "Which addresses are associated with staff whose middle name is Madelyn and customers born on or before 1994-05-07 01:32:16?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN staff ON addresses.address_id = staff.staff_address_id\nJOIN customers ON addresses.address_id = customers.customer_address_id\nWHERE staff.middle_name = 'Madelyn' AND customers.date_of_birth <= '1994-05-07 01:32:16'",
+      "pred_sql": "SELECT T1.address_id FROM Addresses AS T1 JOIN Staff AS T2 ON T1.address_id = T2.staff_address_id JOIN Customers AS T3 ON T1.address_id = T3.customer_address_id WHERE T2.middle_name = 'Madelyn' AND T3.date_of_birth <= '1994-05-07 01:32:16'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 13.52
+    },
+    {
+      "uid": "4b3f0691-e1e9-4d6f-8d5b-829e5abbdb6f",
+      "question": "What addresses in the USA are linked to staff with nickname bogisich.geovany born on or after 1998-04-27 12:55:05 and customers named Mertz born exactly on 1991-12-05 02:50:15 who owe at most 7093.0?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN staff ON addresses.address_id = staff.staff_address_id\nJOIN customers ON addresses.address_id = customers.customer_address_id\nWHERE staff.date_of_birth >= '1998-04-27 12:55:05' AND customers.date_of_birth = '1991-12-05 02:50:15' AND customers.last_name = 'Mertz' AND staff.nickname = 'bogisich.geovany' AND addresses.country = 'USA' AND customers.amount_outstanding <= 7093.0",
+      "pred_sql": "SELECT T1.address_id FROM Addresses AS T1 JOIN Staff AS T2 ON T1.address_id = T2.staff_address_id JOIN Customers AS T3 ON T1.address_id = T3.customer_address_id WHERE T1.country = 'USA' AND T2.nickname = 'bogisich.geovany' AND T2.date_of_birth >= '1998-04-27 12:55:05' AND T3.last_name = 'Mertz' AND T3.date_of_birth = '1991-12-05 02:50:15' AND T3.amount_outstanding <= 7093.0",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.14
+    },
+    {
+      "uid": "65f191af-db0e-4c14-a74c-7b13892af36e",
+      "question": "Where are the addresses linked to staff whose date of birth is exactly on 2005-05-02 06:23:36, who joined on 2016-05-26 00:55:07 with the nickname gabe21, and customers named Marina with customer status code Bad Customer and cell mobile phone number 848-099-2095x785?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN staff ON addresses.address_id = staff.staff_address_id\nJOIN customers ON addresses.address_id = customers.customer_address_id\nWHERE staff.date_of_birth = '2005-05-02 06:23:36' AND customers.first_name = 'Marina' AND staff.date_joined_staff = '2016-05-26 00:55:07' AND staff.nickname = 'gabe21' AND customers.customer_status_code = 'Bad Customer' AND customers.cell_mobile_phone_number = '848-099-2095x785'",
+      "pred_sql": "SELECT T1.address_id FROM Addresses AS T1 JOIN Staff AS T2 ON T1.address_id = T2.staff_address_id JOIN Customers AS T3 ON T1.address_id = T3.customer_address_id WHERE T2.date_of_birth = '2005-05-02 06:23:36' AND T2.date_joined_staff = '2016-05-26 00:55:07' AND T2.nickname = 'gabe21' AND T3.first_name = 'Marina' AND T3.customer_status_code = 'Bad Customer' AND T3.cell_mobile_phone_number = '848-099-2095x785'",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 14.67
+    },
+    {
+      "uid": "76e9395e-c17c-4552-9d42-094a076307f6",
+      "question": "Which addresses in Georgia, USA are linked to staff who joined on 2016-05-01 02:22:45 and left on 2018-03-09 05:08:35, and are associated with customers whose status is Bad Customer?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN staff ON addresses.address_id = staff.staff_address_id\nJOIN customers ON addresses.address_id = customers.customer_address_id\nWHERE staff.date_joined_staff = '2016-05-01 02:22:45' AND addresses.country = 'USA' AND addresses.state_province_county = 'Georgia' AND customers.customer_status_code = 'Bad Customer' AND staff.date_left_staff = '2018-03-09 05:08:35'",
+      "pred_sql": "SELECT DISTINCT T1.address_id FROM Addresses AS T1 JOIN Staff AS T2 ON T1.address_id = T2.staff_address_id JOIN Customers AS T3 ON T1.address_id = T3.customer_address_id WHERE T1.state_province_county = 'Georgia' AND T1.country = 'USA' AND T2.date_joined_staff = '2016-05-01 02:22:45' AND T2.date_left_staff = '2018-03-09 05:08:35' AND T3.customer_status_code = 'Bad Customer'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 7.27
+    },
+    {
+      "uid": "7c24a2fd-d872-41d6-93ae-db8107e230ca",
+      "question": "Which addresses in Ericamouth are linked to both staff members and customers?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN staff ON addresses.address_id = staff.staff_address_id\nJOIN customers ON addresses.address_id = customers.customer_address_id\nWHERE addresses.city = 'Ericamouth'",
+      "pred_sql": "SELECT T1.address_id FROM Addresses AS T1 JOIN Staff AS T2 ON T1.address_id = T2.staff_address_id JOIN Customers AS T3 ON T1.address_id = T3.customer_address_id WHERE T1.city = 'Ericamouth' GROUP BY T1.address_id",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 6.56
+    },
+    {
+      "uid": "7c62c601-2946-42f1-ac6d-d8407886cbae",
+      "question": "Which addresses are linked to staff born exactly on 2000-06-13 18:09:11 and customers named Rylan whose customer status code is Bad Customer?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN staff ON addresses.address_id = staff.staff_address_id\nJOIN customers ON addresses.address_id = customers.customer_address_id\nWHERE staff.date_of_birth = '2000-06-13 18:09:11' AND customers.customer_status_code = 'Bad Customer' AND customers.first_name = 'Rylan'",
+      "pred_sql": "SELECT DISTINCT T1.address_id FROM Addresses AS T1 JOIN Staff AS T2 ON T1.address_id = T2.staff_address_id JOIN Customers AS T3 ON T1.address_id = T3.customer_address_id WHERE T2.date_of_birth = '2000-06-13 18:09:11' AND T3.first_name = 'Rylan' AND T3.customer_status_code = 'Bad Customer'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 7.6
+    },
+    {
+      "uid": "8e43a802-cd14-436d-99a2-a5848a0ccaa9",
+      "question": "Where are the addresses located in Washington that belong to staff with the middle name Benny and customers whose email is wehner.harold@example.com and date of birth is 1988-09-19 14:45:56?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN staff ON addresses.address_id = staff.staff_address_id\nJOIN customers ON addresses.address_id = customers.customer_address_id\nWHERE addresses.state_province_county = 'Washington' AND staff.middle_name = 'Benny' AND customers.email_address = 'wehner.harold@example.com' AND customers.date_of_birth = '1988-09-19 14:45:56'",
+      "pred_sql": "SELECT T1.address_id FROM Addresses AS T1 JOIN Staff AS T2 ON T1.address_id = T2.staff_address_id JOIN Customers AS T3 ON T1.address_id = T3.customer_address_id WHERE T1.state_province_county = 'Washington' AND T2.middle_name = 'Benny' AND T3.email_address = 'wehner.harold@example.com' AND T3.date_of_birth = '1988-09-19 14:45:56'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 4.3
+    },
+    {
+      "uid": "96505b97-2441-4fa0-bbf9-81c20b634111",
+      "question": "Which addresses belong to customers named Dameon who are Bad Customers born on or after 1996-08-30 06:17:50, with an outstanding amount of 9332.0 and became customers on or before 2015-09-25 13:59:21, while the associated staff left exactly on 2018-02-26 17:56:31?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN staff ON addresses.address_id = staff.staff_address_id\nJOIN customers ON addresses.address_id = customers.customer_address_id\nWHERE customers.customer_status_code = 'Bad Customer' AND customers.date_of_birth >= '1996-08-30 06:17:50' AND customers.first_name = 'Dameon' AND staff.date_left_staff = '2018-02-26 17:56:31' AND customers.date_became_customer <= '2015-09-25 13:59:21' AND customers.amount_outstanding = 9332.0",
+      "pred_sql": "SELECT T1.address_id FROM Addresses AS T1 JOIN Customers AS T2 ON T1.address_id = T2.customer_address_id JOIN Lessons AS T3 ON T2.customer_id = T3.customer_id JOIN Staff AS T4 ON T3.staff_id = T4.staff_id WHERE T2.first_name = 'Dameon' AND T2.customer_status_code = 'Bad Customer' AND T2.date_of_birth >= '1996-08-30 06:17:50' AND T2.amount_outstanding = 9332.0 AND T2.date_became_customer <= '2015-09-25 13:59:21' AND T4.date_left_staff = '2018-02-26 17:56:31'",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.0
+    },
+    {
+      "uid": "9b190607-d3f1-4aaf-a02a-19fb8b64ec8b",
+      "question": "Where are the addresses in the USA linked to staff who joined on or after 2016-06-05 22:22:23 and left exactly on 2018-03-14 07:14:37, with customers named Millie born exactly on 1991-02-10 00:42:17, having email asha.kilback@example.org and at least 5687.0 amount outstanding?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN staff ON addresses.address_id = staff.staff_address_id\nJOIN customers ON addresses.address_id = customers.customer_address_id\nWHERE staff.date_left_staff = '2018-03-14 07:14:37' AND addresses.country = 'USA' AND customers.amount_outstanding >= 5687.0 AND staff.date_joined_staff >= '2016-06-05 22:22:23' AND customers.date_of_birth = '1991-02-10 00:42:17' AND customers.first_name = 'Millie' AND customers.email_address = 'asha.kilback@example.org'",
+      "pred_sql": "SELECT T1.address_id FROM Addresses AS T1 JOIN Staff AS T2 ON T1.address_id = T2.staff_address_id JOIN Lessons AS T3 ON T2.staff_id = T3.staff_id JOIN Customers AS T4 ON T3.customer_id = T4.customer_id WHERE T1.country = 'USA' AND T2.date_joined_staff >= '2016-06-05 22:22:23' AND T2.date_left_staff = '2018-03-14 07:14:37' AND T4.first_name = 'Millie' AND T4.date_of_birth = '1991-02-10 00:42:17' AND T4.email_address = 'asha.kilback@example.org' AND T4.amount_outstanding >= 5687.0",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 6.4
+    },
+    {
+      "uid": "a1f7da42-cd2e-4223-bd02-d8f9f18408eb",
+      "question": "What addresses are linked to staff whose middle name is Duane and who left on 2018-03-05 18:30:12, also associated with customers?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN staff ON addresses.address_id = staff.staff_address_id\nJOIN customers ON addresses.address_id = customers.customer_address_id\nWHERE staff.date_left_staff = '2018-03-05 18:30:12' AND staff.middle_name = 'Duane'",
+      "pred_sql": "SELECT DISTINCT T1.address_id FROM Addresses AS T1 JOIN Staff AS T2 ON T1.address_id = T2.staff_address_id JOIN Customers AS T3 ON T1.address_id = T3.customer_address_id WHERE T2.middle_name = 'Duane' AND T2.date_left_staff = '2018-03-05 18:30:12'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 6.25
+    },
+    {
+      "uid": "a3009017-387f-4800-8712-f046000285b8",
+      "question": "Which addresses are linked to customers who became customers on or after 2016-11-30 10:37:41 with phone number (297)122-0086, email karina.carroll@example.net, and date of birth 1994-05-07 01:32:16, and staff with middle name Madelyn, last name Macejkovic, and who joined on or after 2017-06-04 14:30:41, where the address line 1 is 43235 Jazmin Mountain Suite 251?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN staff ON addresses.address_id = staff.staff_address_id\nJOIN customers ON addresses.address_id = customers.customer_address_id\nWHERE customers.date_became_customer >= '2016-11-30 10:37:41' AND staff.middle_name = 'Madelyn' AND staff.date_joined_staff >= '2017-06-04 14:30:41' AND staff.last_name = 'Macejkovic' AND customers.phone_number = '(297)122-0086' AND customers.email_address = 'karina.carroll@example.net' AND customers.date_of_birth = '1994-05-07 01:32:16' AND addresses.line_1_number_building = '43235 Jazmin Mountain Suite 251'",
+      "pred_sql": "SELECT T1.address_id FROM Addresses AS T1 JOIN Customers AS T2 ON T1.address_id = T2.customer_address_id JOIN Staff AS T3 ON T1.address_id = T3.staff_address_id WHERE T2.date_became_customer >= '2016-11-30 10:37:41' AND T2.phone_number = '(297)122-0086' AND T2.email_address = 'karina.carroll@example.net' AND T2.date_of_birth = '1994-05-07 01:32:16' AND T3.middle_name = 'Madelyn' AND T3.last_name = 'Macejkovic' AND T3.date_joined_staff >= '2017-06-04 14:30:41' AND T1.line_1_number_building = '43235 Jazmin Mountain Suite 251'",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 6.5
+    },
+    {
+      "uid": "aff082b1-d45d-4664-90ea-659c1b29b015",
+      "question": "What addresses are linked to a customer whose email_address is nichole59@example.com and who became a customer exactly on 2017-11-25 01:42:26, and to staff where first_name is Rebekah?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN staff ON addresses.address_id = staff.staff_address_id\nJOIN customers ON addresses.address_id = customers.customer_address_id\nWHERE customers.date_became_customer = '2017-11-25 01:42:26' AND staff.first_name = 'Rebekah' AND customers.email_address = 'nichole59@example.com'",
+      "pred_sql": "SELECT T1.address_id FROM Addresses AS T1 JOIN Customers AS T2 ON T1.address_id = T2.customer_address_id JOIN Staff AS T3 ON T1.address_id = T3.staff_address_id WHERE T2.email_address = 'nichole59@example.com' AND T2.date_became_customer = '2017-11-25 01:42:26' AND T3.first_name = 'Rebekah'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 4.5
+    },
+    {
+      "uid": "b7def19c-0842-417b-bc07-99a1800cbc0f",
+      "question": "Which addresses located in the USA have both related staff members and customers, where at least one customer\u2019s first name is exactly 'Dameon'?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN staff ON addresses.address_id = staff.staff_address_id\nJOIN customers ON addresses.address_id = customers.customer_address_id\nWHERE addresses.country = 'USA' AND customers.first_name = 'Dameon'",
+      "pred_sql": "SELECT DISTINCT T1.address_id FROM Addresses AS T1 JOIN Staff AS T2 ON T1.address_id = T2.staff_address_id JOIN Customers AS T3 ON T1.address_id = T3.customer_address_id WHERE T1.country = 'USA' AND T3.first_name = 'Dameon'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 5.1
+    },
+    {
+      "uid": "d5905190-17d4-40b7-b6c4-3b20bba17129",
+      "question": "Which addresses are linked to customers whose cell mobile phone number is (630)964-2426 and staff members whose nickname is norma73?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN staff ON addresses.address_id = staff.staff_address_id\nJOIN customers ON addresses.address_id = customers.customer_address_id\nWHERE customers.cell_mobile_phone_number = '(630)964-2426' AND staff.nickname = 'norma73'",
+      "pred_sql": "SELECT T1.address_id FROM Addresses AS T1 JOIN Customers AS T2 ON T1.address_id = T2.customer_address_id JOIN Staff AS T3 ON T1.address_id = T3.staff_address_id WHERE T2.cell_mobile_phone_number = '(630)964-2426' AND T3.nickname = 'norma73'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 4.57
+    },
+    {
+      "uid": "fa2b94b9-f991-45a9-9cdd-cae49ddddc53",
+      "question": "Which addresses in Port Melyssa are linked to staff where the last name is Mraz and to customers who became customers exactly on 2015-09-25 13:59:21?",
+      "gold_sql": "SELECT addresses.address_id FROM addresses\nJOIN staff ON addresses.address_id = staff.staff_address_id\nJOIN customers ON addresses.address_id = customers.customer_address_id\nWHERE customers.date_became_customer = '2015-09-25 13:59:21' AND staff.last_name = 'Mraz' AND addresses.city = 'Port Melyssa'",
+      "pred_sql": "SELECT T1.address_id FROM Addresses AS T1 JOIN Staff AS T2 ON T1.address_id = T2.staff_address_id JOIN Customers AS T3 ON T1.address_id = T3.customer_address_id WHERE T1.city = 'Port Melyssa' AND T2.last_name = 'Mraz' AND T3.date_became_customer = '2015-09-25 13:59:21'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.6
+    }
+  ]
+}

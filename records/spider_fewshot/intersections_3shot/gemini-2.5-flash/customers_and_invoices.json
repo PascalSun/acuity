@@ -1,0 +1,179 @@
+{
+  "db_id": "customers_and_invoices",
+  "model": "gemini-2.5-flash",
+  "provider": "gemini",
+  "tag": "gemini-2.5-flash",
+  "n": 15,
+  "n_correct": 13,
+  "accuracy": 0.8666666666666667,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-05T06:52:11.689382+00:00",
+  "records": [
+    {
+      "uid": "0d6e581b-e3df-460d-a24f-38e680bc74f0",
+      "question": "Which customers with the login name exactly equal to 'lowe.wilber' and the phone number exactly equal to '06015518212' have placed orders on or after '2017-11-05 15:32:38' and also have associated accounts records?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN orders ON customers.customer_id = orders.customer_id\nJOIN accounts ON customers.customer_id = accounts.customer_id\nWHERE customers.phone_number = '06015518212' AND orders.date_order_placed >= '2017-11-05 15:32:38' AND customers.login_name = 'lowe.wilber'",
+      "pred_sql": "SELECT DISTINCT T1.customer_id FROM Customers AS T1 JOIN Orders AS T2 ON T1.customer_id = T2.customer_id JOIN Accounts AS T3 ON T1.customer_id = T3.customer_id WHERE T1.login_name = 'lowe.wilber' AND T1.phone_number = '06015518212' AND T2.date_order_placed >= '2017-11-05 15:32:38'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.16
+    },
+    {
+      "uid": "2000ee22-bff8-48e4-9557-53f788fd42d2",
+      "question": "Who are the customers that are exactly female and live in Mississippi with both orders and accounts?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN orders ON customers.customer_id = orders.customer_id\nJOIN accounts ON customers.customer_id = accounts.customer_id\nWHERE customers.gender = '0' AND customers.state_county_province = 'Mississippi'",
+      "pred_sql": "SELECT DISTINCT T1.customer_id FROM Customers AS T1 JOIN Orders AS T2 ON T1.customer_id = T2.customer_id JOIN Accounts AS T3 ON T1.customer_id = T3.customer_id WHERE T1.gender = 'F' AND T1.state_county_province = 'Mississippi'",
+      "strategy": "2iE",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.41
+    },
+    {
+      "uid": "31383cf0-f974-47f0-a10f-6cfe2f42ab7a",
+      "question": "Which customers have the login name exactly 'feeney.lauriane', have related orders and accounts records with other_account_details exactly 'VIP', and whose state_county_province is exactly 'Arkansas', customer_middle_initial is exactly 'K', town_city is exactly 'New Nikolas', phone_number is exactly '(488)524-5345', and email_address is exactly 'homenick.ambrose@example.net'?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN orders ON customers.customer_id = orders.customer_id\nJOIN accounts ON customers.customer_id = accounts.customer_id\nWHERE customers.login_name = 'feeney.lauriane' AND accounts.other_account_details = 'VIP' AND customers.state_county_province = 'Arkansas' AND customers.customer_middle_initial = 'K' AND customers.town_city = 'New Nikolas' AND customers.phone_number = '(488)524-5345' AND customers.email_address = 'homenick.ambrose@example.net'",
+      "pred_sql": "SELECT T1.customer_id FROM Customers AS T1 JOIN Orders AS T2 ON T1.customer_id = T2.customer_id JOIN Accounts AS T3 ON T1.customer_id = T3.customer_id WHERE T1.login_name = 'feeney.lauriane' AND T3.other_account_details = 'VIP' AND T1.state_county_province = 'Arkansas' AND T1.customer_middle_initial = 'K' AND T1.town_city = 'New Nikolas' AND T1.phone_number = '(488)524-5345' AND T1.email_address = 'homenick.ambrose@example.net'",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.29
+    },
+    {
+      "uid": "3728c8f3-7ffb-4b29-8cec-25d809d30bf5",
+      "question": "Which customers who have recorded orders and accounts have a middle initial exactly equal to 'M', a phone number exactly equal to '06015518212', and a last name exactly equal to 'Keeling'?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN orders ON customers.customer_id = orders.customer_id\nJOIN accounts ON customers.customer_id = accounts.customer_id\nWHERE customers.customer_middle_initial = 'M' AND customers.phone_number = '06015518212' AND customers.customer_last_name = 'Keeling'",
+      "pred_sql": "SELECT T1.customer_id FROM Customers AS T1 JOIN Orders AS T2 ON T1.customer_id = T2.customer_id JOIN Accounts AS T3 ON T1.customer_id = T3.customer_id WHERE T1.customer_middle_initial = 'M' AND T1.phone_number = '06015518212' AND T1.customer_last_name = 'Keeling'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.02
+    },
+    {
+      "uid": "3db00cd5-1c82-46d5-ac32-4bbe089d8c48",
+      "question": "Which customers have the last name exactly equal to 'Keeling', the first name exactly equal to 'Meaghan', the phone number exactly equal to '06015518212', the email address exactly equal to 'pyundt@example.org', the town or city exactly equal to 'Kenshire', the country exactly equal to 'USA', and who also have recorded orders and accounts?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN orders ON customers.customer_id = orders.customer_id\nJOIN accounts ON customers.customer_id = accounts.customer_id\nWHERE customers.customer_last_name = 'Keeling' AND customers.phone_number = '06015518212' AND customers.country = 'USA' AND customers.customer_first_name = 'Meaghan' AND customers.email_address = 'pyundt@example.org' AND customers.town_city = 'Kenshire'",
+      "pred_sql": "SELECT T1.customer_id FROM Customers AS T1 JOIN Orders AS T2 ON T1.customer_id = T2.customer_id JOIN Accounts AS T3 ON T1.customer_id = T3.customer_id WHERE T1.customer_last_name = 'Keeling' AND T1.customer_first_name = 'Meaghan' AND T1.phone_number = '06015518212' AND T1.email_address = 'pyundt@example.org' AND T1.town_city = 'Kenshire' AND T1.country = 'USA'",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.69
+    },
+    {
+      "uid": "5b868a8f-82c8-4138-b009-e99b8d1c4745",
+      "question": "Which customers named Ruby with middle initial K live in East Stephaniafort, SouthDakota, have a login password of eff2c0dbf972481ba23c, and hold an account named 429?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN orders ON customers.customer_id = orders.customer_id\nJOIN accounts ON customers.customer_id = accounts.customer_id\nWHERE customers.town_city = 'East Stephaniafort' AND customers.login_password = 'eff2c0dbf972481ba23c' AND customers.state_county_province = 'SouthDakota' AND accounts.account_name = '429' AND customers.customer_middle_initial = 'K' AND customers.customer_first_name = 'Ruby'",
+      "pred_sql": "SELECT T1.customer_id FROM Customers AS T1 JOIN Accounts AS T2 ON T1.customer_id = T2.customer_id WHERE T1.customer_first_name = 'Ruby' AND T1.customer_middle_initial = 'K' AND T1.town_city = 'East Stephaniafort' AND T1.state_county_province = 'SouthDakota' AND T1.login_password = 'eff2c0dbf972481ba23c' AND T2.account_name = '429'",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.92
+    },
+    {
+      "uid": "689d1a87-22ac-4747-9aa9-2c8166ed289e",
+      "question": "What customers living in Carleefort, Montana, with the last name Muller, email lew.nicolas@example.org, gender 0, and login password 5fe7c12dc3176ddf67c4 opened accounts on or after 2014-05-30 12:16:52 and placed orders since 2012-06-27 20:49:56?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN orders ON customers.customer_id = orders.customer_id\nJOIN accounts ON customers.customer_id = accounts.customer_id\nWHERE customers.login_password = '5fe7c12dc3176ddf67c4' AND customers.town_city = 'Carleefort' AND customers.gender = '0' AND customers.email_address = 'lew.nicolas@example.org' AND customers.customer_last_name = 'Muller' AND accounts.date_account_opened >= '2014-05-30 12:16:52' AND customers.state_county_province = 'Montana' AND orders.date_order_placed >= '2012-06-27 20:49:56'",
+      "pred_sql": "SELECT T1.customer_id FROM Customers AS T1 JOIN Accounts AS T2 ON T1.customer_id = T2.customer_id JOIN Orders AS T3 ON T1.customer_id = T3.customer_id WHERE T1.town_city = 'Carleefort' AND T1.state_county_province = 'Montana' AND T1.customer_last_name = 'Muller' AND T1.email_address = 'lew.nicolas@example.org' AND T1.gender = '0' AND T1.login_password = '5fe7c12dc3176ddf67c4' AND T2.date_account_opened >= '2014-05-30 12:16:52' AND T3.date_order_placed >= '2012-06-27 20:49:56'",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.95
+    },
+    {
+      "uid": "82abc6f1-02e7-42ea-9d6f-0e7271a5d3a3",
+      "question": "Which customers living in Kenshire have the login password exactly e67856613cd71f1b2884 and are associated with both accounts and orders?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN orders ON customers.customer_id = orders.customer_id\nJOIN accounts ON customers.customer_id = accounts.customer_id\nWHERE customers.login_password = 'e67856613cd71f1b2884' AND customers.town_city = 'Kenshire'",
+      "pred_sql": "SELECT DISTINCT T1.customer_id FROM Customers AS T1 JOIN Accounts AS T2 ON T1.customer_id = T2.customer_id JOIN Orders AS T3 ON T1.customer_id = T3.customer_id WHERE T1.town_city = 'Kenshire' AND T1.login_password = 'e67856613cd71f1b2884'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.82
+    },
+    {
+      "uid": "a50af3f6-cd76-4b76-8990-46f6b3fb2418",
+      "question": "Who are the customers named Ruby from East Stephaniafort with phone number 1-546-302-5676, email gwolff@example.net, and login password eff2c0dbf972481ba23c who have an account named 429 opened on or after 2016-04-25 21:49:17?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN orders ON customers.customer_id = orders.customer_id\nJOIN accounts ON customers.customer_id = accounts.customer_id\nWHERE customers.customer_first_name = 'Ruby' AND accounts.date_account_opened >= '2016-04-25 21:49:17' AND customers.town_city = 'East Stephaniafort' AND customers.login_password = 'eff2c0dbf972481ba23c' AND customers.phone_number = '1-546-302-5676' AND customers.email_address = 'gwolff@example.net' AND accounts.account_name = '429'",
+      "pred_sql": "SELECT T1.customer_id FROM Customers AS T1 JOIN Accounts AS T2 ON T1.customer_id = T2.customer_id WHERE T1.customer_first_name = 'Ruby' AND T1.town_city = 'East Stephaniafort' AND T1.phone_number = '1-546-302-5676' AND T1.email_address = 'gwolff@example.net' AND T1.login_password = 'eff2c0dbf972481ba23c' AND T2.account_name = '429' AND T2.date_account_opened >= '2016-04-25 21:49:17'",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.75
+    },
+    {
+      "uid": "bf372925-387e-447c-a7d6-7e12e785385b",
+      "question": "Which customers have placed orders on or before 2016-04-15 03:33:59 and have associated accounts?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN orders ON customers.customer_id = orders.customer_id\nJOIN accounts ON customers.customer_id = accounts.customer_id\nWHERE orders.date_order_placed <= '2016-04-15 03:33:59'",
+      "pred_sql": "SELECT DISTINCT T1.customer_id FROM Customers AS T1 JOIN Orders AS T2 ON T1.customer_id = T2.customer_id JOIN Accounts AS T3 ON T1.customer_id = T3.customer_id WHERE T2.date_order_placed <= '2016-04-15 03:33:59'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.72
+    },
+    {
+      "uid": "bf45bba9-20ef-4f8e-b50e-dbe400e6de14",
+      "question": "Which customers with the last name Keeling and gender 0 have accounts that were opened exactly on 2012-05-04 18:50:32?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN orders ON customers.customer_id = orders.customer_id\nJOIN accounts ON customers.customer_id = accounts.customer_id\nWHERE accounts.date_account_opened = '2012-05-04 18:50:32' AND customers.gender = '0' AND customers.customer_last_name = 'Keeling'",
+      "pred_sql": "SELECT T1.customer_id FROM Customers AS T1 JOIN Accounts AS T2 ON T1.customer_id = T2.customer_id WHERE T1.customer_last_name = 'Keeling' AND T1.gender = '0' AND T2.date_account_opened = '2012-05-04 18:50:32'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.59
+    },
+    {
+      "uid": "c029a8d9-7c4b-42fc-8c3c-4828042717d6",
+      "question": "Who are the customers with a login password of 5fe7c12dc3176ddf67c4 who placed an order exactly on 2012-08-25 07:51:54?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN orders ON customers.customer_id = orders.customer_id\nJOIN accounts ON customers.customer_id = accounts.customer_id\nWHERE customers.login_password = '5fe7c12dc3176ddf67c4' AND orders.date_order_placed = '2012-08-25 07:51:54'",
+      "pred_sql": "SELECT T1.customer_id FROM Customers AS T1 JOIN Orders AS T2 ON T1.customer_id = T2.customer_id WHERE T1.login_password = '5fe7c12dc3176ddf67c4' AND T2.date_order_placed = '2012-08-25 07:51:54'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.98
+    },
+    {
+      "uid": "df509869-9265-46a7-9ab2-e934ab5ef626",
+      "question": "Which customers have the first name exactly 'Joesph', the middle initial exactly 'K', reside in the town or city exactly 'New Nikolas', have at least one related order, and have an account with the exact account name '520' that was opened exactly at '2017-05-29 16:45:17'?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN orders ON customers.customer_id = orders.customer_id\nJOIN accounts ON customers.customer_id = accounts.customer_id\nWHERE customers.town_city = 'New Nikolas' AND accounts.account_name = '520' AND customers.customer_first_name = 'Joesph' AND customers.customer_middle_initial = 'K' AND accounts.date_account_opened = '2017-05-29 16:45:17'",
+      "pred_sql": "SELECT DISTINCT T1.customer_id FROM Customers AS T1 JOIN Orders AS T2 ON T1.customer_id = T2.customer_id JOIN Accounts AS T3 ON T1.customer_id = T3.customer_id WHERE T1.customer_first_name = 'Joesph' AND T1.customer_middle_initial = 'K' AND T1.town_city = 'New Nikolas' AND T3.account_name = '520' AND T3.date_account_opened = '2017-05-29 16:45:17'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.28
+    },
+    {
+      "uid": "efdef550-5409-48f6-be31-55318275e4ae",
+      "question": "Who are the customers with the last name Boyle, a login name of dthiel, and VIP account details?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN orders ON customers.customer_id = orders.customer_id\nJOIN accounts ON customers.customer_id = accounts.customer_id\nWHERE customers.customer_last_name = 'Boyle' AND accounts.other_account_details = 'VIP' AND customers.login_name = 'dthiel'",
+      "pred_sql": "SELECT T1.customer_id FROM Customers AS T1 INNER JOIN Accounts AS T2 ON T1.customer_id = T2.customer_id WHERE T1.customer_last_name = 'Boyle' AND T1.login_name = 'dthiel' AND T2.other_account_details = 'VIP'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.8
+    },
+    {
+      "uid": "ff165d34-90e7-45fd-acf7-757728cd2171",
+      "question": "Which customers that are exactly female have both placed orders and hold accounts?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN orders ON customers.customer_id = orders.customer_id\nJOIN accounts ON customers.customer_id = accounts.customer_id\nWHERE customers.gender = '0'",
+      "pred_sql": "SELECT DISTINCT T1.customer_id FROM Customers AS T1 JOIN Orders AS T2 ON T1.customer_id = T2.customer_id JOIN Accounts AS T3 ON T1.customer_id = T3.customer_id WHERE T1.gender = 'F'",
+      "strategy": "2iE",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.72
+    }
+  ]
+}

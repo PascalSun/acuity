@@ -1,0 +1,201 @@
+{
+  "db_id": "products_for_hire",
+  "model": "gemini-2.5-flash",
+  "provider": "gemini",
+  "tag": "gemini-2.5-flash",
+  "n": 17,
+  "n_correct": 11,
+  "accuracy": 0.6470588235294118,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-05T06:34:02.673754+00:00",
+  "records": [
+    {
+      "uid": "01a165f3-1ce8-4125-900b-44d75338777e",
+      "question": "How many bookings with at least 3 products booked and a discount of at least 48.73 have a status date on or after 2018-03-22 00:16:58 and ended on or after 2017-10-02 07:28:09?",
+      "gold_sql": "SELECT bookings.booking_id FROM bookings\nJOIN products_booked ON bookings.booking_id = products_booked.booking_id\nJOIN view_product_availability ON bookings.booking_id = view_product_availability.booking_id\nWHERE products_booked.booked_count >= 3 AND bookings.amount_of_discount >= 48.73 AND view_product_availability.status_date >= '2018-03-22 00:16:58' AND bookings.booking_end_date >= '2017-10-02 07:28:09'",
+      "pred_sql": "SELECT DISTINCT T1.booking_id FROM Bookings AS T1 JOIN Products_Booked AS T2 ON T1.booking_id = T2.booking_id JOIN View_Product_Availability AS T3 ON T1.booking_id = T3.booking_id WHERE T2.booked_count >= 3 AND T1.amount_of_discount >= 48.73 AND T3.status_date >= '2018-03-22 00:16:58' AND T1.booking_end_date >= '2017-10-02 07:28:09'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 10.23
+    },
+    {
+      "uid": "0b56d06f-3b92-4a74-a222-62004ca184e8",
+      "question": "Which bookings have a booking end date exactly equal to '2017-10-11 03:00:15', a booking status code exactly equal to 'Provisional', are associated with customers whose first name is exactly 'Marilou', have payments with a payment date exactly equal to '2018-03-22 15:00:23', and also have related records in the view_product_availability?",
+      "gold_sql": "SELECT bookings.booking_id FROM bookings\nJOIN customers ON bookings.customer_id = customers.customer_id\nJOIN payments ON bookings.booking_id = payments.booking_id\nJOIN view_product_availability ON bookings.booking_id = view_product_availability.booking_id\nWHERE payments.payment_date = '2018-03-22 15:00:23' AND bookings.booking_end_date = '2017-10-11 03:00:15' AND customers.first_name = 'Marilou' AND bookings.booking_status_code = 'Provisional'",
+      "pred_sql": "SELECT T1.booking_id FROM Bookings AS T1 JOIN Customers AS T2 ON T1.customer_id = T2.customer_id JOIN Payments AS T3 ON T1.booking_id = T3.booking_id JOIN View_Product_Availability AS T4 ON T1.booking_id = T4.booking_id WHERE T1.booking_end_date = '2017-10-11 03:00:15' AND T1.booking_status_code = 'Provisional' AND T2.first_name = 'Marilou' AND T3.payment_date = '2018-03-22 15:00:23'",
+      "strategy": "3iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.43
+    },
+    {
+      "uid": "4018bb39-d399-4be3-8a11-e5f60bb671f6",
+      "question": "Which bookings have an outstanding amount of 64.01, include products booked for exactly 102.76 that were not returned late, come from customers hired on or after 2018-03-04 08:59:40, and were returned damaged?",
+      "gold_sql": "SELECT bookings.booking_id FROM bookings\nJOIN customers ON bookings.customer_id = customers.customer_id\nJOIN products_booked ON bookings.booking_id = products_booked.booking_id\nWHERE products_booked.booked_amount = 102.76 AND customers.date_last_hire >= '2018-03-04 08:59:40' AND products_booked.returned_late_yn = '0' AND bookings.returned_damaged_yn = '1' AND bookings.amount_outstanding = 64.01",
+      "pred_sql": "SELECT T1.booking_id FROM Bookings AS T1 JOIN Products_Booked AS T2 ON T1.booking_id = T2.booking_id JOIN Customers AS T3 ON T1.customer_id = T3.customer_id WHERE T1.amount_outstanding = 64.01 AND T2.booked_amount = 102.76 AND T2.returned_late_yn = 'no' AND T3.date_last_hire >= '2018-03-04 08:59:40' AND T1.returned_damaged_yn = 'yes'",
+      "strategy": "2iM",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 6.4
+    },
+    {
+      "uid": "63800052-3366-47c9-b2ed-7bb981ced491",
+      "question": "What bookings involve Marilou Strosin who paid in full by Direct Debit on or before 2018-03-17 15:51:52, with product availability status on or after 2018-03-21 15:20:32?",
+      "gold_sql": "SELECT bookings.booking_id FROM bookings\nJOIN customers ON bookings.customer_id = customers.customer_id\nJOIN payments ON bookings.booking_id = payments.booking_id\nJOIN view_product_availability ON bookings.booking_id = view_product_availability.booking_id\nWHERE customers.first_name = 'Marilou' AND payments.payment_date <= '2018-03-17 15:51:52' AND payments.payment_type_code = 'Direct Debit' AND view_product_availability.status_date >= '2018-03-21 15:20:32' AND payments.amount_paid_in_full_yn = '1' AND customers.last_name = 'Strosin'",
+      "pred_sql": "SELECT T1.booking_id FROM Bookings AS T1 JOIN Customers AS T2 ON T1.customer_id = T2.customer_id JOIN Payments AS T3 ON T1.booking_id = T3.booking_id JOIN View_Product_Availability AS T4 ON T1.booking_id = T4.booking_id WHERE T2.first_name = 'Marilou' AND T2.last_name = 'Strosin' AND T3.amount_paid_in_full_yn = 'Y' AND T3.payment_type_code = 'Direct Debit' AND T3.payment_date <= '2018-03-17 15:51:52' AND T4.status_date >= '2018-03-21 15:20:32'",
+      "strategy": "3iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 4.28
+    },
+    {
+      "uid": "6947df01-c97c-44ac-b64f-3ee54348d507",
+      "question": "Which bookings have an amount of discount exactly 48.73, have related customers, have related products_booked with a booked amount at most 344.38 and a booked count exactly 1, have related view_product_availability records, have a booking end date at least '2017-10-02 07:28:09', and have an amount payable at least 273.28?",
+      "gold_sql": "SELECT bookings.booking_id FROM bookings\nJOIN customers ON bookings.customer_id = customers.customer_id\nJOIN products_booked ON bookings.booking_id = products_booked.booking_id\nJOIN view_product_availability ON bookings.booking_id = view_product_availability.booking_id\nWHERE bookings.amount_of_discount = 48.73 AND products_booked.booked_amount <= 344.38 AND bookings.booking_end_date >= '2017-10-02 07:28:09' AND products_booked.booked_count = 1 AND bookings.amount_payable >= 273.28",
+      "pred_sql": "SELECT T1.booking_id FROM Bookings AS T1 JOIN Customers AS T2 ON T1.customer_id = T2.customer_id JOIN Products_Booked AS T3 ON T1.booking_id = T3.booking_id JOIN View_Product_Availability AS T4 ON T1.booking_id = T4.booking_id WHERE T1.amount_of_discount = 48.73 AND T3.booked_amount <= 344.38 AND T3.booked_count = 1 AND T1.booking_end_date >= '2017-10-02 07:28:09' AND T1.amount_payable >= 273.28",
+      "strategy": "3iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.12
+    },
+    {
+      "uid": "76c73d0b-15a1-4ee6-87c1-077e614e8701",
+      "question": "What bookings with a provisional status have an amount of refund equal to 191.31, were made by good customers who are male and became customers on 2015-12-16 08:05:53, and have product availability that is not available on 2018-03-21 15:20:32?",
+      "gold_sql": "SELECT bookings.booking_id FROM bookings\nJOIN customers ON bookings.customer_id = customers.customer_id\nJOIN view_product_availability ON bookings.booking_id = view_product_availability.booking_id\nWHERE view_product_availability.status_date = '2018-03-21 15:20:32' AND bookings.booking_status_code = 'Provisional' AND customers.date_became_customer = '2015-12-16 08:05:53' AND customers.gender_mf = '1' AND view_product_availability.available_yn = '0' AND customers.good_or_bad_customer = 'good' AND bookings.amount_of_refund = 191.31",
+      "pred_sql": "SELECT T1.booking_id FROM Bookings AS T1 JOIN Customers AS T2 ON T1.customer_id = T2.customer_id JOIN View_Product_Availability AS T3 ON T1.booking_id = T3.booking_id WHERE T1.booking_status_code = 'provisional' AND T1.amount_of_refund = 191.31 AND T2.good_or_bad_customer = 'good' AND T2.gender_mf = 'M' AND T2.date_became_customer = '2015-12-16 08:05:53' AND T3.available_yn = 'N' AND T3.status_date = '2018-03-21 15:20:32'",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.96
+    },
+    {
+      "uid": "81891e03-0628-41da-8dcf-6b8b726a8fa4",
+      "question": "Which bookings with exactly 843 hires have products that are not returned late, where the payment type is Cash, the amount due is 785.73, and the amount paid is at most 685.32?",
+      "gold_sql": "SELECT bookings.booking_id FROM bookings\nJOIN payments ON bookings.booking_id = payments.booking_id\nJOIN products_booked ON bookings.booking_id = products_booked.booking_id\nWHERE products_booked.returned_late_yn = '0' AND payments.payment_type_code = 'Cash' AND bookings.count_hired = '843' AND payments.amount_due = 785.73 AND payments.amount_paid <= 685.32",
+      "pred_sql": "SELECT T1.booking_id FROM Bookings AS T1 JOIN Products_Booked AS T2 ON T1.booking_id = T2.booking_id JOIN Payments AS T3 ON T1.booking_id = T3.booking_id WHERE T1.count_hired = '843' AND T2.returned_late_yn = 'no' AND T3.payment_type_code = 'Cash' AND T3.amount_due = 785.73 AND T3.amount_paid <= 685.32",
+      "strategy": "2iM",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.72
+    },
+    {
+      "uid": "97e355cf-f3fd-4859-bde9-6eb661dfcc4c",
+      "question": "Which bookings have a count_hired of exactly 499 and were paid by Credit Card on or after 2018-03-23 13:24:33?",
+      "gold_sql": "SELECT bookings.booking_id FROM bookings\nJOIN customers ON bookings.customer_id = customers.customer_id\nJOIN payments ON bookings.booking_id = payments.booking_id\nJOIN products_booked ON bookings.booking_id = products_booked.booking_id\nWHERE bookings.count_hired = '499' AND payments.payment_date >= '2018-03-23 13:24:33' AND payments.payment_type_code = 'Credit Card'",
+      "pred_sql": "SELECT T1.booking_id FROM Bookings AS T1 JOIN Payments AS T2 ON T1.booking_id = T2.booking_id WHERE T1.count_hired = '499' AND T2.payment_type_code = 'Credit Card' AND T2.payment_date >= '2018-03-23 13:24:33'",
+      "strategy": "3iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.1
+    },
+    {
+      "uid": "9dcd9317-9475-40a9-be5d-0b37a9c47e5b",
+      "question": "Which bookings have an amount of refund at most 161.9 and have related customers and products booked?",
+      "gold_sql": "SELECT bookings.booking_id FROM bookings\nJOIN customers ON bookings.customer_id = customers.customer_id\nJOIN products_booked ON bookings.booking_id = products_booked.booking_id\nWHERE bookings.amount_of_refund <= 161.9",
+      "pred_sql": "SELECT T1.booking_id FROM Bookings AS T1 JOIN Customers AS T2 ON T1.customer_id = T2.customer_id JOIN Products_Booked AS T3 ON T1.booking_id = T3.booking_id WHERE T1.amount_of_refund <= 161.9",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.38
+    },
+    {
+      "uid": "9e1be2c1-83ab-49d3-9d53-696370580cee",
+      "question": "Which bookings have an amount outstanding at most 64.01 and also have related customers, payments, and products booked?",
+      "gold_sql": "SELECT bookings.booking_id FROM bookings\nJOIN customers ON bookings.customer_id = customers.customer_id\nJOIN payments ON bookings.booking_id = payments.booking_id\nJOIN products_booked ON bookings.booking_id = products_booked.booking_id\nWHERE bookings.amount_outstanding <= 64.01",
+      "pred_sql": "SELECT T1.booking_id FROM Bookings AS T1 JOIN Customers AS T2 ON T1.customer_id = T2.customer_id JOIN Payments AS T3 ON T1.booking_id = T3.booking_id JOIN Products_Booked AS T4 ON T1.booking_id = T4.booking_id WHERE T1.amount_outstanding <= 64.01",
+      "strategy": "3iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.31
+    },
+    {
+      "uid": "a33d2083-8c06-4de4-83de-270777b9ff8e",
+      "question": "What bookings have a status of Provisional, were made by customers who became customers on 2015-12-16 08:05:53, have a refund amount at most 100.78, used Credit Card payments, include products booked at most 309.73, and where the count hired is exactly 152?",
+      "gold_sql": "SELECT bookings.booking_id FROM bookings\nJOIN customers ON bookings.customer_id = customers.customer_id\nJOIN payments ON bookings.booking_id = payments.booking_id\nJOIN products_booked ON bookings.booking_id = products_booked.booking_id\nWHERE bookings.booking_status_code = 'Provisional' AND customers.date_became_customer = '2015-12-16 08:05:53' AND bookings.amount_of_refund <= 100.78 AND payments.payment_type_code = 'Credit Card' AND products_booked.booked_amount <= 309.73 AND bookings.count_hired = '152'",
+      "pred_sql": "SELECT T1.booking_id FROM Bookings AS T1 JOIN Customers AS T2 ON T1.customer_id = T2.customer_id JOIN Payments AS T3 ON T1.booking_id = T3.booking_id JOIN Products_Booked AS T4 ON T1.booking_id = T4.booking_id WHERE T1.booking_status_code = 'Provisional' AND T2.date_became_customer = '2015-12-16 08:05:53' AND T1.amount_of_refund <= 100.78 AND T3.payment_type_code = 'Credit Card' AND T4.booked_amount <= 309.73 AND T1.count_hired = '152'",
+      "strategy": "3iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 5.0
+    },
+    {
+      "uid": "b72ca82a-b8d4-4052-b53a-bd528cd94728",
+      "question": "Which bookings have related customers, related products_booked, and related view_product_availability records with a status_date exactly equal to '2018-03-25 10:20:15'?",
+      "gold_sql": "SELECT bookings.booking_id FROM bookings\nJOIN customers ON bookings.customer_id = customers.customer_id\nJOIN products_booked ON bookings.booking_id = products_booked.booking_id\nJOIN view_product_availability ON bookings.booking_id = view_product_availability.booking_id\nWHERE view_product_availability.status_date = '2018-03-25 10:20:15'",
+      "pred_sql": "SELECT T1.booking_id FROM Bookings AS T1 JOIN Customers AS T2 ON T1.customer_id = T2.customer_id JOIN Products_Booked AS T3 ON T1.booking_id = T3.booking_id JOIN View_Product_Availability AS T4 ON T1.booking_id = T4.booking_id WHERE T4.status_date = '2018-03-25 10:20:15'",
+      "strategy": "3iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.86
+    },
+    {
+      "uid": "b7c677d0-0c97-4c82-945d-1f5ae3b0b124",
+      "question": "What bookings have a Provisional status with an amount payable of 306.26, made by good male customers who received at least 78.31 in discount, and had payments of at most 307.14 on or before 2018-03-03 14:22:51?",
+      "gold_sql": "SELECT bookings.booking_id FROM bookings\nJOIN customers ON bookings.customer_id = customers.customer_id\nJOIN payments ON bookings.booking_id = payments.booking_id\nWHERE payments.payment_date <= '2018-03-03 14:22:51' AND bookings.amount_of_discount >= 78.31 AND customers.good_or_bad_customer = 'good' AND payments.amount_paid <= 307.14 AND customers.gender_mf = '1' AND bookings.booking_status_code = 'Provisional' AND bookings.amount_payable = 306.26",
+      "pred_sql": "SELECT T1.booking_id FROM Bookings AS T1 JOIN Customers AS T2 ON T1.customer_id = T2.customer_id JOIN Payments AS T3 ON T1.booking_id = T3.booking_id WHERE T1.booking_status_code = 'Provisional' AND T1.amount_payable = 306.26 AND T2.good_or_bad_customer = 'Good' AND T2.gender_mf = 'M' AND T1.amount_of_discount >= 78.31 AND T3.amount_paid <= 307.14 AND T3.payment_date <= '2018-03-03 14:22:51'",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 4.85
+    },
+    {
+      "uid": "c8a160e8-c6af-4e59-b2be-6eca74cadf12",
+      "question": "Which bookings have customers with a date_became_customer exactly equal to '2017-02-28 14:40:25' and also have associated view_product_availability records?",
+      "gold_sql": "SELECT bookings.booking_id FROM bookings\nJOIN customers ON bookings.customer_id = customers.customer_id\nJOIN view_product_availability ON bookings.booking_id = view_product_availability.booking_id\nWHERE customers.date_became_customer = '2017-02-28 14:40:25'",
+      "pred_sql": "SELECT T1.booking_id FROM Bookings AS T1 JOIN Customers AS T2 ON T1.customer_id = T2.customer_id JOIN View_Product_Availability AS T3 ON T1.booking_id = T3.booking_id WHERE T2.date_became_customer = '2017-02-28 14:40:25'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.81
+    },
+    {
+      "uid": "d57cea6c-7583-4511-a8de-06e6cc07d870",
+      "question": "Which bookings have an outstanding amount of at least 64.01 and include payments from customers?",
+      "gold_sql": "SELECT bookings.booking_id FROM bookings\nJOIN customers ON bookings.customer_id = customers.customer_id\nJOIN payments ON bookings.booking_id = payments.booking_id\nWHERE bookings.amount_outstanding >= 64.01",
+      "pred_sql": "SELECT DISTINCT T1.booking_id FROM Bookings AS T1 JOIN Payments AS T2 ON T1.booking_id = T2.booking_id WHERE T1.amount_outstanding >= 64.01",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.93
+    },
+    {
+      "uid": "eb5854a9-9836-4b1d-b28d-5cab28f5b439",
+      "question": "Which bookings that have related customers, payments, and view_product_availability records started exactly at '2016-11-06 20:54:26' and have payments with amount_paid_in_full_yn equal to '0'?",
+      "gold_sql": "SELECT bookings.booking_id FROM bookings\nJOIN customers ON bookings.customer_id = customers.customer_id\nJOIN payments ON bookings.booking_id = payments.booking_id\nJOIN view_product_availability ON bookings.booking_id = view_product_availability.booking_id\nWHERE payments.amount_paid_in_full_yn = '0' AND bookings.booking_start_date = '2016-11-06 20:54:26'",
+      "pred_sql": "SELECT T1.booking_id FROM Bookings AS T1 JOIN Customers AS T2 ON T1.customer_id = T2.customer_id JOIN Payments AS T3 ON T1.booking_id = T3.booking_id JOIN View_Product_Availability AS T4 ON T1.booking_id = T4.booking_id WHERE T1.booking_start_date = '2016-11-06 20:54:26' AND T3.amount_paid_in_full_yn = '0'",
+      "strategy": "3iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.84
+    },
+    {
+      "uid": "fda21ef9-102d-4fe2-afef-5e7da0c4d1d3",
+      "question": "Which confirmed bookings that ended on or after 2018-01-01 10:19:20 have exactly 843 hired items, a discount of at most 24.19, come from good male customers who joined on or before 2017-07-27 08:04:22, and include products that were returned?",
+      "gold_sql": "SELECT bookings.booking_id FROM bookings\nJOIN customers ON bookings.customer_id = customers.customer_id\nJOIN products_booked ON bookings.booking_id = products_booked.booking_id\nWHERE bookings.booking_status_code = 'Confirmed' AND bookings.booking_end_date >= '2018-01-01 10:19:20' AND customers.date_became_customer <= '2017-07-27 08:04:22' AND bookings.count_hired = '843' AND customers.good_or_bad_customer = 'good' AND products_booked.returned_yn = '1' AND bookings.amount_of_discount <= 24.19 AND customers.gender_mf = '0'",
+      "pred_sql": "SELECT DISTINCT T1.booking_id FROM Bookings AS T1 JOIN Customers AS T2 ON T1.customer_id = T2.customer_id JOIN Products_Booked AS T3 ON T1.booking_id = T3.booking_id WHERE T1.booking_status_code = 'Confirmed' AND T1.booking_end_date >= '2018-01-01 10:19:20' AND T1.count_hired = '843' AND T1.amount_of_discount <= 24.19 AND T2.good_or_bad_customer = 'good' AND T2.gender_mf = 'M' AND T2.date_became_customer <= '2017-07-27 08:04:22' AND T3.returned_yn = 'Y'",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 6.78
+    }
+  ]
+}

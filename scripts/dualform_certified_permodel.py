@@ -42,6 +42,6 @@ for m in canon_models:
     }
     print(f"{m:35s} cert: {c:.3f}/{n_:.3f} {100 * (c - n_):+.1f}   full: {cf:.3f}/{nf:.3f} {100 * (cf - nf):+.1f}")
 
-dst = "docs/papers/FlexBench/results/dualform_certified_permodel.json"
+dst = "results/dualform_certified_permodel.json"
 json.dump(out, open(dst, "w"), indent=1)
 print(f"n_paired={len(shared)} n_certified={len(cert)}  wrote {dst}")

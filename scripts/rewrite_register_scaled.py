@@ -66,7 +66,7 @@ def main():
         "--paired-uids-dir",
         type=Path,
         default=Path(
-            "/Users/pascal/DrSun/acuity/records/spider_canonical/acuity_canonical/gpt-4.1-mini"
+            "" + str(Path(__file__).resolve().parents[1]) + "/records/spider_canonical/acuity_canonical/gpt-4.1-mini"
         ),
         help="Record shards whose uids define the canonical-verdict pool",
     )

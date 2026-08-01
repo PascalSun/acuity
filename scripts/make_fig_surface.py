@@ -1,6 +1,6 @@
 """Four-panel 3D difficulty surfaces: join pattern x exact predicate count -> six-model mean EX.
 Spider / BIRD (academic) + WAMEX / ACYWA (private, controlled protocol).
-Data: docs/papers/FlexBench/results/surface_pattern_x_npred{,_bird,_wamex,_acywa}.json
+Data: results/surface_pattern_x_npred{,_bird,_wamex,_acywa}.json
 """
 import json
 import matplotlib

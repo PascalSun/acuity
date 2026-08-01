@@ -1,0 +1,179 @@
+{
+  "db_id": "match_season",
+  "model": "gpt-4.1-mini",
+  "provider": "openai",
+  "tag": "gpt-4.1-mini",
+  "n": 15,
+  "n_correct": 4,
+  "accuracy": 0.26666666666666666,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-05T06:21:00.875689+00:00",
+  "records": [
+    {
+      "uid": "011f1c87-2a10-4230-9299-fddd88912ef6",
+      "question": "Which teams named Columbus Crew have a player called Chung Hong (717) who played exactly 1 year in 2011 with singles, doubles, and total win-loss all 0\u20130, played as a Midfielder in the match season, and had a draft pick number of at least 18?",
+      "gold_sql": "SELECT team.team_id FROM team\nJOIN match_season ON team.team_id = match_season.team\nJOIN player ON team.team_id = player.team\nWHERE player.doubles_wl = '0\u20130' AND player.player = 'Chung Hong (717)' AND player.singles_wl = '0\u20130' AND match_season.position = 'Midfielder' AND player.years_played = '1 (2011)' AND match_season.draft_pick_number >= 18 AND player.total_wl = '0\u20130' AND team.name = 'Columbus Crew'",
+      "pred_sql": "SELECT team.Team_id\nFROM team\nJOIN player ON team.Team_id = player.Team\nJOIN match_season ON player.Player = match_season.Player AND player.Team = match_season.Team\nWHERE team.Name = 'Columbus Crew'\n  AND player.Player = 'Chung Hong (717)'\n  AND match_season.Season = 2011\n  AND player.Years_Played = '1'\n  AND player.Total_WL = '0\u20130'\n  AND player.Singles_WL = '0\u20130'\n  AND player.Doubles_WL = '0\u20130'\n  AND match_season.Position = 'Midfielder'\n  AND match_season.Draft_Pick_Number >= 18",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.97
+    },
+    {
+      "uid": "1320ed62-ed03-4df0-bb04-833354ea4e2e",
+      "question": "Which teams have players whose total_wl is exactly 1\u20132?",
+      "gold_sql": "SELECT team.team_id FROM team\nJOIN match_season ON team.team_id = match_season.team\nJOIN player ON team.team_id = player.team\nWHERE player.total_wl = '1\u20132'",
+      "pred_sql": "SELECT DISTINCT team.Team_id\nFROM team\nJOIN player ON team.Team_id = player.Team\nWHERE player.Total_WL = '1-2'",
+      "strategy": "2iE",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.1
+    },
+    {
+      "uid": "3e13c052-7643-428c-b70c-75b3d07e55e2",
+      "question": "Which teams named Columbus Crew have players with a total_wl of 0\u20130 who played as Midfielder in the match season?",
+      "gold_sql": "SELECT team.team_id FROM team\nJOIN match_season ON team.team_id = match_season.team\nJOIN player ON team.team_id = player.team\nWHERE team.name = 'Columbus Crew' AND player.total_wl = '0\u20130' AND match_season.position = 'Midfielder'",
+      "pred_sql": "SELECT team.Team_id\nFROM team\nJOIN player ON team.Team_id = player.Team\nJOIN match_season ON player.Player = match_season.Player\nWHERE team.Name = 'Columbus Crew'\n  AND player.Total_WL = '0\u20130'\n  AND match_season.Position = 'Midfielder'",
+      "strategy": "2iM",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.19
+    },
+    {
+      "uid": "47833494-f2f6-4293-b62b-e70e8727f4c7",
+      "question": "Which teams named Evalyn Feil have players and participated in a match season where the college is UNLV?",
+      "gold_sql": "SELECT team.team_id FROM team\nJOIN match_season ON team.team_id = match_season.team\nJOIN player ON team.team_id = player.team\nWHERE team.name = 'Evalyn Feil' AND match_season.college = 'UNLV'",
+      "pred_sql": "SELECT DISTINCT team.Team_id\nFROM team\nJOIN player ON team.Team_id = player.Team\nJOIN match_season ON team.Team_id = match_season.Team\nWHERE team.Name = 'Evalyn Feil' AND match_season.College = 'UNLV'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.59
+    },
+    {
+      "uid": "662068f4-5506-4e44-904c-6baa97bcaded",
+      "question": "Which teams named Evalyn Feil had Kim Hyun-Joon (908) as a player with total_wl of 3\u20134 and doubles_wl of 1\u20133, who played exactly 2 years (2010\u20132011) and appeared as a Defender with draft pick number 87 in the 1996 MLS Inaugural Player Draft?",
+      "gold_sql": "SELECT team.team_id FROM team\nJOIN match_season ON team.team_id = match_season.team\nJOIN player ON team.team_id = player.team\nWHERE match_season.draft_pick_number = 87 AND match_season.position = 'Defender' AND player.total_wl = '3\u20134' AND match_season.draft_class = '1996 MLS Inaugural Player Draft' AND player.player = 'Kim Hyun-Joon (908)' AND player.doubles_wl = '1\u20133' AND player.years_played = '2 (2010\u20132011)' AND team.name = 'Evalyn Feil'",
+      "pred_sql": "SELECT team.Team_id\nFROM team\nJOIN player ON team.Team_id = player.Team\nJOIN match_season ON player.Player = match_season.Player AND player.Team = match_season.Team\nWHERE team.Name = 'Evalyn Feil'\n  AND player.Player = 'Kim Hyun-Joon (908)'\n  AND player.Total_WL = '3\u20134'\n  AND player.Doubles_WL = '1\u20133'\n  AND player.Years_Played = '2010\u20132011'\n  AND match_season.Position = 'Defender'\n  AND match_season.Draft_Pick_Number = 87\n  AND match_season.Season = 1996",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.87
+    },
+    {
+      "uid": "6876243d-7fcd-43fa-b48f-42572146f5ab",
+      "question": "Which teams have Cho Soong-Jae (630) as a player with a 1\u20130 singles record and a 2\u20130 total record, played in Florida International college seasons, and had draft pick numbers at most 18?",
+      "gold_sql": "SELECT team.team_id FROM team\nJOIN match_season ON team.team_id = match_season.team\nJOIN player ON team.team_id = player.team\nWHERE player.singles_wl = '1\u20130' AND match_season.college = 'Florida International' AND player.player = 'Cho Soong-Jae (630)' AND player.total_wl = '2\u20130' AND match_season.draft_pick_number <= 18",
+      "pred_sql": "SELECT DISTINCT team.Team_id\nFROM team\nJOIN player ON team.Team_id = player.Team\nJOIN match_season ON player.Player = match_season.Player\nWHERE player.Player = 'Cho Soong-Jae (630)'\n  AND player.Singles_WL = '1\u20130'\n  AND player.Total_WL = '2\u20130'\n  AND match_season.College = 'Florida International'\n  AND match_season.Draft_Pick_Number <= 18",
+      "strategy": "2iM",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.47
+    },
+    {
+      "uid": "6db4e698-1e3a-406f-bd92-af3f52f9a632",
+      "question": "Which teams had Kim Young-Jun (474) playing as a Defender in the 1999 MLS College Draft with draft pick number 5, where his singles_wl is 6\u20133 and doubles_wl is 0\u20131?",
+      "gold_sql": "SELECT team.team_id FROM team\nJOIN match_season ON team.team_id = match_season.team\nJOIN player ON team.team_id = player.team\nWHERE player.doubles_wl = '0\u20131' AND match_season.draft_pick_number = 5 AND player.singles_wl = '6\u20133' AND match_season.draft_class = '1999 MLS College Draft' AND match_season.position = 'Defender' AND player.player = 'Kim Young-Jun (474)'",
+      "pred_sql": "SELECT team.Team_id FROM team\nJOIN player ON team.Team_id = player.Team\nJOIN match_season ON player.Player = match_season.Player\nWHERE player.Player_ID = 474\n  AND match_season.Position = 'Defender'\n  AND match_season.Season = 1999\n  AND match_season.Draft_Pick_Number = 5\n  AND player.Singles_WL = '6\u20133'\n  AND player.Doubles_WL = '0\u20131'",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.61
+    },
+    {
+      "uid": "900b03ee-cbca-44d2-a275-9d7d9a728be7",
+      "question": "Which teams have a player named Kim Young-Jun (474) with singles_wl exactly 6\u20133, doubles_wl exactly 0\u20131, total_wl exactly 6\u20134, and years_played exactly 4 (2003\u20132004, 2010\u20132011), while also having match seasons where the college is Wake Forest, the draft_class is 2005 MLS SuperDraft, and the player is Michael Parkhurst Category:Articles with hCards?",
+      "gold_sql": "SELECT team.team_id FROM team\nJOIN match_season ON team.team_id = match_season.team\nJOIN player ON team.team_id = player.team\nWHERE player.player = 'Kim Young-Jun (474)' AND match_season.college = 'Wake Forest' AND player.doubles_wl = '0\u20131' AND player.singles_wl = '6\u20133' AND player.total_wl = '6\u20134' AND match_season.draft_class = '2005 MLS SuperDraft' AND match_season.player = 'Michael Parkhurst Category:Articles with hCards' AND player.years_played = '4 (2003\u20132004, 2010\u20132011)'",
+      "pred_sql": "SELECT DISTINCT team.Team_id\nFROM team\nJOIN player p1 ON team.Team_id = p1.Team\nJOIN match_season ms ON team.Team_id = ms.Team\nWHERE p1.Player = 'Kim Young-Jun (474)'\n  AND p1.Singles_WL = '6\u20133'\n  AND p1.Doubles_WL = '0\u20131'\n  AND p1.Total_WL = '6\u20134'\n  AND p1.Years_Played = '4 (2003\u20132004, 2010\u20132011)'\n  AND ms.College = 'Wake Forest'\n  AND ms.Draft_Class = '2005 MLS SuperDraft'\n  AND ms.Player = 'Michael Parkhurst'",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.93
+    },
+    {
+      "uid": "92670539-40e5-48d4-9fde-5b5be3b993e0",
+      "question": "Which teams have Steve Ralston Category:Articles with hCards as a player in match seasons and also include players whose doubles_wl is 1\u20132?",
+      "gold_sql": "SELECT team.team_id FROM team\nJOIN match_season ON team.team_id = match_season.team\nJOIN player ON team.team_id = player.team\nWHERE match_season.player = 'Steve Ralston Category:Articles with hCards' AND player.doubles_wl = '1\u20132'",
+      "pred_sql": "SELECT DISTINCT t.Team_id\nFROM team t\nJOIN match_season ms ON t.Team_id = ms.Team\nJOIN player p1 ON t.Team_id = p1.Team\nWHERE ms.Player = 'Steve Ralston Category:Articles with hCards'\n  AND p1.Doubles_WL = '1\u20132'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.45
+    },
+    {
+      "uid": "9729d30b-67b2-4dc5-ba67-2ca831efe542",
+      "question": "Which teams that have related match_season records also have player records where the singles_wl is exactly '2\u20131', the doubles_wl is exactly '1\u20133', and the total_wl is exactly '3\u20134'?",
+      "gold_sql": "SELECT team.team_id FROM team\nJOIN match_season ON team.team_id = match_season.team\nJOIN player ON team.team_id = player.team\nWHERE player.singles_wl = '2\u20131' AND player.doubles_wl = '1\u20133' AND player.total_wl = '3\u20134'",
+      "pred_sql": "SELECT DISTINCT team.Team_id\nFROM team\nJOIN match_season ON team.Team_id = match_season.Team\nJOIN player ON team.Team_id = player.Team\nWHERE player.Singles_WL = '2\u20131' AND player.Doubles_WL = '1\u20133' AND player.Total_WL = '3\u20134'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.32
+    },
+    {
+      "uid": "9e6d7225-6ee4-409a-85df-b0f39ca8238e",
+      "question": "Which teams have players with a doubles_wl of 1\u20131 and total_wl of 4\u20133 from the 1996 MLS College Draft season?",
+      "gold_sql": "SELECT team.team_id FROM team\nJOIN match_season ON team.team_id = match_season.team\nJOIN player ON team.team_id = player.team\nWHERE player.doubles_wl = '1\u20131' AND match_season.draft_class = '1996 MLS College Draft' AND player.total_wl = '4\u20133'",
+      "pred_sql": "SELECT DISTINCT team.Team_id\nFROM team\nJOIN player ON team.Team_id = player.Team\nJOIN match_season ON player.Player = match_season.Player\nWHERE player.Doubles_WL = '1\u20131'\n  AND player.Total_WL = '4\u20133'\n  AND match_season.Season = 1996",
+      "strategy": "2iM",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.34
+    },
+    {
+      "uid": "bd5bf4b9-8ebb-457e-b817-589b77838b4a",
+      "question": "Which teams had a draft pick number exactly 18 and have players whose doubles_wl is 0\u20130?",
+      "gold_sql": "SELECT team.team_id FROM team\nJOIN match_season ON team.team_id = match_season.team\nJOIN player ON team.team_id = player.team\nWHERE player.doubles_wl = '0\u20130' AND match_season.draft_pick_number = 18",
+      "pred_sql": "SELECT DISTINCT team.Team_id\nFROM team\nJOIN match_season ON team.Team_id = match_season.Team\nJOIN player ON match_season.Player = player.Player\nWHERE match_season.Draft_Pick_Number = 18\n  AND player.Doubles_WL = '0\u20130'",
+      "strategy": "2iE",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.7
+    },
+    {
+      "uid": "d2eb79f0-170c-4833-b855-06c55da55c6b",
+      "question": "What teams have players who played exactly 3 years (2005, 2007\u20132008) and participated in seasons where the college is Florida International?",
+      "gold_sql": "SELECT team.team_id FROM team\nJOIN match_season ON team.team_id = match_season.team\nJOIN player ON team.team_id = player.team\nWHERE match_season.college = 'Florida International' AND player.years_played = '3 (2005, 2007\u20132008)'",
+      "pred_sql": "SELECT DISTINCT team.Team_id\nFROM team\nJOIN player ON team.Team_id = player.Team\nJOIN match_season ON player.Player = match_season.Player\nWHERE player.Years_Played = '2005, 2007\u20132008'\n  AND match_season.College = 'Florida International'",
+      "strategy": "2iE",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.41
+    },
+    {
+      "uid": "f9b79e2c-868e-4fb2-911c-235b67599975",
+      "question": "Which teams named Miami Fusion have a player Kim Young-Jun (474) with a total_wl of 6\u20134, and also have match season records where Michael Parkhurst Category:Articles with hCards played as a Defender from Wake Forest?",
+      "gold_sql": "SELECT team.team_id FROM team\nJOIN match_season ON team.team_id = match_season.team\nJOIN player ON team.team_id = player.team\nWHERE player.total_wl = '6\u20134' AND team.name = 'Miami Fusion' AND player.player = 'Kim Young-Jun (474)' AND match_season.position = 'Defender' AND match_season.player = 'Michael Parkhurst Category:Articles with hCards' AND match_season.college = 'Wake Forest'",
+      "pred_sql": "SELECT team.Team_id\nFROM team\nJOIN player ON team.Team_id = player.Team\nJOIN match_season ON team.Team_id = match_season.Team\nWHERE team.Name = 'Miami Fusion'\n  AND player.Player = 'Kim Young-Jun (474)'\n  AND player.Total_WL = '6\u20134'\n  AND match_season.Player = 'Michael Parkhurst Category:Articles with hCards'\n  AND match_season.Position = 'Defender'\n  AND match_season.College = 'Wake Forest'",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.67
+    },
+    {
+      "uid": "feac3a23-1cff-4b10-837d-ce431db4d59e",
+      "question": "Which teams named Evalyn Feil have players with a singles win-loss record of exactly 2\u20131 and participated in the 2003 MLS SuperDraft season?",
+      "gold_sql": "SELECT team.team_id FROM team\nJOIN match_season ON team.team_id = match_season.team\nJOIN player ON team.team_id = player.team\nWHERE player.singles_wl = '2\u20131' AND match_season.draft_class = '2003 MLS SuperDraft' AND team.name = 'Evalyn Feil'",
+      "pred_sql": "SELECT team.Team_id FROM team\nJOIN player ON team.Team_id = player.Team\nJOIN match_season ON player.Player = match_season.Player\nWHERE team.Name = 'Evalyn Feil' AND player.Singles_WL = '2\u20131' AND match_season.Season = 2003",
+      "strategy": "2iM",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.11
+    }
+  ]
+}

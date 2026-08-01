@@ -1,0 +1,212 @@
+{
+  "db_id": "customers_campaigns_ecommerce",
+  "model": "gpt-4.1-mini",
+  "provider": "openai",
+  "tag": "gpt-4.1-mini",
+  "n": 18,
+  "n_correct": 12,
+  "accuracy": 0.6666666666666666,
+  "n_gold_error": 0,
+  "n_api_error": 0,
+  "evaluated_at": "2026-07-05T06:19:50.005463+00:00",
+  "records": [
+    {
+      "uid": "0c44f128-224e-4dc9-9455-c26ff89d2b8a",
+      "question": "Which customers with the email rodriguez.nathanael@example.net and phone (773)971-9411x759 have used Credit Card as payment, placed UPS-shipped orders on or before 2008-10-23 06:42:10, lived at an address since 1975-12-24 10:01:37, and responded with an Order outcome?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nJOIN mailshot_customers ON customers.customer_id = mailshot_customers.customer_id\nWHERE customers.customer_email = 'rodriguez.nathanael@example.net' AND customer_orders.shipping_method_code = 'UPS' AND customers.payment_method = 'Credit Card' AND customer_addresses.date_address_from >= '1975-12-24 10:01:37' AND customer_orders.order_placed_datetime <= '2008-10-23 06:42:10' AND mailshot_customers.outcome_code = 'Order' AND customers.customer_phone = '(773)971-9411x759'",
+      "pred_sql": "SELECT DISTINCT c.customer_id\nFROM Customers c\nJOIN Customer_Orders co ON c.customer_id = co.customer_id\nJOIN Customer_Addresses ca ON c.customer_id = ca.customer_id\nJOIN Mailshot_Customers mc ON c.customer_id = mc.customer_id\nWHERE c.customer_email = 'rodriguez.nathanael@example.net'\n  AND c.customer_phone = '(773)971-9411x759'\n  AND c.payment_method = 'Credit Card'\n  AND co.shipping_method_code = 'UPS'\n  AND co.order_placed_datetime <= '2008-10-23 06:42:10'\n  AND ca.date_address_from <= '1975-12-24 10:01:37'\n  AND mc.outcome_code = 'Order'",
+      "strategy": "3iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.17
+    },
+    {
+      "uid": "125d3cd0-e187-4cb0-9531-6bb608800766",
+      "question": "Which customers have a password exactly b4459ad261, an address date from exactly 1975-12-24 10:01:37, and received mailshots on or before 2018-03-03 15:29:56?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nJOIN mailshot_customers ON customers.customer_id = mailshot_customers.customer_id\nWHERE mailshot_customers.mailshot_customer_date <= '2018-03-03 15:29:56' AND customers.customer_password = 'b4459ad261' AND customer_addresses.date_address_from = '1975-12-24 10:01:37'",
+      "pred_sql": "SELECT Customers.customer_id\nFROM Customers\nJOIN Customer_Addresses ON Customers.customer_id = Customer_Addresses.customer_id\nJOIN Mailshot_Customers ON Customers.customer_id = Mailshot_Customers.customer_id\nWHERE Customers.customer_password = 'b4459ad261'\n  AND Customer_Addresses.date_address_from = '1975-12-24 10:01:37'\n  AND Mailshot_Customers.mailshot_customer_date <= '2018-03-03 15:29:56'",
+      "strategy": "3iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.52
+    },
+    {
+      "uid": "245e5771-90d5-4acf-a00a-194026601193",
+      "question": "Which customers paid with a Credit Card and had orders delivered on or before 2018-03-20 12:00:00 that included exactly 22.84 in shipping charges?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nWHERE customer_orders.order_shipping_charges = '22.84' AND customers.payment_method = 'Credit Card' AND customer_orders.order_delivered_datetime <= '2018-03-20 12:00:00'",
+      "pred_sql": "SELECT DISTINCT Customers.customer_id\nFROM Customers\nJOIN Customer_Orders ON Customers.customer_id = Customer_Orders.customer_id\nWHERE Customers.payment_method = 'Credit Card'\n  AND Customer_Orders.order_delivered_datetime <= '2018-03-20 12:00:00'\n  AND Customer_Orders.order_shipping_charges = '22.84'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.19
+    },
+    {
+      "uid": "2aa691b9-7268-4438-9395-f608214bae87",
+      "question": "Which customers with the phone number (402)890-2603x6005 use Direct Debit as their payment method, have the password 7905d7f1b1, a billing address valid from at most 2010-02-23 02:49:50 to at least 2018-03-15 18:34:41, and have cancelled orders?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nJOIN mailshot_customers ON customers.customer_id = mailshot_customers.customer_id\nWHERE customers.customer_phone = '(402)890-2603x6005' AND customers.payment_method = 'Direct Debit' AND customers.customer_password = '7905d7f1b1' AND customer_addresses.address_type_code = 'Billing' AND customer_addresses.date_address_to >= '2018-03-15 18:34:41' AND customer_orders.order_status_code = 'Cancelled' AND customer_addresses.date_address_from <= '2010-02-23 02:49:50'",
+      "pred_sql": "SELECT DISTINCT c.customer_id\nFROM Customers c\nJOIN Customer_Addresses ca ON c.customer_id = ca.customer_id\nJOIN Customer_Orders co ON c.customer_id = co.customer_id\nWHERE c.customer_phone = '(402)890-2603x6005'\n  AND c.payment_method = 'Direct Debit'\n  AND c.customer_password = '7905d7f1b1'\n  AND ca.address_type_code = 'billing'\n  AND ca.date_address_from <= '2010-02-23 02:49:50'\n  AND (ca.date_address_to IS NULL OR ca.date_address_to >= '2018-03-15 18:34:41')\n  AND co.order_status_code = 'cancelled'",
+      "strategy": "3iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.08
+    },
+    {
+      "uid": "32ba7004-da88-4638-b6ba-bb97c8db8327",
+      "question": "What customers have the email rodriguez.nathanael@example.net, phone number (773)971-9411x759, payment method exactly Credit Card, and password b4459ad261, with addresses valid on or before 2018-03-08 08:03:51, and orders shipped for 22.84 delivered on or before 2018-03-20 12:00:00?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nWHERE customers.payment_method = 'Credit Card' AND customers.customer_password = 'b4459ad261' AND customer_addresses.date_address_to <= '2018-03-08 08:03:51' AND customer_orders.order_shipping_charges = '22.84' AND customers.customer_email = 'rodriguez.nathanael@example.net' AND customer_orders.order_delivered_datetime <= '2018-03-20 12:00:00' AND customers.customer_phone = '(773)971-9411x759'",
+      "pred_sql": "SELECT DISTINCT c.customer_id\nFROM Customers c\nJOIN Customer_Addresses ca ON c.customer_id = ca.customer_id\nJOIN Customer_Orders co ON c.customer_id = co.customer_id\nWHERE c.customer_email = 'rodriguez.nathanael@example.net'\n  AND c.customer_phone = '(773)971-9411x759'\n  AND c.payment_method = 'Credit Card'\n  AND c.customer_password = 'b4459ad261'\n  AND ca.date_address_from <= '2018-03-08 08:03:51'\n  AND (ca.date_address_to IS NULL OR ca.date_address_to >= '2018-03-08 08:03:51')\n  AND co.order_shipping_charges = '22.84'\n  AND co.order_delivered_datetime <= '2018-03-20 12:00:00'",
+      "strategy": "2iH",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.06
+    },
+    {
+      "uid": "32f89fac-e2ae-4cb8-ad27-fe2cb7cd9363",
+      "question": "Which customers had an address starting exactly on 1975-12-24 10:01:37 that was valid on or before 2018-03-08 08:03:51 and also placed orders and received mailshots?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nJOIN mailshot_customers ON customers.customer_id = mailshot_customers.customer_id\nWHERE customer_addresses.date_address_to <= '2018-03-08 08:03:51' AND customer_addresses.date_address_from = '1975-12-24 10:01:37'",
+      "pred_sql": "SELECT DISTINCT c.customer_id\nFROM Customers c\nJOIN Customer_Addresses ca ON c.customer_id = ca.customer_id\nJOIN Customer_Orders co ON c.customer_id = co.customer_id\nJOIN Mailshot_Customers mc ON c.customer_id = mc.customer_id\nWHERE ca.date_address_from = '1975-12-24 10:01:37'\n  AND (ca.date_address_to IS NULL OR ca.date_address_to <= '2018-03-08 08:03:51')",
+      "strategy": "3iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.38
+    },
+    {
+      "uid": "3c454833-e72e-4397-ae3f-177a94bd58b6",
+      "question": "Which customers named Wendell have placed orders since 2008-10-23 06:42:10 and have a mailshot outcome_code that is Order?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nJOIN mailshot_customers ON customers.customer_id = mailshot_customers.customer_id\nWHERE customer_orders.order_placed_datetime >= '2008-10-23 06:42:10' AND mailshot_customers.outcome_code = 'Order' AND customers.customer_name = 'Wendell'",
+      "pred_sql": "SELECT DISTINCT Customers.customer_id\nFROM Customers\nJOIN Customer_Orders ON Customers.customer_id = Customer_Orders.customer_id\nJOIN Mailshot_Customers ON Customers.customer_id = Mailshot_Customers.customer_id\nWHERE Customers.customer_name = 'Wendell'\n  AND Customer_Orders.order_placed_datetime >= '2008-10-23 06:42:10'\n  AND Mailshot_Customers.outcome_code = 'Order'",
+      "strategy": "3iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.4
+    },
+    {
+      "uid": "5555a49c-fc75-42f9-8b63-a346b0bd9156",
+      "question": "Which customers have received orders on or after 2018-03-20 12:00:00?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nWHERE customer_orders.order_delivered_datetime >= '2018-03-20 12:00:00'",
+      "pred_sql": "SELECT DISTINCT Customers.customer_id\nFROM Customers\nJOIN Customer_Orders ON Customers.customer_id = Customer_Orders.customer_id\nWHERE Customer_Orders.order_delivered_datetime >= '2018-03-20 12:00:00'",
+      "strategy": "2iE",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.15
+    },
+    {
+      "uid": "57053b91-6e84-4049-82f4-416d6332ce54",
+      "question": "Which customers with the phone number (402)890-2603x6005 use Direct Debit, have mailshot outcomes of Order, and have had orders shipped by Unspecified on or after 2018-03-20 12:00:00?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nJOIN mailshot_customers ON customers.customer_id = mailshot_customers.customer_id\nWHERE customers.customer_phone = '(402)890-2603x6005' AND customer_orders.order_delivered_datetime >= '2018-03-20 12:00:00' AND customer_orders.shipping_method_code = 'Unspecified' AND mailshot_customers.outcome_code = 'Order' AND customers.payment_method = 'Direct Debit'",
+      "pred_sql": "SELECT DISTINCT c.customer_id\nFROM Customers c\nJOIN Mailshot_Customers mc ON c.customer_id = mc.customer_id\nJOIN Customer_Orders co ON c.customer_id = co.customer_id\nWHERE c.customer_phone = '(402)890-2603x6005'\n  AND c.payment_method = 'Direct Debit'\n  AND mc.outcome_code = 'Order'\n  AND co.shipping_method_code = 'Unspecified'\n  AND co.order_placed_datetime >= '2018-03-20 12:00:00'",
+      "strategy": "2iM",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.53
+    },
+    {
+      "uid": "590ce166-702d-471d-8895-37dab1ea6b19",
+      "question": "Which customers named Gage have had an address since 2010-02-23 02:49:50, placed orders on or after 2014-06-24 13:53:54, and responded to mailshots with an outcome code of Order?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nJOIN mailshot_customers ON customers.customer_id = mailshot_customers.customer_id\nWHERE customers.customer_name = 'Gage' AND customer_addresses.date_address_from >= '2010-02-23 02:49:50' AND mailshot_customers.outcome_code = 'Order' AND customer_orders.order_placed_datetime >= '2014-06-24 13:53:54'",
+      "pred_sql": "SELECT DISTINCT c.customer_id\nFROM Customers c\nJOIN Customer_Addresses ca ON c.customer_id = ca.customer_id\nJOIN Customer_Orders co ON c.customer_id = co.customer_id\nJOIN Mailshot_Customers mc ON c.customer_id = mc.customer_id\nWHERE c.customer_name = 'Gage'\n  AND ca.date_address_from <= '2010-02-23 02:49:50'\n  AND co.order_placed_datetime >= '2014-06-24 13:53:54'\n  AND mc.outcome_code = 'Order'",
+      "strategy": "3iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 3.58
+    },
+    {
+      "uid": "65dd974f-2510-4477-9ce9-85fb08ff3e58",
+      "question": "Who are the customers named Wendell with email rodriguez.nathanael@example.net, phone (773)971-9411x759, paying by Credit Card, living at 618 Webster Stream Apt. 161, whose mailshot outcome is Order and address date is on 2018-03-08 08:03:51?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN mailshot_customers ON customers.customer_id = mailshot_customers.customer_id\nWHERE customers.customer_email = 'rodriguez.nathanael@example.net' AND customers.customer_phone = '(773)971-9411x759' AND mailshot_customers.outcome_code = 'Order' AND customer_addresses.date_address_to = '2018-03-08 08:03:51' AND customers.customer_name = 'Wendell' AND customers.payment_method = 'Credit Card' AND customers.customer_address = '618 Webster Stream Apt. 161'",
+      "pred_sql": "SELECT c.customer_id\nFROM Customers c\nJOIN Customer_Addresses ca ON c.customer_id = ca.customer_id\nJOIN Premises p ON ca.premise_id = p.premise_id\nJOIN Mailshot_Customers mc ON c.customer_id = mc.customer_id\nWHERE c.customer_name = 'Wendell'\n  AND c.customer_email = 'rodriguez.nathanael@example.net'\n  AND c.customer_phone = '(773)971-9411x759'\n  AND c.payment_method = 'Credit Card'\n  AND p.premise_details = '618 Webster Stream Apt. 161'\n  AND mc.outcome_code = 'Order'\n  AND ca.date_address_from <= '2018-03-08 08:03:51'\n  AND (ca.date_address_to IS NULL OR ca.date_address_to >= '2018-03-08 08:03:51')",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 2.13
+    },
+    {
+      "uid": "67c3f861-9523-4a3b-836d-021496fbe9fc",
+      "question": "Which customers have orders with shipping charges exactly 57.36 and were delivered on or after 2018-03-20 12:00:00?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nJOIN mailshot_customers ON customers.customer_id = mailshot_customers.customer_id\nWHERE customer_orders.order_shipping_charges = '57.36' AND customer_orders.order_delivered_datetime >= '2018-03-20 12:00:00'",
+      "pred_sql": "SELECT DISTINCT Customers.customer_id\nFROM Customers\nJOIN Customer_Orders ON Customers.customer_id = Customer_Orders.customer_id\nWHERE Customer_Orders.order_shipping_charges = '57.36'\n  AND Customer_Orders.order_delivered_datetime >= '2018-03-20 12:00:00'",
+      "strategy": "3iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.2
+    },
+    {
+      "uid": "9785a290-b1a7-4a4f-b173-160e5ff5581f",
+      "question": "Which customers received mailshots on or before 2018-03-03 15:29:56 and used UPS as their shipping method?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nJOIN mailshot_customers ON customers.customer_id = mailshot_customers.customer_id\nWHERE mailshot_customers.mailshot_customer_date <= '2018-03-03 15:29:56' AND customer_orders.shipping_method_code = 'UPS'",
+      "pred_sql": "SELECT DISTINCT Customers.customer_id\nFROM Customers\nJOIN Mailshot_Customers ON Customers.customer_id = Mailshot_Customers.customer_id\nJOIN Mailshot_Campaigns ON Mailshot_Customers.mailshot_id = Mailshot_Campaigns.mailshot_id\nJOIN Customer_Orders ON Customers.customer_id = Customer_Orders.customer_id\nWHERE Mailshot_Customers.mailshot_customer_date <= '2018-03-03 15:29:56'\n  AND Customer_Orders.shipping_method_code = 'UPS'",
+      "strategy": "3iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.39
+    },
+    {
+      "uid": "a7f6676b-012a-44d8-a370-87e71d56da16",
+      "question": "Which customers named Gage, with the email stark.elna@example.net and address 0260 Walker Trace, pay by Direct Debit, had a cancelled order with shipping charges of 85.79, and responded to a mailshot with an outcome of Order?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nJOIN mailshot_customers ON customers.customer_id = mailshot_customers.customer_id\nWHERE customers.payment_method = 'Direct Debit' AND customers.customer_name = 'Gage' AND mailshot_customers.outcome_code = 'Order' AND customer_orders.order_shipping_charges = '85.79' AND customers.customer_address = '0260 Walker Trace' AND customers.customer_email = 'stark.elna@example.net' AND customer_orders.order_status_code = 'Cancelled'",
+      "pred_sql": "SELECT DISTINCT c.customer_id\nFROM Customers c\nJOIN Customer_Addresses ca ON c.customer_id = ca.customer_id\nJOIN Premises p ON ca.premise_id = p.premise_id\nJOIN Customer_Orders co ON c.customer_id = co.customer_id\nJOIN Mailshot_Customers mc ON c.customer_id = mc.customer_id\nWHERE c.customer_name = 'Gage'\n  AND c.customer_email = 'stark.elna@example.net'\n  AND p.premise_details = '0260 Walker Trace'\n  AND c.payment_method = 'Direct Debit'\n  AND co.order_status_code = 'cancelled'\n  AND co.order_shipping_charges = '85.79'\n  AND mc.outcome_code = 'Order'",
+      "strategy": "2iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.98
+    },
+    {
+      "uid": "c2e074c9-a01a-4649-bdb5-c6188542c5cf",
+      "question": "What customers have the email elva.mccullough@example.org and phone number (840)754-4148x20545, whose shipping address was active exactly on March 13, 2018 at 08:21:27, and have orders delivered on or after March 20, 2018 at 12:00:00?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nWHERE customer_addresses.date_address_to = '2018-03-13 08:21:27' AND customers.customer_phone = '(840)754-4148x20545' AND customer_orders.order_delivered_datetime >= '2018-03-20 12:00:00' AND customers.customer_email = 'elva.mccullough@example.org' AND customer_addresses.address_type_code = 'Shipping'",
+      "pred_sql": "SELECT c.customer_id\nFROM Customers c\nJOIN Customer_Addresses ca ON c.customer_id = ca.customer_id\nJOIN Customer_Orders co ON c.customer_id = co.customer_id\nWHERE c.customer_email = 'elva.mccullough@example.org'\n  AND c.customer_phone = '(840)754-4148x20545'\n  AND ca.date_address_from <= '2018-03-13 08:21:27'\n  AND (ca.date_address_to IS NULL OR ca.date_address_to >= '2018-03-13 08:21:27')\n  AND co.order_delivered_datetime >= '2018-03-20 12:00:00'",
+      "strategy": "2iM",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.75
+    },
+    {
+      "uid": "cf881843-8aae-48c1-8c50-1dc880b85436",
+      "question": "Which customers who received mailshots had orders delivered on or before 2018-03-20 12:00:00?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nJOIN mailshot_customers ON customers.customer_id = mailshot_customers.customer_id\nWHERE customer_orders.order_delivered_datetime <= '2018-03-20 12:00:00'",
+      "pred_sql": "SELECT DISTINCT Customers.customer_id\nFROM Customers\nJOIN Mailshot_Customers ON Customers.customer_id = Mailshot_Customers.customer_id\nJOIN Customer_Orders ON Customers.customer_id = Customer_Orders.customer_id\nWHERE Customer_Orders.order_delivered_datetime <= '2018-03-20 12:00:00'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.31
+    },
+    {
+      "uid": "def60066-9d09-4291-b215-a5fb14dd065c",
+      "question": "Which customers have the phone number (773)971-9411x759, use Credit Card payment, have an email of rodriguez.nathanael@example.net, received no response from mailshots, and have cancelled orders with exactly 57.36 shipping charges?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nJOIN mailshot_customers ON customers.customer_id = mailshot_customers.customer_id\nWHERE customers.payment_method = 'Credit Card' AND mailshot_customers.outcome_code = 'No Response' AND customers.customer_email = 'rodriguez.nathanael@example.net' AND customer_orders.order_shipping_charges = '57.36' AND customers.customer_phone = '(773)971-9411x759' AND customer_orders.order_status_code = 'Cancelled'",
+      "pred_sql": "SELECT DISTINCT c.customer_id\nFROM Customers c\nJOIN Mailshot_Customers mc ON c.customer_id = mc.customer_id\nJOIN Customer_Orders co ON c.customer_id = co.customer_id\nWHERE c.customer_phone = '(773)971-9411x759'\n  AND c.payment_method = 'Credit Card'\n  AND c.customer_email = 'rodriguez.nathanael@example.net'\n  AND mc.outcome_code = 'no response'\n  AND co.order_status_code = 'cancelled'\n  AND co.order_shipping_charges = '57.36'",
+      "strategy": "3iH",
+      "correct": false,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.57
+    },
+    {
+      "uid": "f7e784ad-8dc5-47e4-9ea3-c7a9656077c0",
+      "question": "Which customers placed an order exactly on 2012-06-05 09:05:34?",
+      "gold_sql": "SELECT customers.customer_id FROM customers\nJOIN customer_addresses ON customers.customer_id = customer_addresses.customer_id\nJOIN customer_orders ON customers.customer_id = customer_orders.customer_id\nWHERE customer_orders.order_placed_datetime = '2012-06-05 09:05:34'",
+      "pred_sql": "SELECT DISTINCT Customers.customer_id\nFROM Customers\nJOIN Customer_Orders ON Customers.customer_id = Customer_Orders.customer_id\nWHERE Customer_Orders.order_placed_datetime = '2012-06-05 09:05:34'",
+      "strategy": "2iE",
+      "correct": true,
+      "status": "ok",
+      "error": null,
+      "latency_s": 1.15
+    }
+  ]
+}

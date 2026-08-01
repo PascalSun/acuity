@@ -90,7 +90,7 @@ def main():
         "agree": agree, "agreement_rate": agree / n_judged if n_judged else None,
         "disagreements": disagree,
     }
-    dst = "docs/papers/FlexBench/results/crossvendor_judge_spider.json"
+    dst = "results/crossvendor_judge_spider.json"
     json.dump(out, open(dst, "w"), indent=1)
     print(f"agreement {agree}/{n_judged} = {agree / n_judged:.1%}  ({errors} errors)  -> {dst}")
     from collections import Counter

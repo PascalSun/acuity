@@ -5,13 +5,14 @@ Databases are copied to scratch first so the source repo is never touched.
 Output: qatch_raw/<db_id>.json — list of {tbl_name, test_category, sql_tag, query, question}.
 """
 import json
+import os
 import shutil
 import sys
 import time
 from pathlib import Path
 
-SCRATCH = Path("/private/tmp/claude-501/-Users-pascal-DrSun-Papers/3fabceb3-8dfe-48c3-9b01-387d964e635a/scratchpad")
-DB_ROOT = Path("/Users/pascal/DrSun/KAIA/Talk2Metadata/data/spider/data/spider/hf_download/database")
+SCRATCH = Path(os.environ.get("SCRATCH_DIR", "/tmp/acuity-scratch"))
+DB_ROOT = Path(os.environ.get("T2M_ROOT", "/Users/pascal/DrSun/KAIA/Talk2Metadata")) / "data/spider/data/spider/hf_download/database"
 OUT = SCRATCH / "qatch_raw"
 OUT.mkdir(exist_ok=True)
 

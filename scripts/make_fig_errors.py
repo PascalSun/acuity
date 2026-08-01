@@ -6,7 +6,7 @@ import matplotlib
 matplotlib.rcParams['pdf.fonttype'] = 42
 import matplotlib.pyplot as plt
 
-d = json.load(open('docs/papers/FlexBench/results/error_taxonomy.json'))
+d = json.load(open('results/error_taxonomy.json'))
 CATS = ["value", "join-path", "operator", "missing-pred", "extra-pred", "other"]
 LBL = {"value": "value binding", "join-path": "join path", "operator": "operator",
        "missing-pred": "missing pred.", "extra-pred": "extra pred.", "other": "other"}
