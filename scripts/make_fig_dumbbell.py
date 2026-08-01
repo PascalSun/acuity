@@ -1,13 +1,22 @@
 """Dual-form dumbbell: canonical vs natural accuracy per model (Spider paired
-basis), certified-natural tick, sorted by gap; open-weight pair in italics."""
+basis), certified-natural tick, sorted by gap; open-weight pair in italics.
+
+Inputs:  results/dualform_certified_permodel.json, results/openweight_gap_analysis.json
+Output:  figures/fig_dumbbell.pdf
+
+Usage:  python scripts/make_fig_dumbbell.py
+"""
 
 import json
+from pathlib import Path
+
 import matplotlib
 matplotlib.rcParams['pdf.fonttype'] = 42
 import matplotlib.pyplot as plt
 
-closed = json.load(open('results/dualform_certified_permodel.json'))
-ow = json.load(open('results/openweight_gap_analysis.json'))
+ROOT = Path(__file__).resolve().parents[1]
+closed = json.load(open(ROOT / 'results/dualform_certified_permodel.json'))
+ow = json.load(open(ROOT / 'results/openweight_gap_analysis.json'))
 
 NAME = {
     "claude-sonnet-4-5-20250929": "Sonnet 4.5", "gpt-4.1-2025-04-14": "GPT-4.1",
@@ -52,5 +61,5 @@ ax.legend(h, ['canonical', 'natural', 'natural (certified subset)'], loc='upper 
           bbox_to_anchor=(0.45, 1.18), ncol=3, fontsize=5.6, frameon=False,
           handletextpad=0.25, columnspacing=0.8)
 plt.tight_layout()
-plt.savefig('fig_dumbbell.pdf', bbox_inches='tight', pad_inches=0.02)
+plt.savefig(ROOT / 'figures/fig_dumbbell.pdf', bbox_inches='tight', pad_inches=0.02)
 print('saved fig_dumbbell.pdf')

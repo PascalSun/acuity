@@ -1,12 +1,21 @@
 """Failure-mode taxonomy figure: horizontal stacked bars, natural-form failures
-per model (six closed + open-weight pair), canonical pooled as contrast."""
+per model (six closed + open-weight pair), canonical pooled as contrast.
+
+Input:   results/error_taxonomy.json
+Output:  figures/fig_errors.pdf
+
+Usage:  python scripts/make_fig_errors.py
+"""
 
 import json
+from pathlib import Path
+
 import matplotlib
 matplotlib.rcParams['pdf.fonttype'] = 42
 import matplotlib.pyplot as plt
 
-d = json.load(open('results/error_taxonomy.json'))
+ROOT = Path(__file__).resolve().parents[1]
+d = json.load(open(ROOT / 'results/error_taxonomy.json'))
 CATS = ["value", "join-path", "operator", "missing-pred", "extra-pred", "other"]
 LBL = {"value": "value binding", "join-path": "join path", "operator": "operator",
        "missing-pred": "missing pred.", "extra-pred": "extra pred.", "other": "other"}
@@ -71,5 +80,5 @@ ax.legend(handles, [LBL[c] for c in CATS[:5]], loc='upper center',
           bbox_to_anchor=(0.5, 1.22), ncol=3, fontsize=5.8, frameon=False,
           handlelength=1.0, columnspacing=0.9, handletextpad=0.4)
 plt.tight_layout()
-plt.savefig('fig_errors.pdf', bbox_inches='tight', pad_inches=0.02)
+plt.savefig(ROOT / 'figures/fig_errors.pdf', bbox_inches='tight', pad_inches=0.02)
 print('saved fig_errors.pdf')

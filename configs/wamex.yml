@@ -1,0 +1,264 @@
+# Talk2Metadata dataset/run configuration (non-agent settings)
+# Use together with base config.yml (agent settings). Example:
+#   talk2metadata search retrieve "..." --config configs/wamex.yml
+
+# Run ID for organizing multiple runs (optional)
+# If set, all data will be organized under {output_dir}/{run_id}/
+# You can use simple format: run_id: "wamex_run"
+# Or extended format with custom output directory:
+run_id: wamex # Optional run ID (e.g., "v1", "experiment_1")
+# run:  # Extended format (optional)
+#   id: wamex_run  # Run ID
+#   output_dir: "./data"  # Output base directory (default: "./data")
+#   # Custom output directories (optional, defaults to {output_dir}/{run_id}/{subdir})
+#   # metadata_dir: "./custom/path/metadata"
+#   # processed_dir: "./custom/path/processed"
+#   # indexes_dir: "./custom/path/indexes"
+#   # qa_dir: "./custom/path/qa"
+#   # benchmark_dir: "./custom/path/benchmark"
+#   # db_dir: "./custom/path/db"
+
+# Ingest configuration (optional, can be overridden by CLI arguments)
+# Note: If run_id is set, processed/indexes/metadata paths are automatically
+#       constructed as data/{run_id}/{subdir}
+ingest:
+  target_table: "wamex_reports" # Target table name
+  data_type: "csv" # Source type: "csv", "database", or "db"
+  source_path: "./data/wamex/raw" # CSV directory or DB connection string; for the released
+  # snapshot, download wamex.sqlite from the wamex-db-v1 GitHub release and either ingest
+  # from it (data_type: "db") or place it at data/wamex/db/text2sql.db to skip ingestion
+  visualize: true
+  skip_validation: false
+
+# Schema detection settings
+schema:
+  fk_detection:
+    use_heuristics: true
+    use_agent: true
+    agent_trigger: "auto" # auto | always | never
+    agent_threshold: 2 # Use agent if < N FKs found by rules
+    inclusion_tolerance: 0.1 # Allow 10% mismatch in FK relationships
+    min_coverage: 0.9 # Require 90% coverage for FK inference
+    min_overlap_ratio: 0.8 # 80% value overlap for candidates
+
+# QA generation configuration
+qa_generation:
+  # Strategy-based generation (new system)
+  # Difficulty strategies: 0E, 0M, 0H, 1pE, 1pM, 1pH, 2pE, 2pM, 2pH, 2iE, 2iM, 2iH, 3pE, 3pM, 3pH, 3iE, 3iM, 3iH, 4iE, 4iM, 4iH
+
+  # Strategy weights - if not specified, default is equal distribution
+  # You can specify weights for each strategy (will be normalized)
+  # strategy_weights:
+  #   0E: 10    # Direct query, Easy - higher weight for more instances
+  #   1pE: 8    # Single-hop path, Easy
+  #   1pM: 6    # Single-hop path, Medium
+  #   2iE: 4    # Two-way intersection, Easy
+  #   2iM: 2    # Two-way intersection, Medium
+
+  strategy_weights:
+    0E: 10
+    0M: 10
+    0H: 10
+    1pE: 5
+    1pM: 5
+    1pH: 5
+    2pE: 5
+    2pM: 5
+    2pH: 5
+    2iE: 5
+    2iM: 5
+    2iH: 5
+    3pE: 5
+    3pM: 5
+    3pH: 5
+    3iE: 5
+    3iM: 5
+    3iH: 5
+    4iE: 5
+    4iM: 5
+    4iH: 5
+
+  # # OR specify by tier (easier configuration)
+  # tier_weights:
+  #   easy: 30 # 0E, 0M, 0H (score 0.0-0.9)
+  #   medium: 50 # 1pE, 1pM, 1pH (score 1.0-1.9)
+  #   hard: 15 # 2pE, 2pM, 2pH, 2iE, 2iM, 2iH (score 2.0-2.9)
+  #   expert: 5 # 3pE, 3pM, 3pH, 3iE, 3iM, 3iH, 4iE, 4iM, 4iH (score 3.0+)
+
+  # Total number of QA pairs to generate (default: 100)
+  total_qa_pairs: 500
+  max_answer_records: 15
+
+  # Number of QA pairs per strategy (if specified, overrides total_qa_pairs and weights)
+  # pairs_per_strategy: 5  # Generate 5 QA pairs for each strategy
+
+  # Validation and filtering
+  validate: true # Validate QA pairs
+  filter_valid: true # Filter out invalid QA pairs
+  auto_save: true # Auto-save to run directory (qa/qa_pairs.json)
+
+  # Export (talk2metadata qa export)
+  # export_output: finetune_dataset.jsonl
+  export_format: openai # alpaca | sharegpt | openai | gemini
+  export_val_ratio: 0.1 # Validation set for fine-tuning (stratified by difficulty)
+  export_test_ratio: 0.1 # Test set for your own evaluation (stratified by difficulty)
+
+# Mode configuration
+# Each mode has its own indexer and retriever settings
+modes:
+  semantic:
+    indexer:
+      model_name: "sentence-transformers/all-MiniLM-L6-v2"
+      device: null # null for auto-detect, or 'cpu', 'cuda:0', etc.
+      batch_size: 32
+      normalize: true
+    retriever:
+      top_k: 5
+      per_table_top_k: 5
+      use_reranking: true
+      reranker_model_name: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+
+  graph:
+    retriever:
+      max_hops: 6 # One more hop for 4i / expert
+      seed_max_nodes: 3000 # More seeds for recall
+
+  lexical:
+    retriever:
+      top_k: 15
+      per_table_top_k: 400 # More candidates per table for recall
+      target_table_only: true
+      target_table_boost: 3.0
+      field_match_boost: 1.25
+      id_exact_boost: 8.0
+      phrase_match_boost: 3.0
+      date_year_boost: 6.0
+      date_month_boost: 2.0
+      date_exact_boost: 10.0
+      enable_structured_recall: true
+      structured_recall_boost: 70.0
+      enable_fk_expansion: true # Follow FKs for multi-table (1p, 2i)
+      fk_expansion_boost: 20.0
+      enable_entity_dictionary: true
+      entity_dictionary_per_column_limit: 15000
+      entity_match_boost: 4.0
+      entity_dictionary_path: "data/wamex/indexes/lexical/entity_dictionary.json"
+      persist_entity_dictionary: true
+      rebuild_entity_dictionary: false
+
+  text2sql:
+    retriever:
+      top_k: 5 # Maximum number of rows to return
+
+  text2sql.openai41:
+    base: text2sql
+    agent:
+      provider: openai
+      model: gpt-4.1-2025-04-14
+  text2sql.openai41ft:
+    base: text2sql
+    agent:
+      provider: openai
+      model: "ft:gpt-4.1-2025-04-14:ai4wa:20250215:D9Yck0fI"
+
+  text2sql.gemini:
+    base: text2sql
+    agent:
+      provider: gemini
+      model: gemini-2.5-pro
+
+  text2sql.gemini_flash:
+    base: text2sql
+    agent:
+      provider: gemini
+      model: gemini-2.5-flash
+
+  text2sql.gpt41mini:
+    base: text2sql
+    agent:
+      provider: openai
+      model: gpt-4.1-mini
+
+  text2sql.openai52:
+    base: text2sql
+    agent:
+      provider: openai
+      model: gpt-5.2
+
+  text2sql.anthropic45:
+    base: text2sql
+    agent:
+      provider: anthropic
+      model: claude-sonnet-4-5-20250929
+
+  text2sql.haiku45:
+    base: text2sql
+    agent:
+      provider: anthropic
+      model: claude-haiku-4-5-20251001
+
+  text2sql.gpt4omini:
+    base: text2sql
+    agent:
+      provider: openai
+      model: gpt-4o-mini
+
+  text2sql.two_step:
+    retriever:
+      top_k: 5 # Maximum number of rows to return
+      context: |
+        ANumber is the primary key of the wamex_reports table.
+        The metadata is trying to locate the report by the ANumber, by filter all related tables and columns.
+
+  text2sql_two_step.anthropic45:
+    base: "text2sql.two_step"
+    agent:
+      provider: anthropic
+      model: claude-sonnet-4-5-20250929
+
+  hybrid:
+    retriever:
+      top_k: 20
+      vector_top_k: 200
+      vector_mode: "semantic"
+      sql_mode: "text2sql.two_step"
+      prefer_strict_sql: true
+      use_soft_filtering: true
+      fallback_to_vector: true
+
+  active: "graph"
+  compare:
+    enabled: false
+    modes: [lexical, graph]
+
+# Search configuration
+search:
+  output_format: "text" # Output format: "text" or "json"
+  show_score: false # Show similarity scores in results
+
+# Evaluation configuration
+evaluation:
+  qa_path: "data/wamex/e2_set/wamex/qa_pairs.json"
+  # Path to QA pairs JSON file (optional, overrides default data/{run_id}/qa/qa_pairs.json)
+
+  # qa_path: "data/wamex/qa/qa_20260214_214615/qa_pairs.json"
+  # qa_path: "data/wamex/qa/qa_finetune_20260215_233008/test_qa_pairs.json"
+  # Default top_k for evaluation (higher helps both graph and lexical hit rate)
+  top_k: 50
+  # Output format for display: "text" or "json"
+  output_format: "text"
+  # Save format for results: "json", "txt", or "both"
+  save_format: "both"
+  # Auto-save results to benchmark directory (set to false to disable)
+  auto_save: true
+  # Evaluate all enabled modes by default (set to false to evaluate only active mode)
+  evaluate_all_modes: false
+  # modes: ["text2sql.openai41", "text2sql.anthropic45", "text2sql.gemini_flash", "text2sql.gpt41mini", "text2sql.haiku45", "text2sql.gpt4omini"]
+  # modes: ["lexical", "graph"]
+  # modes: ["text2sql.openai41", "text2sql.anthropic45", "text2sql.gemini_flash", "text2sql.gpt41mini", "text2sql.haiku45", "text2sql.gpt4omini"]
+  # modes: ["text2sql.openai41", "text2sql.anthropic45", "text2sql.gemini_flash", "text2sql.gpt41mini", "text2sql.haiku45", "text2sql.gpt4omini"]
+  modes: ["text2sql.openai41", "text2sql.anthropic45", "text2sql.gemini_flash", "text2sql.gpt41mini", "text2sql.haiku45", "text2sql.gpt4omini"]
+# Agent override for QA generation (cheap paraphraser; verifier gates quality).
+agent:
+  provider: openai
+  model: gpt-4.1-mini

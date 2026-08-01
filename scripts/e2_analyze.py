@@ -13,9 +13,12 @@ per (benchmark, set):
 - Per-strategy accuracy matrix (E2b heatmap input; acuity sets only).
 
 Usage:
-    uv run python scripts/py/e2_analyze.py \
-        --input data/spider/e2_pilot --benchmark spider \
-        --output results/e2_pilot_spider.json
+    python scripts/e2_analyze.py \
+        --input records/spider_natural --benchmark spider \
+        --output results/e2_FINAL_spider.json
+
+--input points at an arm directory holding one or more set directories, each
+holding one directory per model (e.g. records/spider_natural/acuity_final/...).
 """
 
 from __future__ import annotations
@@ -212,6 +215,9 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=None)
     args = parser.parse_args()
 
+    if not args.input.is_dir():
+        raise SystemExit(f"error: --input {args.input} is not a directory")
+
     result = {"benchmark": args.benchmark, "input": str(args.input), "sets": {}}
     for set_dir in sorted(p for p in args.input.iterdir() if p.is_dir()):
         print(f"\n=== {args.benchmark} / {set_dir.name} ===")
@@ -228,6 +234,13 @@ def main() -> None:
             f"ceiling-rate(>={args.ceiling}) = {stats['ceiling_rate']:.0%} | "
             f"separable pairs = {stats['separable_pair_fraction']:.0%} | "
             f"mean |d| = {stats['mean_abs_cohen_d']:.2f}"
+        )
+
+    if not result["sets"]:
+        raise SystemExit(
+            f"error: no evaluation shards found under {args.input} — expected "
+            f"{args.input}/<set>/<model>/*.json (e.g. records/spider_natural/"
+            f"acuity_final/gpt-4o-mini/activity_1.json). Nothing written."
         )
 
     if args.output:

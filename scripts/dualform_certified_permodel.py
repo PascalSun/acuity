@@ -3,15 +3,26 @@
 Certified pair: natural question answered exactly by >=1 of the six evaluated
 models (union-solve). Paired sample: uids with status=ok canonical records for
 all five canonical-evaluated models AND status=ok natural records for all six.
+
+Inputs
+  records/spider_canonical/acuity_canonical/{model}/*.json
+  records/spider_natural/acuity_final/{model}/*.json
+
+Output: results/dualform_certified_permodel.json
+
+Usage:  python scripts/dualform_certified_permodel.py
 """
 
 import glob
 import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
-def load(dirpat):
+def load(relpat):
     by_model = {}
-    for mdir in sorted(glob.glob(dirpat + "/*")):
+    for mdir in sorted(glob.glob(str(ROOT / relpat) + "/*")):
         recs = {}
         for f in glob.glob(mdir + "/*.json"):
             for r in json.load(open(f))["records"]:
@@ -21,8 +32,8 @@ def load(dirpat):
     return by_model
 
 
-canon = load("data/spider/e2_canonical/acuity_canonical")
-nat = load("data/spider/e2_final/acuity_final")
+canon = load("records/spider_canonical/acuity_canonical")
+nat = load("records/spider_natural/acuity_final")
 canon_models = sorted(canon)
 
 shared = set.intersection(*(set(canon[m]) for m in canon_models)) & set.intersection(
@@ -42,6 +53,6 @@ for m in canon_models:
     }
     print(f"{m:35s} cert: {c:.3f}/{n_:.3f} {100 * (c - n_):+.1f}   full: {cf:.3f}/{nf:.3f} {100 * (cf - nf):+.1f}")
 
-dst = "results/dualform_certified_permodel.json"
+dst = ROOT / "results" / "dualform_certified_permodel.json"
 json.dump(out, open(dst, "w"), indent=1)
 print(f"n_paired={len(shared)} n_certified={len(cert)}  wrote {dst}")

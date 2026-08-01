@@ -1,8 +1,12 @@
 #!/bin/zsh
-# Scaled register control: evaluate all 6 closed models on the rewritten set,
+# Scaled register control [API]: evaluate all 6 closed models on the rewritten set,
 # plus gpt-4o-mini on the canonical forms (its canonical baseline never existed).
+# Historical driver, kept for provenance: it ran in the development repo
+# (T2M_ROOT) against a working set the artifact ships as
+# records/spider_rewrite_scaled/. Re-running needs API keys + a Spider mirror;
+# the resulting records are already released.
 set -e
-cd /Users/pascal/DrSun/KAIA/Talk2Metadata
+cd "${T2M_ROOT:?set T2M_ROOT to the development repo root}"
 PY=.venv/bin/python
 
 for spec in \

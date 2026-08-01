@@ -1,8 +1,13 @@
 """Four-panel 3D difficulty surfaces: join pattern x exact predicate count -> six-model mean EX.
 Spider / BIRD (academic) + WAMEX / ACYWA (private, controlled protocol).
 Data: results/surface_pattern_x_npred{,_bird,_wamex,_acywa}.json
+Output: figures/fig_surface_3d.pdf
+
+Usage:  python scripts/make_fig_surface.py
 """
 import json
+from pathlib import Path
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -122,7 +127,8 @@ def panel(ax, jsonpath, patterns, title, labels, note=None, n0=30.0, zlab=True, 
     ax.set_box_aspect((1.45, 1.15, 0.72), zoom=1.16)
     ax.set_title(title, fontsize=9.0, color=INK, y=0.97, fontweight="bold")
 
-R = "../results/"
+ROOT = Path(__file__).resolve().parents[1]
+R = str(ROOT / "results") + "/"
 fig = plt.figure(figsize=(7.4, 4.9))
 rects = [(-0.03, 0.49, 0.56, 0.51), (0.47, 0.49, 0.56, 0.51),
          (-0.03, -0.005, 0.56, 0.51), (0.47, -0.005, 0.56, 0.51)]
@@ -143,5 +149,5 @@ panel(axs[3], R + "surface_pattern_x_npred_acywa.json", ["0","1p","2p","3p","2i"
       [(0,0,0.35,-0.5,0.10,INK,True),(6,5,0.45,0.35,0.12,RED,True)],
       n0=40, zlab=False, kdeg=3)
 
-fig.savefig("fig_surface_3d.pdf")
+fig.savefig(ROOT / "figures/fig_surface_3d.pdf")
 print("saved four-panel")

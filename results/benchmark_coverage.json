@@ -25,13 +25,13 @@
     ],
     "n_classes": 21
   },
-  "notes": "Recompute the human-benchmark structural-coverage numbers (Table 2 / Figure 1).\n\nRegenerates, from the source datasets, the per-benchmark realized distribution\nover the 21-class taxonomy (7 join patterns x 3 filter tiers), the normalized\nShannon-entropy coverage, the class support, the single-table-easy (0E) share\nand the intersection (2i/3i/4i) share, for Spider, SParC, WikiSQL and BIRD.\n\nThis replaces the missing `fig1_data.json` / `fig1_private.json` inputs of\nscripts/make_fig1.py and scripts/make_fig3_lockstep.py for the *benchmark*\nblock (the model-accuracy block comes from the e2_* result files, not here).\n\nClassifier: talk2metadata.analysis.spider.schema_aware_query_analyzer\n            .SchemaAwareQueryAnalyzer (falls back to SpiderQueryAnalyzer when a\n            benchmark has no FK schemas, i.e. WikiSQL).\n\nThree predicate-counting variants are reported for every benchmark:\n\n  as_is         the classifier exactly as used for the paper: predicate count =\n                (# AND tokens in the WHERE body) + 1, and 0 when there is no\n                WHERE clause at all.  Zero-predicate queries are KEPT.\n  no_zero_pred  same counting, but queries with no WHERE clause are dropped,\n                as Eq. 1 requires a conjunction of at least one comparison.\n  fixed_pred    top-level AND splitting, `BETWEEN a AND b` counted as ONE\n                predicate, and equi-join conditions written in the WHERE clause\n                not counted as filters; zero-predicate queries dropped.\n\nDeterministic: no sampling, no RNG, whole datasets.\n\nUsage:\n    python scripts/build_fig1_data.py [--out results/benchmark_coverage.json]\n\nData sources (all local / HF cache, offline-safe):\n    Spider   $T2M/data/spider/train_spider.json + dev.json   (8,034 queries)\n             schemas: $T2M/data/spider/tables.json\n    SParC    HF  AayushShah/SQL_SparC_Dataset_With_Schema  split=train (3,456)\n             schemas: Spider tables.json (same databases)\n    WikiSQL  HF  kaxap/pg-wikiSQL-sql-instructions-80k  train+validation+test\n             (80,594); no schemas -- single-table by construction\n    BIRD     HF  micpst/bird  split=dev  (1,534)\n             schemas: $T2M/data/bird/tables.json\nwhere $T2M = /Users/pascal/DrSun/KAIA/Talk2Metadata",
+  "notes": "Recompute the human-benchmark structural-coverage numbers (Table 2 / Figure 1).\n\nRegenerates, from the source datasets, the per-benchmark realized distribution\nover the 21-class taxonomy (7 join patterns x 3 filter tiers), the normalized\nShannon-entropy coverage, the class support, the single-table-easy (0E) share\nand the intersection (2i/3i/4i) share, for Spider, SParC, WikiSQL and BIRD.\n\nThis replaces the missing `fig1_data.json` / `fig1_private.json` inputs of\nscripts/make_fig1.py and scripts/make_fig3_lockstep.py for the *benchmark*\nblock (the model-accuracy block comes from the e2_* result files, not here).\n\nClassifier: talk2metadata.analysis.spider.schema_aware_query_analyzer\n            .SchemaAwareQueryAnalyzer (falls back to SpiderQueryAnalyzer when a\n            benchmark has no FK schemas, i.e. WikiSQL).\n\nThree predicate-counting variants are reported for every benchmark:\n\n  as_is         the classifier exactly as used for the paper: predicate count =\n                (# AND tokens in the WHERE body) + 1, and 0 when there is no\n                WHERE clause at all.  Zero-predicate queries are KEPT.\n  no_zero_pred  same counting, but queries with no WHERE clause are dropped,\n                as Eq. 1 requires a conjunction of at least one comparison.\n  fixed_pred    top-level AND splitting, `BETWEEN a AND b` counted as ONE\n                predicate, and equi-join conditions written in the WHERE clause\n                not counted as filters; zero-predicate queries dropped.\n\nDeterministic: no sampling, no RNG, whole datasets.\n\nUsage:\n    python scripts/build_fig1_data.py [--out results/benchmark_coverage.json]\n\nData sources (all local / HF cache, offline-safe):\n    Spider   $T2M/data/spider/train_spider.json + dev.json   (8,034 queries)\n             schemas: $T2M/data/spider/tables.json\n    SParC    HF  AayushShah/SQL_SparC_Dataset_With_Schema  split=train (3,456)\n             schemas: Spider tables.json (same databases)\n    WikiSQL  HF  kaxap/pg-wikiSQL-sql-instructions-80k  train+validation+test\n             (80,594); no schemas -- single-table by construction\n    BIRD     HF  micpst/bird  split=dev  (1,534)\n             schemas: $T2M/data/bird/tables.json\nwhere $T2M = <home>/DrSun/KAIA/Talk2Metadata",
   "benchmarks": {
     "spider": {
       "sources": [
-        "/Users/pascal/DrSun/KAIA/Talk2Metadata/data/spider/train_spider.json",
-        "/Users/pascal/DrSun/KAIA/Talk2Metadata/data/spider/dev.json",
-        "/Users/pascal/DrSun/KAIA/Talk2Metadata/data/spider/tables.json"
+        "<T2M_ROOT>/data/spider/train_spider.json",
+        "<T2M_ROOT>/data/spider/dev.json",
+        "<T2M_ROOT>/data/spider/tables.json"
       ],
       "n_queries_total": 8034,
       "n_cejsq_classifier": 3273,
@@ -172,7 +172,7 @@
     "sparc": {
       "sources": [
         "hf:AayushShah/SQL_SparC_Dataset_With_Schema[train]",
-        "/Users/pascal/DrSun/KAIA/Talk2Metadata/data/spider/tables.json"
+        "<T2M_ROOT>/data/spider/tables.json"
       ],
       "n_queries_total": 3456,
       "n_cejsq_classifier": 1304,
@@ -402,7 +402,7 @@
     "bird": {
       "sources": [
         "hf:micpst/bird[dev]",
-        "/Users/pascal/DrSun/KAIA/Talk2Metadata/data/bird/tables.json"
+        "<T2M_ROOT>/data/bird/tables.json"
       ],
       "n_queries_total": 1534,
       "n_cejsq_classifier": 795,

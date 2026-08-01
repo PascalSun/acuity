@@ -11,12 +11,24 @@ Five categories, assigned in precedence order per failed question:
 Outputs per-model natural-form profiles, the canonical-form contrast, the
 union-unsolved residue profile + error-consensus statistic, and the
 open-weight pair's profiles.
+
+Inputs
+  records/spider_natural/acuity_final/{model}/*.json
+  records/spider_canonical/acuity_canonical/{model}/*.json
+  records/spider_openweight/acuity_final/{model}/*.json
+
+Output: results/error_taxonomy.json
+
+Usage:  python scripts/error_taxonomy.py
 """
 
 import glob
 import json
 import re
 from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
 
 OPS = r"(<=|>=|<>|!=|=|<|>|\bLIKE\b|\bBETWEEN\b)"
 
@@ -58,9 +70,9 @@ def classify(gold, pred):
     return "value"
 
 
-def load(dirpat):
+def load(relpat):
     by = {}
-    for mdir in sorted(glob.glob(dirpat + "/*")):
+    for mdir in sorted(glob.glob(str(ROOT / relpat) + "/*")):
         recs = {}
         for f in glob.glob(mdir + "/*.json"):
             for r in json.load(open(f))["records"]:
@@ -84,9 +96,9 @@ def profile(recs, uids=None):
 CATS = ["value", "join-path", "operator", "missing-pred", "extra-pred", "other"]
 out = {"categories": CATS, "natural": {}, "canonical": {}, "openweight": {}}
 
-nat = load("data/spider/e2_final/acuity_final")
-can = load("data/spider/e2_canonical/acuity_canonical")
-ow = load("data/spider/e2_openweight/acuity_final")
+nat = load("records/spider_natural/acuity_final")
+can = load("records/spider_canonical/acuity_canonical")
+ow = load("records/spider_openweight/acuity_final")
 
 print("=== NATURAL failures by model ===")
 for m, recs in nat.items():
@@ -143,6 +155,6 @@ print(f"hard/intersection share: {hard_share:.0%} (set-wide {hard_share_all:.0%}
 print("dominant category:", dict(res_profile))
 print(f"all-6-same-category: {consensus_cat} ({consensus_cat/len(residue):.0%}); all-6-same-wrong-tables: {consensus_tables} ({consensus_tables/len(residue):.0%})")
 
-dst = "results/error_taxonomy.json"
+dst = ROOT / "results" / "error_taxonomy.json"
 json.dump(out, open(dst, "w"), indent=1)
 print("wrote", dst)

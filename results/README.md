@@ -10,7 +10,7 @@ Each file is the output of one analysis script in `scripts/` run over `records/`
 | **Table 2** — memorization probe column | `contamination_probe_full.json` | probe module in `generator/` |
 | **Table 3** — Spider/BIRD resolution rows | `e2_FINAL_spider.json`, `e2_FINAL_bird.json` (6 models), `e2_final_matched4.json` (matched 4-model rows), `e2_setsem_spider_std.json` + `e2_std_bird_rescored_full.json` (human rows) | `scripts/e2_analyze.py`, `scripts/e2_analyze_matched4.py` |
 | **Table 5** — two regimes by predicate count | `regimes_by_predicate_count.json` (per-bin), `regimes_clean_final.json` (per-model means) | `scripts/regimes_by_predicate_count.py` |
-| **Figure 1** — blind-spot map | `../figures/fig1_data.json`, `../figures/fig1_private.json` | `scripts/build_fig1_data.py`, `scripts/make_fig1.py` |
+| **Figure 1** — blind-spot map | `../figures/fig1_data.json` (frozen input; `build_fig1_data.py` regenerates the coverage side into `benchmark_coverage.json`), `../figures/fig1_private.json` (ACYWA-derived, unregenerable by design) | `scripts/make_fig1.py` |
 | **Figure 2** — difficulty surface | `surface_pattern_x_npred{,_bird,_wamex,_acywa}.json` | `scripts/make_fig_surface.py` |
 | **Figure 6** — quota shortfall audit | `spider_fullscale/`, `bird_fullscale/` (generation reports) | `scripts/summarize_generation_reports.py`, `scripts/make_fig5_quota.py` |
 | **Figure 7** — per-class accuracy | `e2_FINAL_spider.json` (per_strategy block) | `scripts/make_fig3_lockstep.py` |

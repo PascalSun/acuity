@@ -14,7 +14,7 @@ Acuity turns any relational schema into an annotation-free, coverage-calibrated 
 | **Audit the raw model answers** (156,597 per-question evaluations) | [`records/`](#the-records) |
 | **Run Acuity on your own database** | [Quickstart](#quickstart) |
 | **Reproduce the Section-7 real-schema study end-to-end** | [WAMEX database release](#data-availability) |
-| **Check the human-annotation studies** (κ=0.975, naturalness) | `annotation/` + `scripts/score_annotation_v2.py` |
+| **Check the human-annotation studies** (κ=0.975, naturalness) | `annotation/`; reproduce the public-subset κ with `python scripts/score_annotation_v2.py annotation/raw_faith_v2_human1.json` |
 
 Superseded experiment runs are preserved in [`results/archive/`](results/archive/README.md) — nothing in the paper cites them.
 
@@ -50,11 +50,11 @@ Each database directory holds a `qa_pairs.json`. One pair:
 }
 ```
 
-`strategy` is the structure class (join pattern `0/1p/2p/3p/2i/3i/4i` × tier `E/M/H`); `answer_row_ids` is the execution-verified gold key set (Gate 1); `question` is the LLM paraphrase certified by Gate 2, `canonical_question` the deterministic template rendering. Aggregate files: `benchmarks/{spider,bird}/all_qa_pairs.json`.
+`strategy` is the structure class (join pattern `0/1p/2p/3p/2i/3i/4i` × tier `E/M/H`); `answer_row_ids` is the execution-verified gold key set (Gate 1); `question` is the LLM paraphrase certified by Gate 2, `canonical_question` the deterministic template rendering. Aggregate files: `benchmarks/{spider,bird}/all_qa_pairs.json`. Some mirror directories are present but empty: 8 Spider + 8 BIRD databases were unresolvable (missing sqlite, 500 MB cap, loader defects) and 7 + 5 yielded zero pairs under the feasibility gate — the paper's 151/67 counts are the non-empty ones, and the exclusions are itemized in `results/{spider,bird}_fullscale/`.
 
 ## The records
 
-One directory per experiment arm; inside, one JSON per (model, database) with header stats and a `records` list (`uid`, `question`, `gold_sql`, `pred_sql`, `correct`, `row_f1`, `status`, `latency_s`). The arms:
+One directory per experiment arm; inside, one JSON per (model, database) with a header (`db_id`, `model`, `n`, `accuracy`, `evaluated_at`) and a `records` list. Every record carries `uid`, `question`, `gold_sql`, `pred_sql`, `status`, `strategy`; scoring fields vary by arm — `correct` (set-semantics 0/1, with the pre-fix value as `correct_multiset` where rescored), and `row_f1` on the real-schema and operational arms. Exception: the three `{wamex,acywa}_operational/run_*.json` files are one file per *run* holding all six models under a `modes` key, with per-record `row_f1` and no file-level header. The arms:
 
 `spider_standard/`, `bird_standard/` (human sets, 4 models) · `spider_natural/`, `bird_natural/` (6 models) · `spider_canonical/`, `bird_canonical/` (5 models) · `spider_openweight/` (OmniSQL-7B + Qwen2.5-Coder-7B) · `spider_fewshot/`, `spider_rewrite_scaled/`, `spider_qatch/`, `spider_operational/` · `wamex_controlled/`, `acywa_controlled/`, `wamex_operational/`, `acywa_operational/`.
 
@@ -70,21 +70,22 @@ One directory per experiment arm; inside, one JSON per (model, database) with he
 | Gemini 2.5 Flash | `gemini-2.5-flash` (provider-current alias) |
 | GPT-4.1-mini | `gpt-4.1-mini` (alias) |
 | GPT-4o-mini | `gpt-4o-mini` (alias) |
-| OmniSQL-7B | `seeklhy/OmniSQL-7B` (open weights, TGI) |
-| Qwen2.5-Coder-7B | `Qwen/Qwen2.5-Coder-7B-Instruct` (open weights, TGI) |
+| OmniSQL-7B | `seeklhy/OmniSQL-7B` (open weights, served via TGI; record headers show the endpoint tag `omnisql-7b`) |
+| Qwen2.5-Coder-7B | `Qwen/Qwen2.5-Coder-7B-Instruct` (open weights, served via TGI; endpoint tag `qwencoder-7b`) |
 
-Evaluations ran June–July 2026; per-file `evaluated_at` timestamps ship in every record header. All calls at temperature 0 under the fixed templates in `prompts/`.
+Evaluations ran 2026-07-04 to 2026-07-17; per-file `evaluated_at` timestamps ship in every per-(model, database) file header. All evaluation and judge calls are made at temperature 0 (hardcoded at each driver's call site) under the fixed templates in `prompts/`.
 
 ## What is reproducible without any API key
 
-- **All aggregated numbers** — every table/figure recomputes offline from `records/` + `benchmarks/` via the scripts in the [results index](results/README.md).
+- **Aggregated numbers** — the tables and figures recompute offline from `records/` + `benchmarks/` via the scripts in the [results index](results/README.md). Three exceptions need external corpora rather than an API key: the Table 2 coverage/Figure 1 classification (Spider/BIRD/SParC/WikiSQL mirrors), the SynSQL coverage point (its 9 GB corpus), and BERTScore — flagged `[EXT]` in the scripts index.
 - **Gold answers** — Gate-1 re-execution and both Section-7 regimes replay against the released WAMEX database; Spider/BIRD replay against their public mirrors.
 - **Not frozen**: re-*generating* a benchmark or re-*querying* a model calls an LLM, so paraphrases and predictions vary with the provider; the SQL-synthesis side is seeded and deterministic given the database.
 
 ## Quickstart
 
 ```bash
-pip install -e generator/            # or: uv sync
+pip install -e generator/                 # the generator + harness package
+pip install -r requirements-analysis.txt  # numpy/scipy/matplotlib for scripts/
 
 # regenerate a benchmark for a Spider database (seeded, deterministic SQL side)
 python -m talk2metadata.cli analysis spider generate-qa \
@@ -93,6 +94,7 @@ python -m talk2metadata.cli analysis spider generate-qa \
 # evaluate any OpenAI-compatible model on a released set
 python scripts/e2_resolution_eval.py \
   --benchmark spider --set-dir benchmarks/spider --set-name myrun \
+  --db-dir <spider sqlite dir> \
   --models "openai:MODEL" --base-url <endpoint>/v1 --output-dir out/
 
 # aggregate: spread / ceiling / separable pairs (cluster bootstrap + BH)
@@ -105,8 +107,11 @@ python scripts/e2_analyze.py --input out/ --benchmark spider
 
 ```bash
 gh release download wamex-db-v1 --repo PascalSun/acuity && zstd -d wamex.sqlite.zst
-python -m talk2metadata.cli analysis wamex generate-qa --db wamex.sqlite --mode flexbench --pairs 500
+mkdir -p data/wamex/db && mv wamex.sqlite data/wamex/db/text2sql.db
+python -m talk2metadata.cli qa generate --config configs/wamex.yml
 ```
+
+(`configs/wamex.yml` is the run config the released WAMEX benchmark was generated with, shipped verbatim apart from a pointer to the release asset.)
 
 **ACYWA** is held under a government data-sharing agreement covering child-and-youth wellbeing statistics and cannot be redistributed: its released pairs and records contain question text, SQL, answer *row IDs*, provenance, and per-question verdicts, with raw row contents redacted. The 19 ACYWA pairs of the faithfulness audit are likewise withheld (their questions embed real cell values); the public subset (Spider+BIRD+WAMEX, n=106) reproduces the result — `scripts/score_annotation_v2.py` gives κ=0.971, 21/21 planted negatives caught, 84/85 specificity.
 

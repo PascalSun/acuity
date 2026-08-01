@@ -1,7 +1,14 @@
 """C1: replace the 3D surfaces with a 1x4 row of 2D pattern-by-npred heatmaps.
-Same data, same color scale; thin cells (n<15) hatched; infeasible blank."""
+Same data, same color scale; thin cells (n<15) hatched; infeasible blank.
+
+Data: results/surface_pattern_x_npred{,_bird,_wamex,_acywa}.json
+Output: figures/fig_surface2d.pdf
+
+Usage:  python scripts/make_fig_surface2d.py
+"""
 
 import json
+from pathlib import Path
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -9,7 +16,8 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap, Normalize
 matplotlib.rcParams['pdf.fonttype'] = 42
 
-R = '../results/'
+ROOT = Path(__file__).resolve().parents[1]
+R = str(ROOT / 'results') + '/'
 PANELS = [
     ("Spider", R + "surface_pattern_x_npred.json", ["0", "1p", "2p", "3p", "2i", "3i", "4i"]),
     ("BIRD", R + "surface_pattern_x_npred_bird.json", ["0", "1p", "2p", "3p", "2i", "3i", "4i"]),
@@ -62,5 +70,5 @@ cb = fig.colorbar(im, ax=axes, fraction=0.018, pad=0.012)
 cb.set_label('six-model mean accuracy', fontsize=6)
 cb.ax.tick_params(labelsize=5.6)
 cb.outline.set_visible(False)
-plt.savefig('fig_surface2d.pdf', bbox_inches='tight', pad_inches=0.02)
+plt.savefig(ROOT / 'figures/fig_surface2d.pdf', bbox_inches='tight', pad_inches=0.02)
 print('saved fig_surface2d.pdf')

@@ -4,18 +4,28 @@ Qwen2.5-Coder-7B-Instruct, same protocol as the six closed models.
 Outputs: full-set natural/canonical accuracies, paired gap on shared uids, and
 the finetune-gain decomposition along the two difficulty axes (filter tier /
 join pattern) that tests whether gains track SynSQL's training coverage.
+
+Inputs
+  records/spider_openweight/{acuity_final,acuity_canonical}/{tag}/*.json
+
+Output: results/openweight_gap_analysis.json
+
+Usage:  python scripts/openweight_gap_analysis.py
 """
 
 import glob
 import json
 from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
 
 TAGS = ["omnisql-7b", "qwencoder-7b"]
 
 
 def load(setname, tag):
     recs = {}
-    for f in glob.glob(f"data/spider/e2_openweight/{setname}/{tag}/*.json"):
+    for f in glob.glob(str(ROOT / f"records/spider_openweight/{setname}/{tag}") + "/*.json"):
         for r in json.load(open(f))["records"]:
             if r["status"] == "ok":
                 recs[r["uid"]] = r
@@ -66,6 +76,6 @@ out["finetune_gain_by_join"] = {k: {"n": len(v), "base": acc(TAGS[1], v), "finet
 print("gain by tier:", {k: round(v["gain_pts"], 1) for k, v in sorted(out["finetune_gain_by_tier"].items())})
 print("gain by join:", {k: round(v["gain_pts"], 1) for k, v in sorted(out["finetune_gain_by_join"].items())})
 
-dst = "results/openweight_gap_analysis.json"
+dst = ROOT / "results" / "openweight_gap_analysis.json"
 json.dump(out, open(dst, "w"), indent=1)
 print("wrote", dst)

@@ -7,6 +7,11 @@ standard set's saturation.
 Draws R replicates (different sample seeds), computes spread / ceiling /
 separable pairs per replicate with the same cluster-bootstrap machinery as
 e2_analyze, and reports means with min-max across replicates.
+
+Input:  records/spider_natural/acuity_final/{model}/*.json
+Output: results/quota_matched_ablation_spider.json
+
+Usage:  python scripts/quota_matched_ablation.py
 """
 
 import json
@@ -15,17 +20,18 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).parent))
 import e2_analyze as ea
 
-SPIDER_DIST = {  # data/spider/query_analysis.json pattern_distribution (n=3,273)
+SPIDER_DIST = {  # Spider dev+train pattern_distribution (n=3,273); see paper Table 1
     "0E": 1941, "1pE": 898, "2pE": 320, "2iE": 49, "3pE": 23, "1pM": 16,
     "0M": 13, "3iE": 6, "3pM": 4, "2iM": 2, "2pM": 1,
 }
 MATCHED = {"claude-haiku-4-5-20251001", "gemini-2.5-flash", "gpt-4.1-mini", "gpt-4o-mini"}
 R = 20
 
-by_model = ea.load_set(Path("data/spider/e2_final/acuity_final"))
+by_model = ea.load_set(ROOT / "records/spider_natural/acuity_final")
 models6 = sorted(by_model)
 shared = sorted(set.intersection(*(set(v) for v in by_model.values())))
 ref = by_model[models6[0]]
@@ -87,6 +93,6 @@ for pool_name, pool in [("matched4", sorted(MATCHED)), ("six", models6)]:
           f"spread {p['spread_mean']:.4f} [{p['spread_range'][0]:.4f},{p['spread_range'][1]:.4f}]  "
           f"ceiling {p['ceiling_mean']:.0%}  sep {p['sep_mean']:.0%} [{p['sep_range'][0]:.0%},{p['sep_range'][1]:.0%}]")
 
-dst = "results/quota_matched_ablation_spider.json"
+dst = ROOT / "results" / "quota_matched_ablation_spider.json"
 json.dump(results, open(dst, "w"), indent=1)
 print("wrote", dst)
