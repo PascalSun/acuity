@@ -1,4 +1,4 @@
-"""Lightweight RQ3 retrieval eval on Spider/BIRD FlexBench QA pairs.
+"""Lightweight RQ3 retrieval eval on Spider/BIRD Acuity QA pairs.
 
 Thin wrapper around talk2metadata.core.qa.retrieval_eval.
 
@@ -24,7 +24,7 @@ from talk2metadata.core.qa.retrieval_eval import run_eval
 
 def main():
     parser = argparse.ArgumentParser(
-        description="RQ3 retrieval eval on Spider/BIRD FlexBench QA pairs"
+        description="RQ3 retrieval eval on Spider/BIRD Acuity QA pairs"
     )
     parser.add_argument("--qa-file", required=True, type=Path)
     parser.add_argument("--db-dir", required=True, type=Path)

@@ -1,7 +1,7 @@
 """Unified benchmark QA generation runner for Spider, BIRD, and other SQLite-based benchmarks.
 
 Supports three generation modes:
-  - flexbench: Taxonomy-guided QA generation (FlexBench pipeline)
+  - flexbench: Taxonomy-guided QA generation (Acuity pipeline)
   - random_sql: Baseline A — random SQL without taxonomy (RQ2 ablation)
   - direct_llm: Baseline B — direct LLM prompting without SQL (RQ2 ablation)
 
@@ -233,7 +233,7 @@ def _map_dtype(spider_type: str) -> str:
 
 
 class BenchmarkRunner:
-    """Runs FlexBench or baseline QA generation on a benchmark (Spider/BIRD).
+    """Runs Acuity or baseline QA generation on a benchmark (Spider/BIRD).
 
     The runner iterates over all databases in a benchmark, builds schemas from
     the pre-computed tables.json + schema_analysis.json, and generates QA pairs

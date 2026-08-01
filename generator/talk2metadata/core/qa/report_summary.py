@@ -1,4 +1,4 @@
-"""Aggregate quota/shortfall diagnostics from FlexBench generation reports."""
+"""Aggregate quota/shortfall diagnostics from Acuity generation reports."""
 
 from __future__ import annotations
 

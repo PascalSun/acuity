@@ -1,4 +1,4 @@
-"""Run FlexBench QA generation on all Spider databases for RQ1 (BERTScore comparison).
+"""Run Acuity QA generation on all Spider databases for RQ1 (BERTScore comparison).
 
 Usage:
     uv run python scripts/py/spider_batch_qa.py \\
@@ -34,7 +34,7 @@ from talk2metadata.core.qa.benchmark_runner import BenchmarkConfig, BenchmarkRun
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Run FlexBench QA generation on all Spider databases (RQ1)"
+        description="Run Acuity QA generation on all Spider databases (RQ1)"
     )
     parser.add_argument(
         "--spider-db-dir",

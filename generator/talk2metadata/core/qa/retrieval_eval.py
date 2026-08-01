@@ -1,4 +1,4 @@
-"""Lightweight RQ3 retrieval eval on Spider/BIRD FlexBench QA pairs.
+"""Lightweight RQ3 retrieval eval on Spider/BIRD Acuity QA pairs.
 
 For each QA pair, sends the question + schema to an LLM (Text2SQL style),
 executes the returned SQL against the actual SQLite DB, and compares

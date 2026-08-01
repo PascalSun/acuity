@@ -58,6 +58,11 @@ dependencies = [
     "anthropic>=0.74.1",
     "duckdb>=0.9.0",
     "peft>=0.18.1",
+    # Academic-mirror download + question files (analysis spider/bird/... generate-qa)
+    "datasets>=2.19.0",
+    # BERTScore fluency comparison (analysis ... bertscore)
+    "bert-score>=0.3.13",
+    "requests>=2.31.0",
 ]
 
 [project.urls]
@@ -83,17 +88,6 @@ training = [
     "trl>=0.9.0",
 ]
 
-# MCP server
-mcp = [
-    "mcp>=1.20.0",
-    "starlette>=0.27.0",
-    "httpx>=0.27.0",
-    "pyjwt>=2.8.0",
-    "uvicorn>=0.23.0",
-    "rank-bm25>=0.2.2",  # Hybrid search support
-    "boto3>=1.34.0",
-]
-
 # Development
 dev = [
     "tox>=4.0",
@@ -112,14 +106,10 @@ dev = [
 
 [project.scripts]
 talk2metadata = "talk2metadata.cli:main"
-talk2metadata-mcp = "talk2metadata.mcp.cli:main"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
-
-[tool.hatch.build]
-include = ["talk2metadata/mcp/static/**"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["talk2metadata"]
@@ -154,7 +144,7 @@ filterwarnings = [
 ]
 
 [tool.coverage.run]
-source = ["src/talk2metadata"]
+source = ["talk2metadata"]
 omit = [
     "*/tests/*",
     "*/test_*.py",

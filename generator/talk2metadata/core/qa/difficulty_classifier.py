@@ -1,7 +1,7 @@
 """Difficulty classifier based on query patterns and filter complexity.
 
-This module implements the difficulty classification system described in
-docs/qa/difficulty-classification.md.
+Implements the structure-class taxonomy (join pattern x filter tier) described
+in Section 3 of the Acuity paper.
 """
 
 from dataclasses import dataclass

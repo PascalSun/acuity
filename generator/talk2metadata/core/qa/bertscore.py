@@ -1,4 +1,4 @@
-"""BERTScore comparison utilities for FlexBench evaluation (RQ1).
+"""BERTScore comparison utilities for Acuity evaluation (RQ1).
 
 Core functions for comparing generated questions against human gold questions
 from Spider or BIRD benchmarks using BERTScore.

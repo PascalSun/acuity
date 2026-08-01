@@ -228,7 +228,7 @@ def analyze_cmd(output_dir: str, force_download: bool, save: bool):
 def spider_generate_qa_cmd(
     db_dir, output_dir, mode, pairs_per_db, max_dbs, no_skip_existing, workers, seed
 ):
-    """Run FlexBench (or baseline) QA generation on all Spider databases.
+    """Run Acuity (or baseline) QA generation on all Spider databases.
 
     \b
     Examples:
@@ -276,7 +276,7 @@ def spider_generate_qa_cmd(
 )
 @click.option("--model", default="roberta-large", show_default=True)
 def spider_bertscore_cmd(generated, gold_hf, gold, output, model):
-    """BERTScore comparison: FlexBench vs Spider human gold (RQ1).
+    """BERTScore comparison: Acuity vs Spider human gold (RQ1).
 
     \b
     Examples:
@@ -502,7 +502,7 @@ def bird_analyze_queries_cmd(output_dir: str, save: bool):
 def bird_generate_qa_cmd(
     db_dir, output_dir, mode, pairs_per_db, max_dbs, no_skip_existing, workers, seed
 ):
-    """Run FlexBench (or baseline) QA generation on all BIRD databases.
+    """Run Acuity (or baseline) QA generation on all BIRD databases.
 
     \b
     Examples:
@@ -550,7 +550,7 @@ def bird_generate_qa_cmd(
 )
 @click.option("--model", default="roberta-large", show_default=True)
 def bird_bertscore_cmd(generated, gold_hf, gold, output, model):
-    """BERTScore comparison: FlexBench vs BIRD human gold (RQ1).
+    """BERTScore comparison: Acuity vs BIRD human gold (RQ1).
 
     \b
     Examples:
@@ -817,11 +817,11 @@ def tpch_analyze_cmd(output_dir: str, save: bool):
 
     Each query is stripped of its aggregate layer (SELECT aggregates,
     GROUP BY, HAVING) and the remaining FROM/JOIN + WHERE skeleton is
-    classified using the FlexBench strategy taxonomy.
+    classified using the Acuity strategy taxonomy.
 
     Key result: 0 of 22 TPC-H queries are CEJSQ as written (all use
     aggregates or subqueries). Their skeletons span ~8 strategy codes,
-    leaving most of the CEJSQ space uncovered — FlexBench fills this gap.
+    leaving most of the CEJSQ space uncovered — Acuity fills this gap.
 
     \\b
     Example:
@@ -870,7 +870,7 @@ def aggregate_reports_cmd(inputs, output_dir, label):
     Example:
         talk2metadata analysis aggregate-reports \\
             --input data/spider/qa/flexbench \\
-            --output-dir docs/papers/FlexBench/results/spider
+            --output-dir results/coverage/spider
     """
     from pathlib import Path
 

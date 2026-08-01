@@ -1798,7 +1798,11 @@ class QueryBuilder:
             (False, reason) on mismatch or execution error.
         """
         if not self.engine:
-            logger.debug("No database engine available for gold verification")
+            logger.warning(
+                "Gate 1 SKIPPED: no database engine available, so this pair's gold "
+                "answers are pandas-simulated only and NOT execution-verified. "
+                "Every released Acuity benchmark was generated with the engine attached."
+            )
             return True, None
 
         try:

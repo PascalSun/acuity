@@ -2,9 +2,9 @@
 
 Generates NL2SQL QA pairs by randomly sampling tables and columns without
 any strategy allocation or proportional weighting. This is the unstructured
-baseline that FlexBench's taxonomy is compared against.
+baseline that Acuity's taxonomy is compared against.
 
-Key differences from FlexBench:
+Key differences from Acuity:
 - No strategy taxonomy (no 21-code system)
 - No proportional allocation (all queries are generated ad-hoc)
 - Random JOIN depth (0–3 hops, uniform distribution)
@@ -13,7 +13,7 @@ Key differences from FlexBench:
 
 CAVEAT (comparison validity): this baseline does NOT run the QAVerifier
 faithfulness/quality gate and computes answers via its own pandas execution
-path with no SQL syntax check — acceptance criteria are LAXER than FlexBench's.
+path with no SQL syntax check — acceptance criteria are LAXER than Acuity's.
 Comparisons are therefore valid for structural coverage/entropy only; for any
 validity/quality comparison, re-validate all modes uniformly first.
 
@@ -96,7 +96,7 @@ class RandomSQLBaseline:
                 if spec is None:
                     continue
 
-                # Generate NL question using LLM (same as FlexBench)
+                # Generate NL question using LLM (same as Acuity)
                 question = self._generate_question(spec)
                 if not question:
                     continue
@@ -308,7 +308,7 @@ class RandomSQLBaseline:
         return result_df[pk_col].dropna().unique().tolist()
 
     def _generate_question(self, spec: _RandomQuerySpec) -> str:
-        """Generate NL question from SQL using LLM (same as FlexBench)."""
+        """Generate NL question from SQL using LLM (same as Acuity)."""
         # Reuse QuestionGenerator with a minimal QuerySpec
         fake_spec = QuerySpec(
             strategy="random",

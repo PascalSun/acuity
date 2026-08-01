@@ -257,7 +257,7 @@ def qa_generate_cmd(ctx, config, run_id):  # noqa: ARG001
 def qa_generate_baseline_cmd(ctx, config, baseline, n, run_id):  # noqa: ARG001
     """Generate QA pairs using an ablation baseline (RQ2).
 
-    Runs one of two unstructured baselines for comparison against FlexBench:
+    Runs one of two unstructured baselines for comparison against Acuity:
 
     \b
     - random_sql: randomly samples tables/columns, no taxonomy, no strategy allocation

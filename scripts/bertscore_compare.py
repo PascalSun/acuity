@@ -1,4 +1,4 @@
-"""BERTScore comparison: FlexBench-generated questions vs human gold (RQ1).
+"""BERTScore comparison: Acuity-generated questions vs human gold (RQ1).
 
 Supports both Spider and BIRD benchmarks.
 
@@ -35,7 +35,7 @@ from talk2metadata.core.qa.bertscore import run_bertscore_comparison
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="BERTScore comparison: FlexBench generated Qs vs human gold (RQ1)"
+        description="BERTScore comparison: Acuity generated Qs vs human gold (RQ1)"
     )
     parser.add_argument(
         "--generated",

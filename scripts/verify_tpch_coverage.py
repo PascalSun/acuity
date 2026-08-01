@@ -1,7 +1,7 @@
-"""Verify TPC-H strategy coverage for FlexBench paper (RQ1).
+"""Verify TPC-H strategy coverage for Acuity paper (RQ1).
 
 Reads the generated QA pairs and confirms which strategy codes are populated.
-Used as reproducibility proof that FlexBench fills all feasible CEJSQ patterns.
+Used as reproducibility proof that Acuity fills all feasible CEJSQ patterns.
 """
 import json
 import sys

@@ -4,7 +4,7 @@ KaggleDBQA (Lee et al., 2021) — 8 real Kaggle databases, 272 train / 272 dev q
   - Real-world databases: no explicit FOREIGN KEY constraints in DDL.
   - Schema topology is conservatively Flat or Chain (FK inferred by naming patterns only).
   - Richer FK structure may exist implicitly (e.g. shared player_id columns) but is
-    not declared — this motivates the FK detection component of FlexBench.
+    not declared — this motivates the FK detection component of Acuity.
 
 HF source: simone-papicchio/KaggleDBQA
   - train split only (185 examples across 8 DBs).

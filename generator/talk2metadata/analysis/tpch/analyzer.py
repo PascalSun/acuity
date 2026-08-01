@@ -8,7 +8,7 @@ This module:
   3. Reports which strategy codes TPC-H's official suite covers vs. misses.
 
 Key finding for paper: TPC-H's 22 queries cover 0% CEJSQ as written (all have aggregates
-or subqueries). Their skeletons span ~8 strategy codes — FlexBench fills all feasible codes.
+or subqueries). Their skeletons span ~8 strategy codes — Acuity fills all feasible codes.
 """
 
 from __future__ import annotations

@@ -4,18 +4,18 @@ Prompts an LLM with full schema context to generate both SQL queries and
 natural language questions in one shot. The SQL is then executed against
 the actual database to extract answer row IDs and validate correctness.
 
-Key differences from FlexBench:
+Key differences from Acuity:
 - No strategy taxonomy (LLM decides query structure on its own)
 - No proportional allocation (LLM naturally biases toward common patterns)
 - No structural diversity control (no round-robin across JOIN patterns)
-- Same LLM provider/model as FlexBench
+- Same LLM provider/model as Acuity
 
 This is a strong baseline: the LLM has full schema + FK + sample data context,
 and its SQL is executed against a real sqlite database.
 
 CAVEAT (comparison validity): this baseline does NOT run the QAVerifier
 faithfulness/quality gate, and its execution backend (in-memory sqlite3)
-differs from FlexBench's pandas-simulation + engine gold gate — acceptance
+differs from Acuity's pandas-simulation + engine gold gate — acceptance
 criteria are NOT identical across modes. Comparisons are therefore valid for
 structural coverage/entropy only; for any validity/quality comparison,
 re-validate all modes uniformly first.

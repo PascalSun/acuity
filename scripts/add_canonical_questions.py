@@ -8,7 +8,7 @@ anchor: 100%-faithful by construction, released alongside the natural
 (LLM-realized, gate-certified) question.
 
 Usage:
-    uv run python scripts/py/add_canonical_questions.py \
+    uv run python scripts/add_canonical_questions.py \
         --qa-glob 'data/spider/qa/flexbench/*/qa_pairs.json'
 """
 

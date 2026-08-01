@@ -1,4 +1,4 @@
-"""Aggregate FlexBench generation reports into paper-friendly summary tables.
+"""Aggregate Acuity generation reports into paper-friendly summary tables.
 
 Usage:
     python scripts/py/summarize_generation_reports.py \
