@@ -1,6 +1,6 @@
 # Acuity — Artifact
 
-Artifact for **"A Benchmark for Every Database: Annotation-Free, Coverage-Calibrated Evaluation of Conjunctive Text-to-SQL with Acuity"** (submitted to PVLDB Vol. 20, Experiment, Analysis & Benchmark track).
+Code, benchmark data, and evaluation records for the **Acuity** paper.
 
 Acuity turns any relational schema into an annotation-free, coverage-calibrated Text-to-SQL benchmark for the conjunctive filter–join (record-localization) workload: it derives schema-feasible structure classes from FK topology, apportions per-class quotas, synthesizes execution-verified SQL by anchor-row sampling, and releases every pair in dual form (a provably faithful canonical question + a gate-certified natural paraphrase).
 
@@ -86,6 +86,9 @@ Evaluations ran 2026-07-04 to 2026-07-17; per-file `evaluated_at` timestamps shi
 ```bash
 pip install -e generator/                 # the generator + harness package
 pip install -r requirements-analysis.txt  # numpy/scipy/matplotlib for scripts/
+
+# once per working directory: fetch Spider's schemas and analyse them (writes data/spider/)
+python -m talk2metadata.cli analysis spider analyze
 
 # regenerate a benchmark for a Spider database (seeded, deterministic SQL side)
 python -m talk2metadata.cli analysis spider generate-qa \
